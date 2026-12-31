@@ -1,0 +1,57 @@
+# {{NAMA}}
+
+Game Roblox yang dibuat dengan plugin `roblox-autopilot-horor`. Bicara dengan owner dalam bahasa Indonesia yang sederhana. Semua yang dilihat pemain memakai bahasa Inggris.
+
+## Cara kerja
+
+- Semua pekerjaan game mengikuti skill `roblox-autopilot-horor:game-director`. Muat skill itu di awal sesi, lalu baca `docs/studio/STATUS.md`.
+- **Superpowers** hanya dipakai di langkah A perintah `ide` dan langkah Tanya milik `rombak`. Produksi mengikuti `game-director`, walaupun superpowers memuat aturannya sendiri di setiap sesi.
+- **Urutan yang menang** kalau aturan bertentangan: `roblox-kids-audience` dengan batasnya, dokumentasi resmi Roblox, aturan plugin, lalu skill pihak ketiga.
+
+Perbedaan yang sudah diketahui antara skill pihak ketiga dan dokumentasi Roblox (dicek 30 Desember 2026):
+
+| Topik | Yang benar |
+| --- | --- |
+| Chat | Jangan tampilkan tautan luar. `AllowedExternalLinkReferences` kolom lama dan selalu kosong |
+| Quick Words | 4 kategori, 3-12 frasa, di bawah 25 karakter |
+| Rojo | Hanya untuk proyek yang sudah memakainya, versi 7.8.1 |
+| Kode client | Di `ReplicatedStorage/Client`, bukan `StarterPlayerScripts` |
+
+## Sumber kebenaran
+
+| Apa | Tempatnya | Diubah dengan |
+| --- | --- | --- |
+| Kode Luau | `src/` di Git | Berkas di disk, bukan `multi_edit` |
+| Map, susunan UI, pencahayaan, model terpasang | Place Roblox | Studio atau Studio MCP |
+| Seni dan audio yang bisa diedit | `art-source/` (Git LFS) | Blender dan aplikasi Craft |
+| Rancangan, tugas, keputusan | `docs/studio/` | Berkas di disk. Susunannya tetap, karena dibaca dashboard |
+
+## Script Sync
+
+Yang disambungkan empat folder ini, bukan service tempatnya berada. Buat dulu foldernya di Studio, lalu sambungkan **satu per satu**: klik kanan foldernya, pilih **Script Sync > Sync with Directory…**, lalu pilih pasangannya di komputer.
+
+| Klik kanan folder | Letaknya di Studio | Pilih di komputer |
+| --- | --- | --- |
+| `Server` | `ServerScriptService` | `src/server` |
+| `Shared` | `ReplicatedStorage` | `src/shared` |
+| `Client` | `ReplicatedStorage` | `src/client` |
+| `First` | `ReplicatedFirst` | `src/first` |
+
+- Studio memakai subfolder dengan nama yang sama, jadi `Server` tersimpan di `src/server/Server`. Jangan memilih subfolder itu.
+- Saat pertama menyambungkan, pilih **Keep Disk**.
+- `Nama.luau` ModuleScript, `Nama.server.luau` Script server, `Nama.client.luau` Script dengan RunContext Client.
+- Skrip yang disinkronkan tidak diberi attribute, tag, atau anak selain skrip, karena tidak tersimpan ke disk.
+- Setelah `git pull` atau pindah branch dengan Studio tertutup, pilih **Keep Disk**. Kalau ada skrip yang diedit di Studio sejak commit terakhir, tinjau dulu perbedaannya.
+
+## Kit dasar
+
+- Berkas di folder `Kit/`, `First/Loading.client.luau`, dan `First/LoadingScreen.luau` milik plugin dan diganti saat kit diperbarui. Jangan diubah di sini. Isi game ditulis di berkas lain, misalnya `GameConfig`, `Ids`, dan `Products`.
+- `First/Theme.luau` dibuat dari `art-source/theme/theme.json`. Ubah warnanya di sana, lalu jalankan `pasang.py <folder game> --tema` dari folder `kit` plugin.
+- Versi yang terpasang tercatat di STATUS.md dan `docs/studio/kit.json`.
+
+## Batas
+
+- Game ini berdiri sendiri. Jangan membaca, membandingkan, atau menyebut game owner yang lain, kecuali owner memintanya.
+- Studio MCP hanya untuk game DEV. Cocokkan placeId dengan STATUS.md sebelum mengubah apa pun.
+- Publish, uang atau Robux, menghapus karya owner, dan mengirim repo ke internet selalu ditanyakan dulu.
+- Selesai berarti sudah dicoba. Kalau belum, tulis di "Belum diuji".

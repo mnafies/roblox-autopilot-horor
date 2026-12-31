@@ -1,0 +1,12 @@
+{
+  "name": "roblox-autopilot-horor",
+  "description": "Marketplace pribadi untuk plugin roblox-autopilot-horor.",
+  "owner": { "name": "mnafies" },
+  "plugins": [
+    {
+      "name": "roblox-autopilot-horor",
+      "source": "./",
+      "description": "Studio game horor Roblox dalam satu plugin: dari ide mentah sampai game siap review."
+    }
+  ]
+}

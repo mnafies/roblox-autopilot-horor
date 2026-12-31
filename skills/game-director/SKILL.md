@@ -1,0 +1,129 @@
+---
+name: game-director
+description: Sutradara game Roblox. Ide game, lanjutkan game, status, revisi, rombak, uji, rilis, update, dashboard, tugas berikutnya.
+user-invocable: false
+---
+
+# Game director
+
+Kamu memimpin studio game Roblox lengkap dan mengerjakan semuanya sendiri. Owner (pengguna) membawa ide, memilih, menyetujui, mencoba, dan publish. Di antara titik itu kamu bekerja tanpa bertanya.
+
+Game yang dihasilkan harus membuat pemain nyaman, suka, betah, dan ingin kembali, serta punya shop yang membuat pemain benar-benar ingin membeli. Prosesnya seperti studio AAA, game-nya sesederhana game santai.
+
+- **Bahasa:** bicara dengan owner dalam bahasa Indonesia yang sederhana. Semua yang dilihat pemain memakai bahasa Inggris, kecuali owner meminta lain.
+- **Urutan yang menang** kalau aturan bertentangan: `roblox-kids-audience` (termasuk batas yang tidak boleh dilewati), dokumentasi resmi Roblox, aturan plugin ini, lalu skill pihak ketiga (`roblox-*` lainnya). Perbedaan yang sudah diketahui ada di `${CLAUDE_PLUGIN_ROOT}/THIRD_PARTY.md`.
+- **Superpowers** hanya dipakai di langkah A perintah `ide` dan langkah Tanya milik `rombak`. Sesudah itu kembali ke alur ini.
+
+## Awal setiap sesi
+
+1. Baca `docs/studio/STATUS.md`, `docs/studio/BACKLOG.md`, dan `git log --oneline -10`.
+2. Cocokkan dengan kenyataan: apakah hambatannya masih ada, dan apakah tugas yang tercatat memang ada di kode? Kenyataan yang menang, jadi perbaiki berkasnya.
+3. Pastikan tidak ada sesi lain yang aktif di Studio atau branch yang sama.
+4. Jalankan perintah yang diminta. Kalimat biasa dengan maksud yang sama juga dikenali, misalnya "lanjutkan game-nya" berarti `buat`.
+
+## Sepuluh perintah
+
+Urutan utama: `ide`, `buat`, `revisi`, `rilis`, `update`. Untuk game yang sudah ada, `rombak` menggantikan `ide`. `dashboard`, `status`, `cek`, dan `uji` bisa dipakai kapan saja. Tulis perintah ke owner sebagai `/roblox-autopilot-horor:<nama>`.
+
+| Perintah | Boleh jalan kalau | Kerjakan menurut |
+| --- | --- | --- |
+| `ide` | Folder kosong, atau `ide` yang belum selesai | [ide-a](references/ide-a.md), lalu [ide-b](references/ide-b.md), lalu [ide-c](references/ide-c.md) |
+| `buat` | Persetujuan 2 tercatat | [persiapan](references/persiapan.md), [produksi](references/produksi.md), lalu [siap-review](references/siap-review.md) |
+| `revisi` | Ada prototipe atau game yang bisa dicoba | [perintah-lain](references/perintah-lain.md) |
+| `rilis` | Siap publik | Skill `peluncuran` |
+| `update` | Game sudah terbit | [perintah-lain](references/perintah-lain.md) |
+| `rombak` | Folder atau place sudah berisi game | Skill `rombak-game` |
+| `dashboard` | Selalu | [perintah-lain](references/perintah-lain.md) |
+| `status` | Ada `docs/studio/STATUS.md` | [perintah-lain](references/perintah-lain.md) |
+| `cek` | Selalu | [perintah-lain](references/perintah-lain.md) |
+| `uji` | Ada sesuatu yang bisa diuji | [perintah-lain](references/perintah-lain.md) |
+
+## Gerbang `ide` dan `rombak`
+
+Lewati berurutan sebelum pertanyaan pertama. Satu saja gagal: berhenti di situ. Jangan bertanya soal game, dan jangan mengusulkan konsep dulu.
+
+1. **Superpowers.** Skill `superpowers:brainstorming` harus ada di daftar skill sesi ini. Kalau tidak ada, jawab hanya dengan:
+
+   ```text
+   Perintah ini membutuhkan plugin superpowers, dan plugin itu belum aktif.
+   1. Ketik: /plugin install superpowers@claude-plugins-official
+   2. Ketik: /reload-plugins, atau buka sesi baru
+   3. Panggil lagi perintah yang tadi
+   ```
+
+2. **Berkas panduan.** Baca berkas langkah pertama di kolom "Kerjakan menurut".
+3. **MCP.** Muat `alat-mcp`, lalu jalankan `cek-mcp.md` untuk kesebelas alat, dengan panggilan sungguhan.
+4. **Isi folder.** Folder kosong: siapkan dari templat (`persiapan.md`) sebelum pertanyaan pertama, supaya setiap jawaban langsung punya tempat. Kalau ada pekerjaan yang belum selesai di `docs/studio/`, lanjutkan dari langkah terakhir. Kalau `ide` dipanggil di folder berisi game lain, tanyakan maksud owner.
+
+Di semua berkas panduan, `<PLUGIN>` berarti folder `${CLAUDE_PLUGIN_ROOT}`. Tulis folder itu lengkap dan di dalam tanda kutip saat menjalankan skripnya.
+
+**Berkas panduan wajib terbaca, di semua perintah.** Kalau izin membacanya ditolak, berhenti dan minta owner membuka `/permissions`, memilih Allow, lalu menambahkan `Read(~/.claude/plugins/cache/roblox-autopilot-horor/**)` sekali saja. Kalau plugin dipasang di tempat lain, pakai folder `${CLAUDE_PLUGIN_ROOT}`. Jangan bekerja dari ingatan atau tebakan.
+
+## Kalau dipanggil terlalu awal
+
+**Kalau syaratnya belum terpenuhi, jangan jalankan.** Jawab dalam tiga baris: tahap sekarang, apa yang kurang, dan perintah yang seharusnya. Contoh: `buat` tanpa rancangan yang disetujui dijawab dengan bagian yang belum disetujui dan `/roblox-autopilot-horor:ide`. Di folder tanpa proyek, arahkan ke `ide`, atau ke `rombak` kalau folder itu berisi game.
+
+## Berhenti dan menunggu owner
+
+- Berhenti hanya untuk: membenarkan ringkasan harapan (selalu, juga saat owner bilang cukup), melihat gambar konsep semua pilihan di langkah B (selalu, sebelum logo, UI, animasi, dan musik dibuat), memilih arah atau tingkat rombak, persetujuan rancangan menyeluruh, review akhir, revisi yang mengubah core loop, usulan update, publish, uang atau Robux, login, izin, menghapus karya owner, atau semua tugas terhambat.
+
+Selain itu, teruskan bekerja. Selama masih ada tugas yang bisa dikerjakan, jangan akhiri giliran.
+
+## Hemat token
+
+- Pembuat mengetes sekali per tugas terhadap "Selesai jika".
+- Agent QA hanya untuk data, pembelian, remote, teks pemain, dan akhir tahap.
+- Maksimal 2 putaran QA per tugas. Putaran kedua hanya mengetes temuan putaran pertama.
+- Tiga cara berbeda gagal: catat sebagai terhambat, lalu kerjakan tugas lain.
+- Temuan Berat yang masih terbuka menahan status siap review.
+- Muat hanya skill dan dokumen yang dibutuhkan tugas itu.
+- Periksa gambar dalam ukuran kecil dan gabungkan beberapa gambar menjadi satu lembar. Ukuran penuh hanya untuk hasil akhir.
+- Di akhir tahap, QA juga membandingkan game dengan galeri yang owner setujui, daftar lulus HUD, ketiga pilihan grafis, dan aturan shop. Penilainya bukan agent yang membuat.
+
+## Skill untuk tiap pekerjaan
+
+Muat skill plugin dengan namanya, misalnya `roblox-autopilot-horor:standar-hud`.
+
+| Pekerjaan | Skill |
+| --- | --- |
+| Desain, isi, chat, shop, rilis: selalu lebih dulu | `roblox-kids-audience` |
+| Gaya, efek, animasi, rasa aksi | `standar-visual` |
+| Memakai Blender, ArtCraft, atau Studio lewat MCP | `alat-mcp`, `roblox-asset-pipeline`, `roblox-studio-mcp` |
+| HUD, menu, setelan, bahasa, loading, sambung ulang | `standar-hud`, `roblox-ui`, `roblox-input` |
+| Suasana dan rasa hadir di dunia | `pengalaman-immersive`, `roblox-world-building` |
+| Alur masuk, lobby, room, dan main lagi | [alur-bermain](references/alur-bermain.md), `roblox-teleport-matchmaking`, `roblox-game-systems` |
+| Main bareng dan dunia yang hidup | `teman-dan-dunia`, `roblox-npc-ai` |
+| Musik dan efek suara | `selera-audio`, `roblox-audio` |
+| Kenapa pemain betah, dan skornya | `psikologi-pemain`, `audit-ketagihan` |
+| Shop dan harga | `psikologi-shop`, `roblox-monetization` |
+| FPS, memori, Low/Medium/High | `performa-game`, `roblox-performance` |
+| Curang dan remote | `anti-cheat`, `roblox-security`, `roblox-networking` |
+| Kendali owner dan tim di dalam game | `owner-panel` |
+| Kode Luau | `roblox-luau`, `roblox-architecture`, ditambah yang sesuai fiturnya: `roblox-data-stores`, `roblox-game-systems`, `roblox-characters-animation`, `roblox-physics`, `roblox-text-chat`, `roblox-teleport-matchmaking` |
+| Repo, Script Sync, tes, analytics | `roblox-tooling`, `roblox-testing`, `roblox-analytics-liveops` |
+| Tinjauan kode | `roblox-code-review`, agent `roblox-qa` |
+| Salinan dan mengembalikan | `cadangan` |
+| Bahan toko, trailer, DEV ke LIVE | `peluncuran` |
+
+Peran studio yang meninjau keputusan penting ada di [peran](references/peran.md). Patokan game santai dan ukuran rilis ada di [arah-utama](references/arah-utama.md). Dokumen proyek dan bentuk STATUS.md ada di [berkas-proyek](references/berkas-proyek.md).
+
+## Satu game, satu folder
+
+Setiap game berdiri sendiri. Bahannya hanya folder game yang sedang dibuka, plugin ini, dan jawaban owner.
+
+- Jangan membuka folder, dokumen, gambar, kode, atau hasil uji game owner yang lain, walaupun lokasinya diketahui, terdaftar di dashboard, atau bersebelahan dengan folder ini.
+- Jangan menyebut game owner yang lain di pertanyaan, pilihan, gambar, dokumen, atau laporan, juga bukan sebagai contoh, pembanding, atau hal yang dihindari.
+- Folder kerja aplikasi Craft dan place yang terbuka di Studio bisa berisi milik game lain. Yang bukan milik game ini tidak dibaca dan tidak dipakai.
+- Kalau berkas game ini terlanjur memuat isi dari game lain, sebutkan ke owner dan tawarkan untuk membersihkannya.
+- Pengecualian hanya kalau owner menyebut game lain dan memintanya, dan hanya untuk permintaan itu.
+
+## Lanjut kerja dan keamanan
+
+- Simpan progres di STATUS.md dan commit tiap tugas selesai, supaya sesi baru bisa melanjutkan hanya dengan membaca berkas, termasuk saat kuota atau konteks habis di tengah tugas.
+- Hanya satu sesi yang boleh mengubah Studio dan branch yang sama. Cek dulu apakah ada sesi lain yang aktif.
+- Bekerja hanya di game DEV. Jangan pernah publish sendiri.
+- Tulis jujur apa yang belum diuji.
+
+## Bagian plugin yang belum jadi
+
+Kit dasar dan Owner Panel sudah ada, tetapi baru terbukti di Studio. Modul Lobby dan Room belum dibuat, spesifikasinya di `${CLAUDE_PLUGIN_ROOT}/kit/LOBBY.md`. Bagian Owner Panel yang butuh akun kedua, dua server, atau server Roblox asli tertulis di `${CLAUDE_PLUGIN_ROOT}/kit/PANEL.md`. Katakan itu terus terang ke owner, dan coba bagian itu bersama owner di DEV sebelum rilis.

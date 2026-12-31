@@ -1,0 +1,175 @@
+# roblox-autopilot-horor
+
+Plugin Claude Code khusus untuk membuat **game horor Roblox**, dari ide mentah sampai siap kamu review, lengkap dengan bahan peluncurannya. Kamu membawa ide, memilih, menyetujui, mencoba, dan publish. Sisanya dikerjakan agent.
+
+> **Status: versi 0.1.0, belum siap dipakai.** Plugin ini berdiri sendiri. Isinya disalin dari `roblox-autopilot` 0.6.1 dan **masih memakai aturan game anak**. Aturan horornya dikerjakan menurut [promptnya](docs/prompt-roblox-autopilot-horor.md). Kemajuannya di [STATUS.md](STATUS.md).
+
+## Yang harus ada dulu
+
+1. **Claude Code**, Git, dan `gh` yang sudah login ke akun yang punya akses ke repo ini (`gh auth login`, lalu `gh auth setup-git`).
+2. **Superpowers.** Wajib. Di dalam Claude Code, ketik:
+
+   ```text
+   /plugin install superpowers@claude-plugins-official
+   ```
+
+3. **Python 3.9 atau lebih baru**, dengan perintah `python`, untuk dashboard, folder game baru, cadangan, dan skor audit. **Git LFS**, untuk berkas seni.
+4. **Sebelas MCP** di bagian bawah halaman ini.
+
+## Pasang, perbarui, copot
+
+Pasang di semua folder:
+
+```text
+claude plugin marketplace add mnafies/roblox-autopilot-horor
+claude plugin install roblox-autopilot-horor@roblox-autopilot-horor
+```
+
+**Sekali saja setelah memasang**, izinkan agent membaca berkas panduan plugin, supaya tidak bertanya terus. Di dalam Claude Code ketik `/permissions`, pilih Allow, lalu tambahkan aturan ini di setelan pengguna:
+
+```text
+Read(~/.claude/plugins/cache/roblox-autopilot-horor/**)
+```
+
+Selama masih diuji, pasang hanya di satu folder. Buka terminal di folder itu, lalu jalankan:
+
+```text
+claude plugin marketplace add mnafies/roblox-autopilot-horor --scope local
+claude plugin install roblox-autopilot-horor@roblox-autopilot-horor --scope local
+```
+
+Jangan memakai `--scope project`. Cara itu membuat `.claude/settings.json` lebih dulu, sehingga daftar izin dari templat game tidak terpasang dan agent bertanya terus.
+
+Buka `claude` di folder itu dan setujui pertanyaan apakah foldernya kamu percaya. Sebelum disetujui, Claude Code mengabaikan daftar izinnya.
+
+Perbarui, lalu buka sesi baru:
+
+```text
+claude plugin marketplace update roblox-autopilot-horor
+claude plugin update roblox-autopilot-horor@roblox-autopilot-horor
+```
+
+Copot:
+
+```text
+claude plugin uninstall roblox-autopilot-horor@roblox-autopilot-horor
+claude plugin marketplace remove roblox-autopilot-horor
+```
+
+Kalau dipasang di satu folder saja, buka terminal di folder itu dan cukup jalankan ini:
+
+```text
+claude plugin uninstall roblox-autopilot-horor@roblox-autopilot-horor --scope local
+```
+
+**Hati-hati:** `marketplace remove` mencopot plugin dari semua folder, walaupun diberi `--scope local`. Jalankan hanya kalau plugin tidak dipakai lagi di folder mana pun.
+
+Daftar game dan dashboard ada di folder `.roblox-autopilot-horor` milik pengguna, dan tidak ikut tercopot. Matikan dashboard dulu kalau mau menghapusnya.
+
+## Sepuluh perintah
+
+Buka Claude Code di folder game, lalu ketik salah satu. Kalimat biasa juga dikenali, misalnya "lanjutkan game-nya".
+
+| Perintah | Kapan dipakai |
+| --- | --- |
+| `/roblox-autopilot-horor:ide` | Mulai game baru dari ide mentah, di folder kosong |
+| `/roblox-autopilot-horor:buat` | Membangun game setelah rancangan kamu setujui, atau melanjutkan yang terputus |
+| `/roblox-autopilot-horor:revisi` | Mengubah sesuatu setelah kamu mencobanya |
+| `/roblox-autopilot-horor:rilis` | Memandu kamu memasang bahan dan publish |
+| `/roblox-autopilot-horor:update` | Merencanakan isi baru untuk game yang sudah terbit |
+| `/roblox-autopilot-horor:rombak` | Memperbaiki game yang sudah ada |
+| `/roblox-autopilot-horor:dashboard` | Membuka halaman kemajuan di browser |
+| `/roblox-autopilot-horor:status` | Melihat sudah sampai mana |
+| `/roblox-autopilot-horor:cek` | Memeriksa alat, izin, dan setelan |
+| `/roblox-autopilot-horor:uji` | Menguji bug, cheat, performa, HUD, shop, dan keamanan anak |
+
+Urutan biasa: `cek`, `ide`, `buat`, `revisi`, `rilis`, `update`.
+
+## Dashboard
+
+`/roblox-autopilot-horor:dashboard` membuka semua game kamu di `http://localhost:7980`. Simpan sebagai bookmark. Halamannya memperbarui diri sendiri, tanpa memakai token.
+
+- **Tanpa Claude Code:** klik dua kali `Buka Dashboard.cmd` di folder `.roblox-autopilot-horor`, di folder pengguna kamu. Minta "buat pintasan dashboard di Desktop" kalau mau ikonnya di sana.
+- **Catatan** yang kamu tulis di sana masuk ke `CATATAN.md`, lalu dikerjakan agent saat kamu memanggil `revisi`.
+- **Aman:** hanya bisa dibuka dari komputer ini, dan hanya membaca folder game yang terdaftar.
+- **Mematikan:** tombol di kiri bawah. Kalau tidak, dashboard tetap hidup sampai komputer dimatikan.
+- **Port 7980 terpakai aplikasi lain:** agent menyebutkan alamat penggantinya.
+
+## Kapan kamu harus menjawab
+
+| Saat | Yang diminta |
+| --- | --- |
+| Awal `ide` | Menjawab pertanyaan satu per satu, lalu membenarkan ringkasan harapanmu |
+| Setelah itu | Melihat satu gambar konsep per pilihan, lalu menyebut mana yang diteruskan atau diubah |
+| **Persetujuan 1** | Memilih satu pilihan game yang sudah lengkap dengan logo, UI, animasi, dan musik, serta alur bermainnya: langsung main, atau lewat lobby dan room |
+| **Persetujuan 2** | Menyetujui rancangan menyeluruh, termasuk semua UI dan aset |
+| **Persetujuan 3** | Mencoba game jadi di HP dan PC |
+| Selama `rombak` | Memilih seberapa besar perubahannya |
+| Kapan saja | Login, izin, uang atau Robux, publish, dan menghapus karyamu |
+
+Di luar itu agent bekerja sendiri. Agent tidak pernah publish, memakai Robux, atau memposting.
+
+## Model dan effort yang disarankan
+
+Titik mulai, belum diukur di proyek nyata.
+
+| Pekerjaan | Model | Effort |
+| --- | --- | --- |
+| `ide`, `rombak`, dan tahap Prototipe | Opus terbaru | high |
+| Sisa `buat`, `revisi`, `uji`, `update` | Opus terbaru | medium, naikkan ke high kalau macet |
+| `status`, `cek`, `dashboard`, `rilis` | Sonnet terbaru | medium |
+
+Ganti dengan `/model` dan `/effort`.
+
+## Sebelas MCP
+
+Pasang aplikasinya dulu, buka, lalu daftarkan lewat Command Prompt (cmd). Jalankan `claude mcp list` untuk melihat yang sudah terdaftar. Setelah mendaftar, buka sesi baru dan ketik `/roblox-autopilot-horor:cek`.
+
+| Nama MCP | Aplikasi | Dipakai untuk |
+| --- | --- | --- |
+| `Roblox_Studio` | Roblox Studio | Merakit, mencoba, dan merekam game |
+| `blender` | Blender dengan add-on Blender MCP | Model 3D dan animasi R6 |
+| `figcraft` | ArtCraft FigCraft | UI dan prototipe |
+| `vectorcraft` | ArtCraft VectorCraft | Ikon, logo, badge |
+| `photocraft` | ArtCraft PhotoCraft | Thumbnail dan ikon game |
+| `effectcraft` | ArtCraft EffectCraft | Efek partikel dan gerak logo |
+| `soundcraft` | ArtCraft SoundCraft | Musik dan efek suara |
+| `filmcraft` | ArtCraft FilmCraft | Trailer |
+| `solidcraft` | SolidCraft | Bentuk presisi |
+| `materialcraft` | MaterialCraft | Material prosedural |
+| `texturecraft` | TextureCraft | Tekstur khusus model |
+
+**Roblox Studio.** Nyalakan server MCP di Studio, di setelan Assistant bagian MCP Servers, lalu:
+
+```text
+claude mcp add --scope user Roblox_Studio -- cmd.exe /c "%LOCALAPPDATA%\Roblox\mcp.bat"
+```
+
+**Blender.** Pasang Blender MCP beserta add-on-nya, nyalakan servernya di Blender, lalu daftarkan berkas `blender-mcp.exe` hasil pemasangan itu:
+
+```text
+claude mcp add --scope user blender -- "<folder pemasangan>\server\Scripts\blender-mcp.exe"
+```
+
+**Aplikasi Craft.** Polanya sama untuk semua. Ganti `<AGENTS>` dengan folder `ArtCraft\Agents` di Documents milikmu. Kalau Documents ada di OneDrive, pakai lokasi OneDrive-nya.
+
+```text
+claude mcp add --scope user figcraft -- "C:\Program Files\ArtCraft\FigCraft\figcraft-cli.exe" mcp --automation-read-root "<AGENTS>\FigCraft" --automation-write-root "<AGENTS>\FigCraft"
+claude mcp add --scope user photocraft -- "C:\Program Files\ArtCraft\PhotoCraft\photocraft-cli.exe" mcp --automation-read-root "<AGENTS>\PhotoCraft" --automation-write-root "<AGENTS>\PhotoCraft"
+claude mcp add --scope user soundcraft -- "C:\Program Files\ArtCraft\SoundCraft\soundcraft-cli.exe" mcp --automation-read-root "<AGENTS>\SoundCraft" --automation-write-root "<AGENTS>\SoundCraft"
+claude mcp add --scope user effectcraft -- "C:\Program Files\ArtCraft\EffectCraft\effectcraft-cli.exe" mcp --automation-read-root "<AGENTS>\EffectCraft" --automation-write-root "<AGENTS>\EffectCraft"
+claude mcp add --scope user materialcraft -- "C:\Program Files\MaterialCraft\materialcraft-cli.exe" mcp --automation-read-root "<AGENTS>\MaterialCraft" --automation-write-root "<AGENTS>\MaterialCraft"
+claude mcp add --scope user texturecraft -- "C:\Program Files\TextureCraft\texturecraft-cli.exe" mcp --automation-read-root "<AGENTS>\TextureCraft" --automation-write-root "<AGENTS>\TextureCraft"
+claude mcp add --scope user vectorcraft -- "C:\Program Files\ArtCraft\VectorCraft\vectorcraft-cli.exe" mcp
+claude mcp add --scope user solidcraft -- "C:\Program Files\SolidCraft\solidcraft-cli.exe" mcp
+claude mcp add --scope user filmcraft -- "C:\Program Files\ArtCraft\FilmCraft\filmcraft-cli.exe" --bridge 127.0.0.1:47610 mcp
+```
+
+FilmCraft hanya menjawab kalau aplikasinya terbuka dengan akses kontrol untuk agent menyala. Baru dibutuhkan saat membuat trailer.
+
+## Untuk yang mengembangkan plugin ini
+
+- Cara membangun: [docs/MEMBANGUN.md](docs/MEMBANGUN.md). Yang belum selesai: [STATUS.md](STATUS.md).
+- Rancangan dan risetnya: [prompt](docs/prompt-roblox-autopilot-horor.md) dan [riset](docs/riset-horor.md).
+- Bahan dari luar dan lisensinya: [THIRD_PARTY.md](THIRD_PARTY.md).
+- Sebelum push: `python tests/cek_isi.py`, `python -m unittest discover tests`, dan `claude plugin validate --strict .`. Setelah mengubah dashboard, jalankan juga `tests/peramban.cjs`.

@@ -1,0 +1,37 @@
+# Perintah lain
+
+## status, cek, uji
+
+- `status` menampilkan satu layar di terminal: tahap sekarang, hasil terakhir dengan buktinya, tugas berikutnya, hambatan, dan yang ditunggu dari owner.
+- `cek`: periksa superpowers, semua MCP, Studio dan place yang terbuka, izin, dan setelan game. Hasilnya satu tabel: siap atau belum, dan cara memperbaikinya. Tidak mengubah apa pun.
+- `uji`: jalankan agent `roblox-qa` untuk bug, cheat, performa, HUD, shop, dan keamanan anak, atau hanya bagian yang owner sebut. Hasilnya daftar temuan menurut beratnya, dengan bukti. Simpan laporannya di `docs/studio/bukti/uji-<tanggal>/qa-1.md`. Tidak memperbaiki sebelum owner minta, kecuali dipanggil dari `buat`.
+
+Untuk `cek`, pakai langkah di `cek-mcp.md` milik skill `alat-mcp`, lalu tambahkan superpowers, placeId, setelan yang harus diklik owner, dan sisa ruang disk.
+
+## revisi
+
+- `revisi`: kumpulkan semua catatan owner, termasuk yang ada di CATATAN.md, kerjakan dalam satu putaran, lalu jawab satu per satu apa yang berubah dan cara melihatnya. Kalau catatan mengubah core loop atau menambah sistem, sebutkan dampaknya dan minta persetujuan dulu.
+- Setelah satu catatan selesai, ubah `Status: baru` menjadi `Status: selesai` di CATATAN.md dan isi `Jawaban:`. Dashboard menampilkannya ke owner.
+- Buat titik kembali yang ringan sebelum mulai (`cadangan`), dan jalankan QA setelah satu putaran selesai.
+
+## update
+
+- `update`: dipakai setelah game terbit. Baca data pemain, laporan, dan tema ulasan, usulkan satu update beserta alasannya, lalu setelah owner setuju kerjakan di DEV dengan alur yang sama. **Masalah berat didahulukan:** kalau data hilang, pembelian gagal, ada celah cheat, atau game crash, sarankan sakelar atau Emergency di Owner Panel, siapkan perbaikan kecil di DEV, lalu pandu owner menerbitkannya atau kembali ke versi lama. Kalau data belum bisa dibaca, minta owner mengunduh atau memfoto dashboard-nya.
+- **Setelah owner publish:** pandu tahap evaluasi Roblox sampai game terbuka untuk anak, sesuai `roblox-kids-audience`. Baca data analytics, lalu usulkan satu update pada satu waktu.
+- Tahap evaluasi, analytics, dan rencana isi ada di skill `peluncuran`.
+
+## dashboard
+
+Jalankan dari folder proyek, lalu berikan alamat yang dicetaknya ke owner:
+
+```text
+python "<PLUGIN>/dashboard/dashboard.py" buka --proyek .
+```
+
+- Perintah yang sama membuka halaman yang sudah berjalan. Alamat bawaannya `http://localhost:7980`. Kalau port itu dipakai aplikasi lain, alamat yang dicetak berbeda, jadi sebutkan dengan jelas.
+- `--halaman rancangan` membuka halaman tertentu: `ringkasan`, `progres`, `rancangan`, `dokumen`, `aset`, `hasil`, `kualitas`, `peluncuran`, `setelah-rilis`, `riwayat`.
+- Folder yang punya `docs/studio/` tetapi belum terdaftar: `dashboard.py daftarkan .`. Tambahkan `--baca-saja` untuk game yang tidak dibuat dengan plugin ini. Tanpa `docs/studio/`, buka saja daftar semua game.
+- Perintah lain: `daftar`, `lepas FOLDER`, `matikan`, `port ANGKA`, dan `pintasan` (ikon di Desktop, hanya kalau owner memintanya).
+- Pintasan tanpa Claude Code: `Buka Dashboard.cmd` di folder `.roblox-autopilot-horor` milik pengguna.
+
+Dashboard hanya menampilkan berkas proyek, jadi tidak ada laporan kedua yang perlu ditulis. Persetujuan 1, 2, dan 3 tetap dijawab di Claude Code. Yang bisa owner tulis dari sana hanya catatan ke CATATAN.md dan centang di PASANG.md.
