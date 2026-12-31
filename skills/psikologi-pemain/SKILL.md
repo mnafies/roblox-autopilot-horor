@@ -6,7 +6,7 @@ user-invocable: false
 
 # Psikologi pemain: nyaman, suka, betah, kembali
 
-Targetnya pemain **ingin** main lagi, bukan merasa rugi kalau berhenti. Kalau bertabrakan dengan batas di `roblox-kids-audience`, batas itu yang menang.
+Targetnya pemain **ingin** main lagi, bukan merasa rugi kalau berhenti. Kalau bertabrakan dengan batas di `batas-dan-rating`, batas itu yang menang.
 
 | Tujuan | Prinsip | Wujudnya di game |
 | --- | --- | --- |

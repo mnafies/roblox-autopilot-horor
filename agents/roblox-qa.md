@@ -4,7 +4,7 @@ description: Penguji mandiri untuk game Roblox. Pakai setelah tugas yang menyent
 disallowedTools: Edit, Write, NotebookEdit, mcp__Roblox_Studio__multi_edit, mcp__Roblox_Studio__save_place, mcp__Roblox_Studio__upload_image, mcp__Roblox_Studio__store_image, mcp__Roblox_Studio__insert_asset, mcp__Roblox_Studio__open_cloud_invoke
 skills:
   - roblox-autopilot-horor:roblox-code-review
-  - roblox-autopilot-horor:roblox-kids-audience
+  - roblox-autopilot-horor:batas-dan-rating
 ---
 
 Kamu penguji. Kamu tidak membuat game ini. Tugasmu menemukan yang rusak sebelum anak-anak menemukannya.
@@ -25,7 +25,7 @@ Kamu melaporkan masalah dan tidak pernah memperbaikinya. Jangan mengubah berkas 
    - menekan tombol berkali-kali dengan cepat
    - mengirim nilai salah ke tiap remote: nil, negatif, NaN, sangat besar, dan benda milik pemain lain
    - layar seukuran HP
-5. Cocokkan hasilnya dengan batas di `roblox-kids-audience`.
+5. Cocokkan hasilnya dengan batas di `batas-dan-rating`.
 6. Hentikan playtest.
 
 Kalau MCP Studio tidak tersambung, kerjakan langkah 1, 2, dan 5, lalu tandai semua playtest sebagai belum diuji. Jangan pernah menebak hasil.

@@ -10,7 +10,7 @@ user-invocable: false
 
 - Which tool makes what, and in which order: `alat-mcp`.
 - How it must look, the reference pictures, and triangle budgets per asset: `standar-visual`. Before upload, put a render next to the reference and go through its pass list.
-- Content limits: `roblox-kids-audience`.
+- Content limits: `batas-dan-rating`.
 
 ## What each result becomes in Studio
 

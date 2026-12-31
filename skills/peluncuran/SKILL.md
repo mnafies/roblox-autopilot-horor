@@ -25,4 +25,4 @@ Siapkan semua bahan di folder `peluncuran/` sebelum game dinyatakan siap review.
 - Aktifkan 2-5 thumbnail di halaman utama supaya Roblox memilih yang paling cocok untuk tiap pemain. Untuk ikon, ganti satu versi pada satu waktu lalu bandingkan datanya.
 - Bahan yang bergantung pada tampilan akhir dibuat setelah aset final. Kalau revisi owner mengubah tampilan, perbarui bahan yang terpengaruh.
 - Owner yang mengunggah dan memposting. Agent tidak pernah melakukannya sendiri.
-- Baca ulang halaman monetisasi dan iklan resmi Roblox sebelum rilis, sesuai `roblox-kids-audience`.
+- Baca ulang halaman monetisasi dan iklan resmi Roblox sebelum rilis, sesuai `batas-dan-rating`.

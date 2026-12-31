@@ -2,7 +2,7 @@
 
 Skill adalah perintah yang diikuti agent, jadi setiap bahan dari luar dibaca seluruhnya, dikunci ke satu commit, dan dicatat di sini.
 
-**Urutan yang menang kalau bertentangan:** `roblox-kids-audience`, lalu dokumentasi resmi Roblox, lalu aturan plugin, lalu skill pihak ketiga.
+**Urutan yang menang kalau bertentangan:** `batas-dan-rating`, lalu dokumentasi resmi Roblox, lalu aturan plugin, lalu skill pihak ketiga.
 
 ## 1. Skill `roblox-*` dari EL4CTEO/roblox-skills
 
@@ -10,7 +10,7 @@ Skill adalah perintah yang diikuti agent, jadi setiap bahan dari luar dibaca sel
 - Lisensi: MIT, `LICENSES/roblox-skills-MIT.txt`
 - 22 skill: `roblox-analytics-liveops`, `roblox-architecture`, `roblox-audio`, `roblox-characters-animation`, `roblox-code-review`, `roblox-data-stores`, `roblox-game-systems`, `roblox-input`, `roblox-luau`, `roblox-monetization`, `roblox-networking`, `roblox-npc-ai`, `roblox-performance`, `roblox-physics`, `roblox-security`, `roblox-studio-mcp`, `roblox-teleport-matchmaking`, `roblox-testing`, `roblox-text-chat`, `roblox-tooling`, `roblox-ui`, `roblox-world-building`
 - Tidak disalin: `roblox-open-cloud`. Penggantinya skill Studio `rbx-open-cloud-usage`.
-- Milik plugin sendiri, bukan dari paket itu: `roblox-kids-audience` dan `roblox-asset-pipeline`.
+- Milik plugin sendiri, bukan dari paket itu: `roblox-asset-pipeline`.
 
 ### Yang diubah dari aslinya
 
@@ -26,7 +26,7 @@ Semua skill: deskripsi dipendekkan, `user-invocable: false` ditambahkan, dan ruj
 | `roblox-security` | Contoh ban otomatis diganti dengan ban yang hanya dipanggil dari Owner Panel |
 | `roblox-tooling`, `roblox-architecture` | Script Sync menjadi bawaan. Rojo hanya untuk proyek yang sudah memakainya, versi 7.8.1 |
 | `roblox-studio-mcp` | Edit di berkas, simpan place tiap tugas, tidak pernah publish, nama alat skill terbaru, alat generator tidak menggantikan alat pemilik |
-| `roblox-characters-animation` | Game baru dikunci ke R6 |
+| `roblox-characters-animation` | Game baru dikunci ke R15, dengan sendi `AnimationConstraint` |
 | `roblox-audio` | Audio API menjadi bawaan |
 | `roblox-ui`, `roblox-input` | Ukuran sentuh menunjuk ke `standar-hud`, label tombol memakai `Ui.key` dari Kit dasar, getaran memakai `HapticEffect` |
 | `roblox-performance`, `roblox-world-building` | Target menunjuk ke `performa-game`, pencahayaan memakai `Realistic` |

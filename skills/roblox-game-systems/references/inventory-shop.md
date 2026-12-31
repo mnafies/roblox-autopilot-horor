@@ -164,4 +164,4 @@ Robux purchases go through developer products and `ProcessReceipt` instead (`rob
   `AlignPosition`/`AlignOrientation` (see `roblox-physics` recipes) — or all clients animate every pet
   locally from the owner's position (no physics, cheapest for many pets).
 - Hatching/random pets bought with Robux or Robux-bought currency are **paid random items**: do not build
-  them. Random pets earned only by playing are fine (`roblox-kids-audience`).
+  them. Random pets earned only by playing are fine (`batas-dan-rating`).

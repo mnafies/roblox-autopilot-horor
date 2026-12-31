@@ -17,7 +17,7 @@ Untuk `cek`, pakai langkah di `cek-mcp.md` milik skill `alat-mcp`, lalu tambahka
 ## update
 
 - `update`: dipakai setelah game terbit. Baca data pemain, laporan, dan tema ulasan, usulkan satu update beserta alasannya, lalu setelah owner setuju kerjakan di DEV dengan alur yang sama. **Masalah berat didahulukan:** kalau data hilang, pembelian gagal, ada celah cheat, atau game crash, sarankan sakelar atau Emergency di Owner Panel, siapkan perbaikan kecil di DEV, lalu pandu owner menerbitkannya atau kembali ke versi lama. Kalau data belum bisa dibaca, minta owner mengunduh atau memfoto dashboard-nya.
-- **Setelah owner publish:** pandu tahap evaluasi Roblox sampai game terbuka untuk anak, sesuai `roblox-kids-audience`. Baca data analytics, lalu usulkan satu update pada satu waktu.
+- **Setelah owner publish:** pandu tahap evaluasi Roblox sampai game terbuka untuk anak, sesuai `batas-dan-rating`. Baca data analytics, lalu usulkan satu update pada satu waktu.
 - Tahap evaluasi, analytics, dan rencana isi ada di skill `peluncuran`.
 
 ## dashboard

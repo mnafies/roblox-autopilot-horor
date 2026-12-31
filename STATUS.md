@@ -1,22 +1,37 @@
 # Status plugin roblox-autopilot-horor
 
-**Folder sudah disiapkan (1 Januari 2027). Aturan horor belum dikerjakan.** Langkah berikutnya: Tahap 1 di `docs/prompt-roblox-autopilot-horor.md`.
+**Tahap 1 selesai. Tahap 2 sedang dikerjakan (1 Januari 2027).** Tahapnya ada di bagian 12 `docs/prompt-roblox-autopilot-horor.md`.
 
 Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 (commit `7981cea`), dan tidak tersambung lagi ke sana.
+
+| Tahap | Keadaan |
+| --- | --- |
+| 1. Aturan dasar dan skill `horor` | Selesai |
+| 2. Sisa aturan anak diganti, lembar uji seram, uji percakapan | Sedang dikerjakan |
+| 3. Dashboard, Kit, ruang uji kecil | Belum |
+| 5. Lobby 1-4 orang, README, CHANGELOG, POLA-GENRE | Belum |
+| 4. Langkah A-C bersama owner | Disiapkan setelah tahap 5 |
 
 ## Sudah selesai
 
 - Nama plugin, awalan perintah, marketplace, folder data (`~/.roblox-autopilot-horor/`), dan alamat dashboard (`http://localhost:7980`) dipisah dari `roblox-autopilot`.
 - Riset horor (`docs/riset-horor.md`) dan prompt (`docs/prompt-roblox-autopilot-horor.md`).
+- **H01** Skill `batas-dan-rating` menggantikan `roblox-kids-audience`. Setiap butir batas belanja lama dijaga oleh `tests/test_aturan.py`.
+- **H02** `game-director`, `CLAUDE.md.templat`, dan `THIRD_PARTY.md`: tujuan horor, urutan yang menang, gerbang plugin saudaranya, dan hanya horor 16+.
+- Skill `horor` dengan sepuluh referensi. `pengalaman-immersive` dan `teman-dan-dunia` digabung ke dalamnya, jadi jumlah skill turun dari 50 ke 49.
 
 ## Sedang dikerjakan
 
-Tidak ada.
+Tahap 2: H03 sampai H10 dan `templat/uji-seram/`.
 
 ## Berikutnya
 
-1. Tahap 1: H01, H02, dan skill `horor`.
-2. Tahap 2, 3, 5, lalu 4 menurut bagian 12 di prompt. Tahap 4 terakhir karena membutuhkan owner.
+1. Uji percakapan tahap 2, dan hasilnya disimpan.
+2. Tahap 3, 5, lalu persiapan tahap 4.
+
+## Menunggu owner
+
+Belum ada.
 
 ## Belum diuji
 
@@ -30,3 +45,13 @@ Tidak ada.
 - `roblox-autopilot` tidak diubah dari repo ini. Tidak ada penyamaan otomatis di antara keduanya.
 - Setiap game berdiri sendiri. Game owner yang lain tidak dibaca, dibandingkan, atau disebut.
 - Keputusan tentang isi game ada di bagian 1 prompt.
+
+## Keputusan sementara
+
+Diambil sendiri saat owner tidak ada. Semuanya mudah dibatalkan.
+
+| Keputusan | Alasannya |
+| --- | --- |
+| `pengalaman-immersive` dan `teman-dan-dunia` digabung ke `horor`, bukan diperbaiki terpisah | Aturannya bertabrakan dengan horor, dan jatah deskripsi skill terbatas |
+| Rumah sakit jiwa sebagai hiasan seram ikut dilarang | Lanjutan dari larangan gangguan mental sebagai sumber kengerian |
+| Angka awal di skill `horor` (tanda bahaya 2,5 detik, tenggang 10 detik, ulang paling lama 3 menit, dan lainnya) | Dugaan yang ditandai "titik awal", diganti hasil uji tiap game |

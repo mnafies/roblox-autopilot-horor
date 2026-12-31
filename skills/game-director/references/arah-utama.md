@@ -24,7 +24,7 @@ Bawaannya, game cocok untuk pemain Roblox yang ingin bersantai:
 
 | Wajib di semua game | Bila cocok, director yang mengusulkan |
 | --- | --- |
-| Kit dasar, anti-cheat, tiga unsur immersive andalan, tiga momen wow, gerak dasar dan aksi inti, batas di `roblox-kids-audience`, paket peluncuran | Siang dan malam, cuaca, hewan, adegan sinematik, peta kecil, party, server privat, event, cerita panjang, NPC |
+| Kit dasar, anti-cheat, tiga unsur immersive andalan, tiga momen wow, gerak dasar dan aksi inti, batas di `batas-dan-rating`, paket peluncuran | Siang dan malam, cuaca, hewan, adegan sinematik, peta kecil, party, server privat, event, cerita panjang, NPC |
 
 - Patokan rilis pertama: satu core loop, 1-3 map atau area, sekitar 40 aset unik, dan 10-15 layar di luar layar bawaan Kit dasar. Lebih dari itu masuk rencana update, kecuali owner meminta.
 - Kalau pekerjaan membengkak, kurangi jumlah isi, bukan mutunya. Sebutkan apa yang dipindah ke update.

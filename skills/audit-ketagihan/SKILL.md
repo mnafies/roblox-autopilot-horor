@@ -10,7 +10,7 @@ Skor di sini menilai **bukti bahwa pemain ingin main lagi**, bukan banyaknya fit
 
 Bobotnya disusun dari riset dan belum divalidasi. Katakan ini sekali di laporan.
 
-Kapan dijalankan dan syarat lulusnya ada di `psikologi-pemain`. Batas untuk anak ada di `roblox-kids-audience`. Tanda merah di sini adalah cara memeriksanya.
+Kapan dijalankan dan syarat lulusnya ada di `psikologi-pemain`. Batas untuk anak ada di `batas-dan-rating`. Tanda merah di sini adalah cara memeriksanya.
 
 ## Langkah
 

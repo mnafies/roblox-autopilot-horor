@@ -90,7 +90,7 @@ Aturannya:
 
 - Kedua aturan di atas, ciri khas dan pencocokan harapan, tetap berlaku untuk isi yang baru ditambahkan. Daftar "Sama di semua pilihan" juga tetap ada di halaman.
 - Pilihan harus benar-benar berbeda dalam cara main, cerita, atau suasana, bukan hanya beda warna.
-- Semua pilihan harus lolos batas di `roblox-kids-audience` dan bisa diselesaikan. Semuanya harus sesuai HARAPAN.md, dibuktikan dengan pencocokan harapan. Jangan masukkan pilihan pengisi.
+- Semua pilihan harus lolos batas di `batas-dan-rating` dan bisa diselesaikan. Semuanya harus sesuai HARAPAN.md, dibuktikan dengan pencocokan harapan. Jangan masukkan pilihan pengisi.
 - Semua pilihan adalah versi berbeda dari ide owner. Satu di antaranya, dan hanya satu, adalah **pilihan kejutan**: lebih berani dari ide awal owner, tetapi tetap mengejar rasa yang owner cari. Beri label "Kejutan", lalu sebutkan bagian mana yang menyimpang dari jawaban owner dan kenapa itu layak dicoba.
 - **Judul ditetapkan di putaran 2**, bersama pilihan owner. Judul harus pendek, mudah diucapkan dan dicari anak, menggambarkan gamenya, orisinal, dan belum dipakai game lain di Roblox. Cek dulu lewat pencarian. Setelah dipilih, jangan diganti-ganti.
 - Director memberi satu rekomendasi beserta alasannya. Pilihan kejutan boleh direkomendasikan kalau memang paling kuat.

@@ -1,12 +1,12 @@
 # {{NAMA}}
 
-Game Roblox yang dibuat dengan plugin `roblox-autopilot-horor`. Bicara dengan owner dalam bahasa Indonesia yang sederhana. Semua yang dilihat pemain memakai bahasa Inggris.
+Game horor Roblox (16 tahun ke atas) yang dibuat dengan plugin `roblox-autopilot-horor`. Bicara dengan owner dalam bahasa Indonesia yang sederhana. Semua yang dilihat pemain memakai bahasa Inggris.
 
 ## Cara kerja
 
 - Semua pekerjaan game mengikuti skill `roblox-autopilot-horor:game-director`. Muat skill itu di awal sesi, lalu baca `docs/studio/STATUS.md`.
 - **Superpowers** hanya dipakai di langkah A perintah `ide` dan langkah Tanya milik `rombak`. Produksi mengikuti `game-director`, walaupun superpowers memuat aturannya sendiri di setiap sesi.
-- **Urutan yang menang** kalau aturan bertentangan: `roblox-kids-audience` dengan batasnya, dokumentasi resmi Roblox, aturan plugin, lalu skill pihak ketiga.
+- **Urutan yang menang** kalau aturan bertentangan: `batas-dan-rating`, dokumentasi resmi Roblox, aturan plugin, lalu skill pihak ketiga.
 
 Perbedaan yang sudah diketahui antara skill pihak ketiga dan dokumentasi Roblox (dicek 30 Desember 2026):
 
@@ -51,6 +51,8 @@ Yang disambungkan empat folder ini, bukan service tempatnya berada. Buat dulu fo
 
 ## Batas
 
+- Rating game ini tertulis di `docs/studio/HARAPAN.md` dan tidak diubah tanpa persetujuan owner. Tidak pernah dibuka ke umur di bawah 16.
+- Bab setelah 10-15 menit pertama tidak dibuat sebelum gerbang uji seram lulus. Agent tidak menilai sendiri apakah game ini seram.
 - Game ini berdiri sendiri. Jangan membaca, membandingkan, atau menyebut game owner yang lain, kecuali owner memintanya.
 - Studio MCP hanya untuk game DEV. Cocokkan placeId dengan STATUS.md sebelum mengubah apa pun.
 - Publish, uang atau Robux, menghapus karya owner, dan mengirim repo ke internet selalu ditanyakan dulu.

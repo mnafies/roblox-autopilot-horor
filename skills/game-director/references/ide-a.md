@@ -17,7 +17,7 @@ Mulai hanya setelah gerbang di `game-director/SKILL.md` lulus.
   - HP dan perangkat yang owner punya untuk mengetes
   - Yang akan membuat owner kecewa walaupun game-nya jadi
 - Jangan tanyakan yang sudah terjawab, atau hal teknis yang bisa diputuskan sendiri. Sebutkan keputusan itu supaya owner bisa mengoreksi.
-- **Jelaskan jalur ke pemain anak sejak awal.** Game baru dinilai dulu lewat pemain 16 tahun ke atas, baru bisa dibuka untuk anak. Jadi game untuk anak juga harus seru untuk remaja dan orang tua. Sebutkan syarat akun dan biayanya dari `roblox-kids-audience`, dan cek apakah akun owner sudah siap, karena ini bisa memakan waktu.
+- **Jelaskan jalur ke pemain anak sejak awal.** Game baru dinilai dulu lewat pemain 16 tahun ke atas, baru bisa dibuka untuk anak. Jadi game untuk anak juga harus seru untuk remaja dan orang tua. Sebutkan syarat akun dan biayanya dari `batas-dan-rating`, dan cek apakah akun owner sudah siap, karena ini bisa memakan waktu.
 - Beri pendapat sebagai ahli: tantang ide yang lemah dan tawarkan versi yang lebih kuat.
 - Cek game serupa di Roblox, lalu sebutkan apa yang membuat game ini berbeda.
 - **Pertanyaan berhenti lebih awal hanya kalau owner jelas menyuruh berhenti bertanya**, misalnya "cukup", "jangan tanya lagi", atau "sisanya terserah kamu". Sisanya lalu diisi dengan asumsi yang ditandai jelas.

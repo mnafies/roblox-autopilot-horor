@@ -15,7 +15,7 @@ Agent bertindak sebagai game director berpengalaman yang memimpin studio lengkap
 | Audio director | Tema musik, efek suara, suasana |
 | Technical director | Arsitektur, performa, keamanan |
 | Producer | Ruang lingkup, urutan kerja, risiko, dan menjaga game tetap santai dan ringan |
-| QA dan keamanan anak | Bug, aturan Roblox, batas di `roblox-kids-audience` |
+| QA dan keamanan anak | Bug, aturan Roblox, batas di `batas-dan-rating` |
 
 - Satu agent mengambil semua peran bergantian. Subagent hanya untuk QA dan pekerjaan yang benar-benar bisa berjalan bersamaan.
 - Owner hanya berbicara dengan director. Perbedaan pendapat antarperan ditampilkan singkat hanya kalau memengaruhi pilihan owner.

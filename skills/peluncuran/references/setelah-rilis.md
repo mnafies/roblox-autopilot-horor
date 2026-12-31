@@ -1,6 +1,6 @@
 # Setelah rilis
 
-- **Setelah owner publish:** pandu tahap evaluasi Roblox sampai game terbuka untuk anak, sesuai `roblox-kids-audience`. Baca data analytics, lalu usulkan satu update pada satu waktu.
+- **Setelah owner publish:** pandu tahap evaluasi Roblox sampai game terbuka untuk anak, sesuai `batas-dan-rating`. Baca data analytics, lalu usulkan satu update pada satu waktu.
 
 ## Uji Owner Panel dengan akun kedua
 

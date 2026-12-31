@@ -6,7 +6,7 @@ user-invocable: false
 
 # Psikologi shop: pemain tertarik membeli
 
-Pemain membeli karena barangnya keren, jelas, dan terasa sepadan. Kalau bertabrakan dengan batas di `roblox-kids-audience`, batas itu yang menang.
+Pemain membeli karena barangnya keren, jelas, dan terasa sepadan. Kalau bertabrakan dengan batas di `batas-dan-rating`, batas itu yang menang.
 
 ## Barangnya
 

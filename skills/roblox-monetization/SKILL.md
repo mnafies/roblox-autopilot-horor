@@ -6,7 +6,7 @@ user-invocable: false
 
 # Roblox monetization
 
-**What may be sold is decided elsewhere:** the hard limits in `roblox-kids-audience` win, then `psikologi-shop`.
+**What may be sold is decided elsewhere:** the hard limits in `batas-dan-rating` win, then `psikologi-shop`.
 This file only covers how to implement it.
 
 ## Product types

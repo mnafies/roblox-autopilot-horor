@@ -23,7 +23,7 @@ Dipakai `ide` untuk menyiapkan folder game baru. Aturan persiapannya ada di `ski
 
 - Bahasa: Indonesia ke owner, Inggris untuk pemain.
 - Produksi mengikuti skill `game-director`. Superpowers hanya dipakai di langkah A dan langkah Tanya milik `rombak`, karena superpowers memuat aturannya sendiri di setiap sesi.
-- Urutan yang menang: `roblox-kids-audience` dengan batasnya, dokumentasi resmi Roblox, aturan plugin, lalu skill pihak ketiga. Bawa daftar perbedaan dari `THIRD_PARTY.md`.
+- Urutan yang menang: `batas-dan-rating`, dokumentasi resmi Roblox, aturan plugin, lalu skill pihak ketiga. Bawa daftar perbedaan dari `THIRD_PARTY.md`.
 - Sumber kebenaran: kode di `src/`, map dan susunan UI di place, seni dan audio yang bisa diedit di `art-source/`.
 - Kode diedit di disk, bukan dengan `multi_edit`. Setelah `git pull` atau pindah branch dengan Studio tertutup, pilih **Keep Disk**. Kalau ada skrip yang diedit di Studio sejak commit terakhir, tinjau dulu perbedaannya.
 - Skrip yang disinkronkan tidak diberi attribute, tag, atau anak selain skrip, karena tidak tersimpan ke disk.

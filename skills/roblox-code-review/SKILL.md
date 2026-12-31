@@ -36,7 +36,7 @@ Verify claims against the code (and the engine reference when unsure) — don't 
 **Monetization** (`roblox-monetization`)
 - Single `ProcessReceipt`; idempotent by `PurchaseId`; returns `PurchaseGranted` only after persisting.
 - Pass perks checked on join **and** after in-session purchase; prices not hardcoded; no paid random
-  items, including through Robux-bought currency (`roblox-kids-audience`).
+  items, including through Robux-bought currency (`batas-dan-rating`).
 
 **Correctness & lifecycle** (`roblox-architecture`)
 - Handles players already in game (`for _, p in Players:GetPlayers()`) and characters already spawned.
