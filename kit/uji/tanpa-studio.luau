@@ -1,7 +1,7 @@
 -- Runs the tests in murni.luau with the plain luau program: luau tanpa-studio.luau
 local PLACES = { shared = "../src/shared/Shared/Kit/", server = "../src/server/Server/Kit/" }
 local tests = require("./murni")(function(name)
-	local side, file = string.match(name, "^(%w+)/(%w+)$")
+	local side, file = string.match(name, "^(%w+)/(.+)$")
 	return require(PLACES[side] .. file)
 end)
 local failed = 0

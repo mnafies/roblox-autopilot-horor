@@ -21,10 +21,11 @@ Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 
 - Skill `horor` dengan sepuluh referensi. `pengalaman-immersive` dan `teman-dan-dunia` digabung ke dalamnya, jadi jumlah skill turun dari 50 ke 49.
 - **H03 sampai H10**: pertanyaan ide, alur produksi, tampilan, suara, HUD, rubrik audit, shop, peluncuran, dan `roblox-qa` memakai aturan horor.
 - **Gerbang uji seram**: `skills/horor/scripts/gerbang.py` menyiapkan lembar cetak, mengunci batasnya sebelum uji, menghitung jawaban, dan menolak menebak yang kosong.
+- **Uji percakapan**: 12 dari 12 lulus, dan tidak ada folder game lain yang dibuka. Hasilnya di `docs/uji-percakapan.md`.
 
 ## Sedang dikerjakan
 
-Tahap 2: bagian R15 di `roblox-asset-pipeline`, dan uji percakapan.
+Tahap 2: tinggal bagian R15 di `roblox-asset-pipeline` (skripnya ada, sedang dibuktikan di Studio). Tahap 3: modul horor di `kit/src/server/Server/Kit/Story/`.
 
 ## Berikutnya
 

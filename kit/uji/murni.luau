@@ -333,5 +333,153 @@ return function(load: (string) -> any): { { name: string, run: () -> () } }
 		same(Gifts.restored(old, now, products).cones, 2, "what was sent again stays too")
 	end)
 
+	---------------------------------------------------------------- the story
+
+	local StoryRules = load("shared/StoryRules")
+	local MonsterRules, SenseRules, TensionRules = load("server/Story/MonsterRules"), load("server/Story/SenseRules"), load("server/Story/TensionRules")
+	local CHAPTERS = { { name = "One", points = { "Start", "Attic" } }, { name = "Two", points = { "Yard", "Well" } }, { name = "Three", points = { "Road" } } }
+	local function v(x: number, z: number): any
+		return vector.create(x, 0, z)
+	end
+
+	test("progress only goes forward", function()
+		local story = StoryRules.new()
+		same(StoryRules.reach(story, CHAPTERS, { chapter = 2, point = "Well" }), true)
+		same(StoryRules.reach(story, CHAPTERS, { chapter = 1, point = "Attic" }), false, "an earlier chapter")
+		same(StoryRules.reach(story, CHAPTERS, { chapter = 9, point = "Start" }), false, "a chapter that is not there")
+		StoryRules.finish(story, CHAPTERS, 1)
+		same(story.at.point, "Well", "place after playing chapter 1 again")
+		StoryRules.finish(story, CHAPTERS, 3)
+		same(story.open["3"], true)
+	end)
+
+	test("a group plays what one of them has open, and whoever finishes it owns it", function()
+		local new, old = StoryRules.new(), StoryRules.new()
+		StoryRules.reach(old, CHAPTERS, { chapter = 2, point = "Well" })
+		same(StoryRules.isOpen({ new }, 2), false)
+		same(StoryRules.isOpen({ new, old }, 2), true)
+		same(StoryRules.resume({ new, old }, CHAPTERS).point, "Well")
+		same(StoryRules.resume({ new }, CHAPTERS, 3).chapter, 1, "a chapter nobody has")
+		same(StoryRules.resume({ new, old }, CHAPTERS, 1).point, "Start", "an earlier chapter from its beginning")
+		StoryRules.finish(new, CHAPTERS, 2)
+		same(new.open["2"] and new.open["3"], true)
+	end)
+
+	test("most of the group is more than half", function()
+		for players, needed in { 1, 2, 2, 3 } do
+			same(StoryRules.most(players), needed, `{players} players`)
+		end
+	end)
+
+	test("walls take away sound, and the dark and a crouch take away sight", function()
+		assert(SenseRules.hears(45, 30, 0) > 0 and SenseRules.hears(45, 30, 1) == 0)
+		local eyes = SenseRules.EYES
+		same(SenseRules.sees(eyes, 20, 90, 1, false, false), 0, "behind it")
+		assert(SenseRules.sees(eyes, 5, 170, 1, false, false) > 0, "very close, also from behind")
+		same(SenseRules.sees(eyes, 20, 0, 0, true, false), 0, "behind a wall")
+		assert(SenseRules.sees(eyes, 60, 0, 1, true, false) > 0 and SenseRules.sees(eyes, 60, 0, 1, false, false) == 0, "a lamp is seen from further away")
+		assert(SenseRules.sees(eyes, 40, 0, 1, false, true) == 0, "low")
+	end)
+
+	-- Plays a monster for a while. at answers what it can notice at a moment. Returns the brain and everything it did.
+	local FREE = { kind = "Free" }
+	local function play(seconds: number, at: (number) -> any, order: any?, brain: any?): (any, { any })
+		local mind, did, here = brain or MonsterRules.new(), {}, v(0, 0)
+		for i = 0, seconds * 10 do
+			local now = i / 10
+			local answer = MonsterRules.step(mind, at(now), if order then order(now) else FREE, here, now, 0.1, MonsterRules.TUNE)
+			if answer.goal then -- walks 10 studs a second
+				local way = (answer.goal :: any) - here
+				local far = vector.magnitude(way)
+				here = if far <= 1 then answer.goal else here + way * (1 / far)
+			end
+			table.insert(did, { now = now, mood = mind.mood, goal = answer.goal, strike = answer.strike, change = answer.change })
+		end
+		return mind, did
+	end
+
+	test("it goes where it heard something, not where the player is", function()
+		local _, did = play(6, function(now)
+			return if now < 0.05 then { heard = { at = v(30, 0), part = 0.6, kind = "Door" } } else {} -- the player walks on, unheard
+		end)
+		for _, moment in did do
+			if moment.mood == "Suspicious" then
+				same(moment.goal, v(30, 0), "goal")
+			end
+		end
+		same(did[#did].mood, "Search", "found nothing and looks around")
+	end)
+
+	test("no strike before the warning is over, and none without sight", function()
+		local began, struck = nil, nil
+		local _, did = play(12, function(now)
+			return if now < 3 or now > 6 then { seen = { who = "A", at = v(20, 0), sure = 0.8 } } else {}
+		end)
+		for _, moment in did do
+			began = began or (moment.mood == "Chase" and moment.now)
+			if moment.strike then
+				struck = struck or moment.now
+				assert(moment.now < 3 or moment.now > 6, "struck somebody it did not see")
+			end
+		end
+		assert(began and struck and struck - began >= 2.5, `warning of {(struck or 0) - (began or 0)} seconds`)
+	end)
+
+	test("a chase that loses its player turns into a search, and the search ends", function()
+		local _, did = play(60, function(now)
+			return if now < 4 then { seen = { who = "A", at = v(20 + now * 5, 0), sure = 1 } } else {}
+		end)
+		local moods, last = {}, ""
+		for _, moment in did do
+			if moment.mood ~= last then
+				last = moment.mood
+				table.insert(moods, last)
+			end
+			if moment.mood == "Search" and moment.goal then
+				assert(vector.magnitude((moment.goal :: any) - v(40, 0)) <= 19, "it searches around the last place it knew")
+			end
+		end
+		same(table.concat(moods, " "), "Far Suspicious Chase Search Far")
+	end)
+
+	test("it stays away after it caught somebody, whatever it could notice", function()
+		local brain = MonsterRules.new()
+		MonsterRules.sendAway(brain, 0, 10, "caught somebody")
+		local _, did = play(20, function()
+			return { seen = { who = "A", at = v(8, 0), sure = 1 }, heard = { at = v(8, 0), part = 1, kind = "Walk" } }
+		end, function()
+			return { kind = "Come", at = v(0, 0), radius = 40 }
+		end, brain)
+		for _, moment in did do
+			assert(moment.now >= 10 or moment.mood == "Far" and not moment.goal, `did something after {moment.now} seconds`)
+		end
+	end)
+
+	test("fear comes in waves, and relief lasts until everybody is calm", function()
+		local state, pressure, phases = TensionRules.new(0), 0, {}
+		for i = 1, 4000 do
+			local now = i / 10
+			pressure = TensionRules.fade(pressure, 0.1)
+			if state.phase == "Build" and now - state.since > 30 then
+				pressure = math.min(1, pressure + 0.05)
+			end
+			if TensionRules.step(state, pressure, now, 1, TensionRules.TUNE) then
+				table.insert(phases, state.phase)
+				if state.phase == "Quiet" then
+					assert(pressure < 0.5, "quiet while somebody is still under pressure")
+				end
+			end
+		end
+		same(table.concat(phases, " ", 1, 5), "Build Peak Relief Quiet Build")
+	end)
+
+	test("the director never names the place of a player", function()
+		for i = 1, 200 do
+			local at = v(i * 7.3 - 400, i * 3.1 - 200)
+			same(TensionRules.area(at, 48), TensionRules.area(TensionRules.area(at, 48), 48), "the grid")
+			assert(TensionRules.area(at, 48) ~= at)
+		end
+	end)
+
 	return tests
 end

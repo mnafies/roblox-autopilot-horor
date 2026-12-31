@@ -1,7 +1,19 @@
 --!strict
--- Turns a module written by r6_anim.py into a KeyframeSequence. Run it in Edit, through the Studio MCP.
+-- Turns a module written by r15_anim.py into a KeyframeSequence. Run it in Edit, through the Studio MCP.
 
-local TREE = { HumanoidRootPart = { "Torso" }, Torso = { "Head", "Right Arm", "Left Arm", "Right Leg", "Left Leg" } }
+local TREE = {
+	HumanoidRootPart = { "LowerTorso" },
+	LowerTorso = { "UpperTorso", "RightUpperLeg", "LeftUpperLeg" },
+	UpperTorso = { "Head", "RightUpperArm", "LeftUpperArm" },
+	RightUpperArm = { "RightLowerArm" },
+	RightLowerArm = { "RightHand" },
+	LeftUpperArm = { "LeftLowerArm" },
+	LeftLowerArm = { "LeftHand" },
+	RightUpperLeg = { "RightLowerLeg" },
+	RightLowerLeg = { "RightFoot" },
+	LeftUpperLeg = { "LeftLowerLeg" },
+	LeftLowerLeg = { "LeftFoot" },
+}
 
 return function(data: any): KeyframeSequence
 	local clip = Instance.new("KeyframeSequence")
