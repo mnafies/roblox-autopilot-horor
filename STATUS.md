@@ -16,7 +16,7 @@ Tidak ada.
 ## Berikutnya
 
 1. Tahap 1: H01, H02, dan skill `horor`.
-2. Tahap 2 sampai 5 menurut bagian 12 di prompt.
+2. Tahap 2, 3, 5, lalu 4 menurut bagian 12 di prompt. Tahap 4 terakhir karena membutuhkan owner.
 
 ## Belum diuji
 

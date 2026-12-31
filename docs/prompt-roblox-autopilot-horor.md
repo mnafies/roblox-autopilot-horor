@@ -397,7 +397,18 @@ Setiap modul punya contoh pemakaian pendek dan batas beban untuk HP murah. Isi, 
 
 # 12. Urutan membangun
 
-Commit dan catat di STATUS.md setelah setiap tahap, supaya sesi lain bisa melanjutkan. Kerjakan langsung sampai selesai. Berhenti hanya di Tahap 4 dan sebelum mengirim ke GitHub.
+Commit dan catat di STATUS.md setelah setiap tahap, supaya sesi lain bisa melanjutkan. Kerjakan langsung sampai selesai, dengan urutan **1, 2, 3, 5, lalu 4**. Tahap 4 terakhir karena hanya itu yang membutuhkan saya.
+
+## Bekerja tanpa saya
+
+Saya bisa sedang tidur. Jangan menunggu jawaban sebelum Tahap 1, 2, 3, dan 5 selesai.
+
+- Rancangan di prompt ini sudah saya setujui. Kalau sebuah skill meminta persetujuan rancangan atau rencana, anggap sudah ada dan lanjutkan.
+- **Ragu:** pilih yang paling aman dan mudah dibatalkan, catat di STATUS.md bagian "Keputusan sementara", lalu lanjutkan.
+- **Terhalang** (alat mati, butuh login, izin ditolak, atau gagal tiga kali dengan cara berbeda): catat di STATUS.md bagian "Menunggu owner", lalu kerjakan bagian lain. Jangan mengakali izin yang ditolak.
+- **Tetap tidak boleh walau saya tidur:** membuat atau mengirim ke repo GitHub, publish, memakai uang atau Robux, mengubah `../roblox-autopilot`, membuka folder game saya, dan menghapus sesuatu di luar repo ini selain berkas sementara buatanmu sendiri.
+- **Roblox Studio mungkin sedang dipakai sesi lain.** Buka berkas place lokal baru di jendela sendiri, dan pastikan jendela yang aktif memang itu sebelum setiap perubahan. Jangan menyentuh, menyimpan, atau menutup jendela lain. Kalau tidak bisa dipastikan, tulis kode dan tesnya saja, lalu catat "belum diuji di Studio".
+- Setelah Tahap 5, siapkan Tahap 4 sampai tinggal saya jawab. Laporan penutupnya pendek: yang selesai, yang belum diuji, keputusan sementara, dan satu langkah pertama untuk saya.
 
 | Tahap | Yang dikerjakan | Lulus kalau |
 | --- | --- | --- |
@@ -405,11 +416,11 @@ Commit dan catat di STATUS.md setelah setiap tahap, supaya sesi lain bisa melanj
 | 2 | H03 sampai H10, dan lembar uji seram | Uji percakapan di bawah lulus, dan tidak ada sisa aturan anak |
 | 3 | H11, H12, dan satu ruang uji kecil | Dites di Studio, sendirian dan dengan beberapa pemain tiruan. Yang butuh server asli atau HP ditulis "belum diuji" |
 | 4 | Langkah A sampai C dengan satu ide kecil, bersama saya | Saya menyetujui hasilnya |
-| 5 | H13, README, CHANGELOG, `POLA-GENRE.md`, dan panduan pasang | Semua "Selesai jika" terpenuhi |
+| 5 | H13, README, CHANGELOG, `POLA-GENRE.md`, dan panduan pasang | Semua "Selesai jika" yang tidak membutuhkan saya terpenuhi |
 
 - Cek dulu dokumentasi terbaru Claude Code dan Roblox. Jangan mengandalkan ingatan untuk aturan dan nama fungsi.
 - Uji lokal: `claude --plugin-dir <folder repo ini>`, di folder uji yang kosong dan tanpa plugin `roblox-autopilot`.
-- Ruang uji memakai place Roblox DEV yang baru. Jangan memakai place uji milik plugin lain.
+- Ruang uji memakai berkas place lokal yang baru, tidak perlu diunggah. Jangan memakai place uji milik plugin lain.
 - Repo GitHub privat `mnafies/roblox-autopilot-horor` dibuat setelah saya menyetujuinya. Jangan menjadikannya publik.
 - Sebelum push, jalankan `python tests/cek_isi.py --riwayat`.
 - Jangan publish, memakai Robux, atau mengunggah ke LIVE.
