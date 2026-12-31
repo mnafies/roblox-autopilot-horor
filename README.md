@@ -81,7 +81,7 @@ Buka Claude Code di folder game, lalu ketik salah satu. Kalimat biasa juga diken
 | `/roblox-autopilot-horor:dashboard` | Membuka halaman kemajuan di browser |
 | `/roblox-autopilot-horor:status` | Melihat sudah sampai mana |
 | `/roblox-autopilot-horor:cek` | Memeriksa alat, izin, dan setelan |
-| `/roblox-autopilot-horor:uji` | Menguji bug, cheat, performa, HUD, shop, dan keamanan anak |
+| `/roblox-autopilot-horor:uji` | Menguji bug, cheat, performa, HUD, shop, monster, isi, dan rating |
 
 Urutan biasa: `cek`, `ide`, `buat`, `revisi`, `rilis`, `update`.
 
@@ -128,7 +128,7 @@ Pasang aplikasinya dulu, buka, lalu daftarkan lewat Command Prompt (cmd). Jalank
 | Nama MCP | Aplikasi | Dipakai untuk |
 | --- | --- | --- |
 | `Roblox_Studio` | Roblox Studio | Merakit, mencoba, dan merekam game |
-| `blender` | Blender dengan add-on Blender MCP | Model 3D dan animasi R6 |
+| `blender` | Blender dengan add-on Blender MCP | Model 3D dan animasi R15 |
 | `figcraft` | ArtCraft FigCraft | UI dan prototipe |
 | `vectorcraft` | ArtCraft VectorCraft | Ikon, logo, badge |
 | `photocraft` | ArtCraft PhotoCraft | Thumbnail dan ikon game |

@@ -22,7 +22,7 @@ Tidak ada game yang kebal cheat sepenuhnya. Targetnya: curang tidak menguntungka
 | AFK atau bot untuk hadiah | Hadiah butuh permainan nyata dan ada batas wajarnya |
 | Mengintip rahasia dan isi yang belum rilis | Tidak pernah dikirim ke perangkat pemain atau game LIVE |
 
-- **Pilih di TDD.md sebelum menulis kode:** game kompetitif seperti balapan, tembak-tembakan, dan pertarungan memakai Server Authority bila terbukti lancar dengan R6 dan HP murah di prototipe. Game santai cukup dengan pemeriksaan server. Mengubahnya di tengah jalan mahal.
+- **Pilih di TDD.md sebelum menulis kode:** horor cerita untuk satu kelompok teman cukup dengan pemeriksaan server, karena yang dirugikan pemain curang hanya kelompoknya sendiri. Yang wajib tetap di server: monster, titik simpan, barang, bab yang terbuka, dan pembelian. Server Authority hanya dipertimbangkan kalau ada kejaran antarpemain, dan harus terbukti lancar dengan R15 di HP murah. Mengubahnya di tengah jalan mahal.
 - **Kontrol tetap terasa langsung.** Efek dan animasi boleh tampil duluan di perangkat pemain, sedangkan hasilnya menunggu server.
 - **Tindakan bertahap:** abaikan data yang salah, perbaiki keadaannya, tahan hadiah atau rekornya, lalu keluarkan setelah beberapa bukti kuat. Satu tanda saja tidak cukup, karena koneksi buruk bisa terlihat seperti cheat.
 - Di rilis pertama, kecurigaan dicatat dulu untuk melihat apakah pemain jujur ikut terkena. Ban permanen hanya atas keputusan owner, dengan buktinya.

@@ -96,7 +96,7 @@ Muat skill plugin dengan namanya, misalnya `roblox-autopilot-horor:standar-hud`.
 | Memakai Blender, ArtCraft, atau Studio lewat MCP | `alat-mcp`, `roblox-asset-pipeline`, `roblox-studio-mcp` |
 | HUD, menu, setelan, bahasa, loading, sambung ulang | `standar-hud`, `roblox-ui`, `roblox-input` |
 | Map dan dunia | `horor`, `roblox-world-building` |
-| Alur masuk, lobby, room, dan main lagi | [alur-bermain](references/alur-bermain.md), `roblox-teleport-matchmaking`, `roblox-game-systems` |
+| Alur masuk, lobby, kelompok, dan pindah server | [alur-bermain](references/alur-bermain.md), `roblox-teleport-matchmaking`, `roblox-game-systems` |
 | Kode monster dan tokoh | `horor`, `roblox-npc-ai` |
 | Musik dan efek suara | `selera-audio`, `roblox-audio` |
 | Kenapa pemain melanjutkan cerita, dan skornya | `psikologi-pemain`, `audit-ketagihan` |

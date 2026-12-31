@@ -32,4 +32,4 @@ belum
 
 ## Media sosial
 
-Jadwal dua minggu, untuk pemain 16 tahun ke atas selama tahap evaluasi: belum
+Jadwal dua minggu, untuk pemain 16 tahun ke atas: belum

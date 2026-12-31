@@ -1,22 +1,23 @@
 ---
 name: selera-audio
-description: Selera musik dan efek suara. Tema, lapisan, variasi SFX, mixing, LUFS, loop mulus, prioritas suara.
+description: Selera suara horor. Suasana, suara monster, kejutan, musik, variasi SFX, mixing, LUFS, loop mulus, prioritas.
 user-invocable: false
 ---
 
 # Selera audio
 
-Semua dibuat di SoundCraft dan diputar dengan Audio API. Pemasangan di Roblox ada di `roblox-audio`. Sumber, kekuatan bukti, dan angka yang masih tebakan ada di [bukti](references/bukti.md).
+Semua dibuat di SoundCraft dan diputar dengan Audio API. Pemasangan di Roblox ada di `roblox-audio`. Kapan suara dipakai untuk menakuti, keempat keadaan suara monster, dan kapan harus sunyi ada di `suara-cahaya-kamera.md` milik skill `horor`. Sumber, kekuatan bukti, dan angka yang masih tebakan ada di [bukti](references/bukti.md).
 
-## Tema musik
+## Suasana dan musik
 
-- Satu motif pendek yang mudah disenandungkan, lalu divariasikan untuk menu, permainan, tegang, dan menang.
-- Loop 1-2 menit. Setelah sekitar tiga putaran, turunkan ke senyap atau hilangkan melodinya. Lagu yang sama tidak diputar dua kali berturut-turut.
-- Musik kemenangan dan barang istimewa berupa potongan 2-5 detik dengan nada dasar yang sama, di atas musik yang sedang berjalan.
+- **Suasana dulu, musik belakangan.** Tiap daerah punya satu lapis dasar (udara, listrik, angin) dan beberapa bunyi kecil yang muncul acak dari tempat yang masuk akal.
+- Satu motif pendek milik cerita, misalnya lagu kotak musik, yang kembali dengan bentuk berbeda: utuh, terpotong, lalu lengkap di akhir.
+- Musik jarang. Kebanyakan waktu hanya suasana. Musik ruang aman selalu sama, supaya pemain langsung merasa lega.
+- Loop 1-2 menit. Setelah sekitar tiga putaran, turunkan ke senyap atau hilangkan melodinya.
 
 ## Lapisan musik
 
-- Mulai dengan dua lapisan: tenang dan seru. Semua lapisan punya tempo, nada dasar, dan panjang yang sama, dan enak didengar sendiri maupun bersama.
+- Mulai dengan dua lapisan: tenang dan dikejar. Semua lapisan punya tempo, nada dasar, dan panjang yang sama, dan enak didengar sendiri maupun bersama.
 - Pudar 2-3 detik. Tunggu 1-3 detik di keadaan baru sebelum berpindah, supaya tidak bolak-balik.
 - Mulai semua lapisan sekaligus dengan jam mixer, lalu ubah hanya volume `AudioFader`-nya. Tunggu semuanya siap (`IsReady`) dulu:
 
@@ -31,14 +32,14 @@ Semua dibuat di SoundCraft dan diputar dengan Audio API. Pemasangan di Roblox ad
 ## Efek suara
 
 - Aksi yang sering terdengar punya minimal 4 variasi dengan volume yang sama. Yang terakhir diputar tidak langsung diulang.
-- Acak nada sekitar 5% dan volume 1-2 dB. Untuk combo, naikkan satu semitone (x1,06) tiap langkah.
-- Susun tiap suara dari serangan, badan, dan ekor. Variasikan per lapisan supaya hasilnya jauh lebih banyak daripada jumlah berkasnya.
-- Suara hadiah, bahaya, dan tombol bisa dibedakan tanpa melihat layar.
+- Acak nada sekitar 5% dan volume 1-2 dB. - Susun tiap suara dari serangan, badan, dan ekor. Variasikan per lapisan supaya hasilnya jauh lebih banyak daripada jumlah berkasnya.
+- Suara jalan aman, bahaya, dan benda yang bisa dipakai bisa dibedakan tanpa melihat layar.
+- Langkah kaki, pintu, dan napas direkam atau dibuat paling rapi, karena paling sering terdengar dan memberi tahu pemain seberapa berisik dirinya.
 
 ## Mixing
 
-- Seluruh game sekitar **-17 LUFS** (rentang -16 sampai -18), puncak tidak lebih dari **-1 dBTP**, diukur dari rekaman permainan yang panjang. Pastikan dulu apakah puncak yang dilaporkan SoundCraft itu true peak. Kalau hanya puncak sampel, sisakan jarak lebih.
-- Urutan jelas: info penting dan aksi pemain, lalu musik, lalu suasana. Musik turun sedikit saat ada kejadian besar lewat `AudioCompressor` dengan `Sidechain`.
+- Seluruh game sekitar **-18 LUFS** (rentang -16 sampai -20, supaya ada ruang untuk sunyi dan puncak), puncak tidak lebih dari **-1 dBTP**, diukur dari rekaman permainan yang panjang. Pastikan dulu apakah puncak yang dilaporkan SoundCraft itu true peak. Kalau hanya puncak sampel, sisakan jarak lebih.
+- Urutan jelas: info penting dan aksi pemain, lalu suara monster, lalu suasana, lalu musik. Musik turun sedikit saat ada kejadian besar lewat `AudioCompressor` dengan `Sidechain`.
 - Speaker HP hampir tidak mengeluarkan bas. Isi utama ada di 500 Hz-4 kHz, dan bas diberi harmonik supaya tetap terasa.
 - Tetap utuh dalam mono. Tidak ada petunjuk penting yang hanya ada di satu sisi.
 - `AudioLimiter` dipasang paling akhir sebagai pengaman.
@@ -55,13 +56,20 @@ Semua dibuat di SoundCraft dan diputar dengan Audio API. Pemasangan di Roblox ad
 - Batasi jumlah suara bersamaan dan suara sejenis. Buang suara sekali main yang berlebih, dan jeda loop yang jauh.
 - Tentukan jarak dengar tiap `AudioEmitter` sendiri, karena bawaannya sampai 10.000 stud.
 
-## Nyaman untuk anak
+## Suara kejutan
 
-- Tidak ada suara keras mendadak. Lunakkan serangannya di berkas aslinya, karena limiter hanya membatasi puncak.
-- Volume musik dan efek terpisah, dengan pilihan bisu.
+Suara keras mendadak hanya untuk kejutan yang tertulis di daftar kejutan GERAK.md.
+
+- **Batas puncaknya:** loudness sesaat (short-term) paling tinggi -10 LUFS, dan paling jauh 10 LU di atas suasana sebelumnya (titik awal). Puncak tetap di bawah -1 dBTP. Kaget datang dari sunyi sebelumnya, bukan dari volume.
+- Bagian kerasnya paling lama 0,7 detik, lalu cepat turun. Tidak ada nada tinggi yang menusuk telinga di atas 5 kHz.
+- Lewat bus sendiri, supaya mengikuti **Scare volume** dan pilihan **Jump scares**. Setiap kejutan punya dua berkas: penuh, dan lembut yang naik dalam sekitar 0,6 detik.
+- Ukur keduanya, lalu catat angkanya di AUDIO.md. Limiter hanya pengaman, jadi lunakkan di berkas aslinya.
+
+Volume musik, efek, suasana, dan kejutan terpisah, masing-masing bisa dibisukan.
 
 ## Sebelum diterima
 
 - Ukur volume, clipping, dan loop, lalu catat angkanya di AUDIO.md.
 - Dengarkan di dalam game bersama efeknya, bukan hanya di SoundCraft.
+- Semua suara penting tetap terdengar di speaker HP dengan volume setengah.
 - Tandai "belum didengar manusia" sampai owner mendengarkannya.

@@ -11,8 +11,8 @@ Tiap jenis hasil punya **satu alat pemilik**. Alat lain memakai hasilnya, bukan 
 | Alat (nama MCP) | Pemilik dari | Diserahkan sebagai |
 | --- | --- | --- |
 | FigCraft (`figcraft`) | Tema UI, komponen, semua layar, prototipe yang bisa diklik | Variabel JSON, HTML, PNG |
-| VectorCraft (`vectorcraft`) | Ikon, logo, badge, papan gambar | SVG ke FigCraft, PNG ke Studio |
-| Blender (`blender`) | Karakter, kendaraan, bangunan, benda, animasi R6, render adegan | FBX atau GLB, PNG |
+| VectorCraft (`vectorcraft`) | Ikon, logo, badge, gambar pada poster dan papan | SVG ke FigCraft, PNG ke Studio |
+| Blender (`blender`) | Monster, tangan, bangunan, benda, animasi R15, render adegan | FBX atau GLB, PNG |
 | SolidCraft (`solidcraft`) | Bentuk keras presisi, misalnya mesin dan roda | Mesh ke Blender |
 | MaterialCraft (`materialcraft`) | Material prosedural yang dipakai berulang | Tekstur PBR |
 | TextureCraft (`texturecraft`) | Tekstur khusus satu model dan bake | Tekstur PBR |
@@ -45,6 +45,6 @@ Tiap jenis hasil punya **satu alat pemilik**. Alat lain memakai hasilnya, bukan 
 - Skrip Blender seperti `kit.py` dijalankan lewat MCP Blender.
 - Baca daftar perintah alat itu sebelum pertama kali memakainya, jangan menebak nama perintah.
 - Pengecualian: kode Luau dan dokumen diedit langsung sebagai berkas, lalu masuk ke Studio lewat Script Sync.
-- Gambar, animasi, atau suara yang dipakai pemain berasal dari alat pemiliknya. `generate_mesh`, `generate_texture`, dan alat pembuat lain di MCP Studio tidak menggantikannya.
+- Gambar, animasi, atau suara yang dipakai pemain berasal dari alat pemiliknya. `generate_mesh`, `generate_texture`, dan alat pembuat lain di MCP Studio tidak menggantikannya. `generate_animation` boleh untuk gerak R15 yang tidak terlihat dekat, misalnya badan teman, setelah dilihat hasilnya.
 
 Periksa di komputer sebelum unggah, karena unggahan permanen.

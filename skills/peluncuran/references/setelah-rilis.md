@@ -1,6 +1,17 @@
 # Setelah rilis
 
-- **Setelah owner publish:** pandu tahap evaluasi Roblox sampai game terbuka untuk anak, sesuai `batas-dan-rating`. Baca data analytics, lalu usulkan satu update pada satu waktu.
+- **Setelah owner publish:** baca data analytics, lalu usulkan satu update pada satu waktu.
+
+## Yang dipantau
+
+| Angka | Yang dicari |
+| --- | --- |
+| Bertahan lewat 60 detik dan 3 menit | Layar awal yang lambat, atau pembuka yang belum mencemaskan |
+| Mulai dan tamat tiap bab | Bab tempat orang berhenti, dan apakah mereka melanjutkan besoknya |
+| Tempat paling sering mati dan berhenti | Tanda yang tidak terbaca, atau jalan yang tidak jelas |
+| Sendirian atau bersama | Perbedaan tamatnya |
+| Hari kembali | Setelah bab satu, dan setelah tamat |
+| Pilihan nyaman yang dipakai | Kalau banyak yang mematikan sesuatu, bawaannya perlu diubah |
 
 ## Uji Owner Panel dengan akun kedua
 
@@ -22,10 +33,11 @@ Berlaku untuk game yang memakai Owner Panel. Bagian ini belum pernah terbukti di
 | Minggu | Isi |
 | --- | --- |
 | 1 | Perbaiki masalah yang terlihat dari data: titik berhenti, crash, dan bagian yang membingungkan |
-| 2 | Isi baru kecil yang **sudah jadi sebelum rilis**, misalnya satu area, mode, atau set barang |
-| 3 | Event bertema dengan tujuan bersama dan hadiah yang bisa didapat dengan bermain |
-| 4 | Update lebih besar berdasarkan bagian yang paling disukai, lalu tinjau semua angka dan susun bulan berikutnya |
+| 2 | Isi baru kecil yang **sudah jadi sebelum rilis**, misalnya satu rahasia tambahan atau set penampilan |
+| 3 | Perbaikan bab yang paling banyak ditinggalkan |
+| 4 | Alasan kembali yang lebih besar, misalnya sudut pandang kedua, berdasarkan bagian yang paling dibicarakan, lalu tinjau semua angka dan susun bulan berikutnya |
 
-- Urutannya boleh berubah mengikuti data dan tahap evaluasi Roblox.
-- **Event "Admin Abuse"**, yaitu kekacauan seru yang dipimpin owner, tidak dibuat untuk rilis pertama. Usulkan saat ada update besar, dengan syarat tidak ada pemain yang kehilangan progres atau barang.
+- Urutannya boleh berubah mengikuti data.
+- Bab, akhir, dan sudut pandang baru tetap gratis. Isi yang lebih keras berarti kuesioner rating diisi ulang.
+- Event yang memecah suasana cerita hanya di lobby, dan tidak ada pemain yang kehilangan progres atau barang.
 - Isi yang terlewat tidak hilang selamanya, atau disebutkan jelas kapan kembali.

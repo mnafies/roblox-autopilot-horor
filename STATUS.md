@@ -22,7 +22,7 @@ Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 
 
 ## Sedang dikerjakan
 
-Tahap 2: H03 sampai H10 dan `templat/uji-seram/`.
+Tahap 2: `templat/uji-seram/` beserta skripnya, bagian R15 di `roblox-asset-pipeline`, dan uji percakapan. Aturan H03 sampai H10 sudah diganti.
 
 ## Berikutnya
 

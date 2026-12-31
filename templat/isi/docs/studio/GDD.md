@@ -8,7 +8,7 @@ belum
 
 ## Alur bermain
 
-belum. Salah satu: langsung main di satu dunia, lobby dan room di server yang sama, atau lobby lalu room pindah server. Tulis alasannya. Aturan dan angkanya di `fitur/alur-bermain.md`.
+Lobby, lalu satu server cerita untuk satu kelompok 1-4 orang. Angka dan keadaan khususnya di `fitur/alur-bermain.md`.
 
 ## Pilar
 
@@ -18,13 +18,17 @@ belum
 
 belum. Rinciannya di [NARASI.md](NARASI.md).
 
-## Unsur immersive
+## Ancaman
 
-belum
+belum. Janji monsternya di `fitur/monster-<nama>.md`.
 
-## Ekonomi
+## Tiga unsur andalan
 
-belum. Isi simulasi: penghasilan per ronde dibanding harga, untuk pemain santai dan rajin, di hari, minggu, dan bulan pertama.
+belum. Dipilih dari tabel "Rasa hadir" di skill `horor`.
+
+## Barang terbatas
+
+belum. Isi simulasi: yang ditemukan dan dipakai per bagian, untuk pemain hemat dan boros, sendirian dan berempat.
 
 ## Dokumen lain
 
@@ -35,13 +39,13 @@ belum. Isi simulasi: penghasilan per ronde dibanding harga, untuk pemain santai 
 | `fitur/` | Satu berkas per fitur |
 | [TDD.md](TDD.md) | Teknis |
 | [ART.md](ART.md) | Gaya visual |
-| [GERAK.md](GERAK.md) | Efek, animasi, kamera |
-| [NARASI.md](NARASI.md) | Cerita |
-| [LEVEL.md](LEVEL.md) | Map |
+| [GERAK.md](GERAK.md) | Kejutan, efek, animasi, kamera |
+| [NARASI.md](NARASI.md) | Cerita, tangga misteri, isi tiap bab |
+| [LEVEL.md](LEVEL.md) | Grafik tegang dan denah |
 | [UIUX.md](UIUX.md) | Layar dan tombol |
 | [AUDIO.md](AUDIO.md) | Musik dan suara |
 | [PEMAIN.md](PEMAIN.md) | Psikologi pemain dan shop |
 | [PRODUKSI.md](PRODUKSI.md) | Siapa, kapan, berapa |
 | [BACKLOG.md](BACKLOG.md) | Daftar tugas |
-| [RILIS.md](RILIS.md) | Tes, aturan anak, analytics, isi setelah rilis |
+| [RILIS.md](RILIS.md) | Tes, rating, terjemahan, analytics, isi setelah rilis |
 | [MARKETING.md](MARKETING.md) | Bahan peluncuran |

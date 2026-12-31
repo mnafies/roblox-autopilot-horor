@@ -198,10 +198,10 @@ Momen bintang di game uji memakai satu aset dari tiap alat, dan semuanya diungga
 | Data, pembelian, hapus data pemain | `roblox-data-stores`, `roblox-monetization` |
 | Anti-cheat | `anti-cheat`, `roblox-security` |
 | Owner Panel, caranya di `kit/PANEL.md` | `owner-panel` |
-| Suasana per area dan musik berlapis | `pengalaman-immersive`, `selera-audio` |
+| Suasana per area dan suara berlapis | `horor`, `selera-audio` |
 | HUD, setelan, info tombol, input, loading, transisi, sambung ulang | `standar-hud` |
 | Low, Medium, High | `performa-game` |
 | Efek bertingkat dan gesture R6 | `standar-visual` |
-| Undang teman dan foto bareng | `teman-dan-dunia` |
+| Undang teman dan foto bareng | `game-director` (`references/alur-bermain.md`) |
 | Tema dari `theme.json` | `alat-mcp` |
 | Berkas ID DEV dan LIVE | `peluncuran` |

@@ -6,18 +6,25 @@ Mengikuti skill `standar-visual`. Nilai warna, jarak, dan huruf ada di `art-sour
 
 Diisi dari pilihan yang menang di langkah B. Dibuat baru untuk game ini.
 
+- Tingkat penyederhanaan bentuk: belum
+- Kejanggalan khas yang berulang: belum
 - Dunia: belum
 - Palet: belum
-- Cahaya: belum
+- Cahaya: belum. Warna cahaya untuk jalan: belum. Untuk bahaya: belum
 - Bentuk khas: belum
 
-## Karakter
+## Monster dan tokoh
+
+belum
+
+## Tangan dan alat
 
 belum
 
 ## Lingkungan
 
-belum
+| Tempat | Keadaan biasa | Keadaan berubah | Benda khas |
+| --- | --- | --- | --- |
 
 ## UI
 

@@ -8,6 +8,7 @@ Dikerjakan owner dari atas ke bawah saat `rilis`, dan boleh dicentang dari dashb
 
 - [ ] P01 Cadangan lengkap sudah dibuat dan terbukti bisa dibuka
 - [ ] P02 Verifikasi umur akun dan 2FA sudah aktif
+  - Restricted 18+: owner, kolaborator, dan penguji semuanya sudah terverifikasi 18+
 - [ ] P03 Game LIVE dibuat dengan pemilik yang sama seperti DEV, dan masih privat
   - Pemilik: belum
 - [ ] P04 ID pass, produk, badge, dan aset LIVE sudah masuk ke satu berkas ID di `src/shared`
@@ -15,9 +16,9 @@ Dikerjakan owner dari atas ke bawah saat `rilis`, dan boleh dicentang dari dashb
 
 ## 2. Setelan LIVE
 
-- [ ] P05 Avatar dikunci ke R6
+- [ ] P05 Avatar dikunci ke R15, di place lobby dan place cerita
   - Halaman: Studio, Avatar Settings
-  - Klik: ⋯, lalu R6 Only
+  - Klik: ⋯, lalu R15 Only
 - [ ] P06 Akses data dari Studio dimatikan di LIVE
   - Halaman: Studio, File > Experience Settings > Security
   - Klik: matikan Enable Studio Access to API Services. Di DEV boleh menyala, di LIVE jangan, karena Studio memakai data pemain sungguhan
@@ -29,12 +30,14 @@ Dikerjakan owner dari atas ke bawah saat `rilis`, dan boleh dicentang dari dashb
   - Klik: beri izin ke game LIVE. Izin ini tidak bisa dicabut
 - [ ] P09 Bahasa dan terjemahan otomatis menyala
   - Halaman: CD, Localization > Settings
-  - Klik: nyalakan Capture text from experience UI while users play, dan Use Translated Content. Lalu pilih bahasanya di tab Languages
+  - Klik: nyalakan Capture text from experience UI while users play, dan Use Translated Content. Lalu pilih semua bahasa yang didukung di tab Languages
+  - Tabel teks cerita diunggah dari `art-source/teks/cerita.csv`. Terjemahan Indonesia yang sudah owner setujui ikut di dalamnya
 - [ ] P10 Perangkat yang didukung sudah dipilih
   - Perangkat: HP, tablet, PC, dan konsol yang sudah lulus uji
-- [ ] P11 Kuesioner rating diisi
+- [ ] P11 Kuesioner rating diisi lengkap, dan hasil Preview sesuai tujuan
   - Halaman: CD, Publish settings > Content ratings
   - Berkas: `peluncuran/RATING.md`
+  - Jangan memilih jalan pintas "Content May Vary". Kalau hasilnya tidak sesuai, berhenti dan beri tahu agent
 
 ## 3. Bahan toko
 
@@ -55,8 +58,8 @@ Dikerjakan owner dari atas ke bawah saat `rilis`, dan boleh dicentang dari dashb
 
 ## 4. Coba LIVE selagi masih privat
 
-- [ ] P17 Masuk, lalu main satu ronde
-- [ ] P18 Keluar, masuk lagi, dan progresnya masih ada
+- [ ] P17 Masuk, tekan Start Story, lalu main sampai titik simpan kedua
+- [ ] P18 Keluar, masuk lagi, tekan Continue, dan muncul di titik simpan itu
 - [ ] P19 Buka shop, dan harga serta gambarnya benar
 - [ ] P20 Buka Owner Panel dengan akun owner
   - Klik: tombol bintang di kanan atas. Kalau tidak ada, cek `owner` di bagian LIVE `Ids`
@@ -70,6 +73,7 @@ Dikerjakan owner dari atas ke bawah saat `rilis`, dan boleh dicentang dari dashb
 - [ ] P22 Atur siapa yang boleh main
   - Halaman: CD, Publish settings > Manage Audience
   - Klik: Manage access, lalu Save Changes
+  - **Lewati halaman Kids & Select.** Game ini sengaja tidak didaftarkan ke sana, jadi hanya terbuka untuk 16 tahun ke atas
 - [ ] P23 Server privat
   - Halaman: CD, Audience > Advanced Settings. Baru bisa dinyalakan setelah game publik
   - Klik: Allow private servers. Harga: belum

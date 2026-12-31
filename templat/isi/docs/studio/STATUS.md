@@ -1,8 +1,11 @@
 # Status
 
 - Game: {{NAMA}}
+- Rating: belum
 - Tahap: A
 - Langkah terakhir: folder game disiapkan
+- Bab: belum
+- Uji seram: belum
 - Persetujuan 1 (arah): belum
 - Persetujuan 2 (rancangan): belum
 - Persetujuan 3 (game jadi): belum

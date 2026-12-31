@@ -28,7 +28,7 @@ Isi tiap tab dan kemampuan khusus owner ada di [isi-panel](references/isi-panel.
 | --- | --- |
 | Mengeluarkan, membisukan, atau mem-ban banyak pemain sekaligus | Batas tindakan per jam untuk tiap peran. Kalau lewat, akses orang itu dibekukan otomatis dan owner diberi tahu di Dashboard |
 | Memberi hadiah ke diri sendiri atau teman | Hadiah ke diri sendiri ditolak. Hadiah berulang ke orang yang sama ditandai untuk owner |
-| Menyingkirkan lawan supaya menang | Anggota tim yang sedang bertanding tidak bisa menindak pemain di ronde yang sama |
+| Menyingkirkan lawan supaya menang | Anggota tim yang sedang bermain tidak bisa menindak pemain di kelompok yang sama |
 | Menghukum tanpa alasan | Alasan wajib dipilih, dan catatan kejadian dari game ikut tersimpan |
 | Korban tidak bisa melapor | Pemain bisa melaporkan anggota tim. Laporannya hanya terlihat oleh owner |
 | Kerusakan sudah terjadi | Owner bisa membatalkan ban, bisu, dan hadiah dari satu anggota sekaligus. Hadiah yang sudah dipakai tidak membuat saldo pemain jadi minus |
@@ -45,7 +45,7 @@ Anggota baru mulai sebagai Moderator selama 7 hari. Setelah itu owner yang memut
 - **Robux:** panel tidak bisa mengembalikan Robux. Kirim ulang barang hanya untuk pembelian yang tercatat. Barang berbayar hanya boleh dihadiahkan oleh owner.
 - **Ban** memakai Ban API resmi. Alasannya jelas dan sopan, dan cara mengajukan banding ditulis di tempat yang bisa dilihat pemain. Kalau panel bermasalah, owner memakai dashboard Bans di Creator Hub, dan PASANG.md menjelaskan caranya.
 - **Pengumuman bebas** disaring dengan filter teks Roblox. Kalau penyaringan gagal, pesannya tidak dikirim.
-- **Keamanan anak:** panel tidak menampilkan umur atau data pribadi, dan tidak ada pesan rahasia dari tim ke pemain. Pelanggaran chat juga diarahkan ke tombol Report resmi Roblox. Alat untuk tim tidak pernah bisa dibeli.
+- **Privasi pemain:** panel tidak menampilkan umur atau data pribadi, dan tidak ada pesan rahasia dari tim ke pemain. Pelanggaran chat juga diarahkan ke tombol Report resmi Roblox. Alat untuk tim tidak pernah bisa dibeli.
 - **Tidak merusak keadilan:** sesi yang memakai Creator Tools tidak masuk papan peringkat, hadiah, atau analytics. Pemeriksa gerak mengenali Creator Tools dari catatan di server, jadi owner tidak dianggap cheater, dan pemain lain tidak bisa memalsukannya. Event dan hadiah mengikuti batas ekonomi di GDD.
 - **Angka keseimbangan**, misalnya harga dan kecepatan, diatur lewat Experience Configs di Creator Hub karena tidak bisa diubah dari dalam game. Satu nilai hanya punya satu tempat pengaturan.
 - Panel terbuka dari tombol kecil yang tidak menutupi HUD, dan nyaman dipakai di HP, PC, dan gamepad.

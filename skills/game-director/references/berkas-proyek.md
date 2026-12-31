@@ -5,24 +5,24 @@ Semua ada di `docs/studio/`:
 | File | Isi |
 | --- | --- |
 | BLUEPRINT.md | Ringkasan 1-2 halaman dan tautan ke galeri visual. Hanya ini dan galerinya yang wajib owner lihat dan setujui |
-| HARAPAN.md | Ringkasan harapan owner dari langkah A, yang sudah owner benarkan |
-| GDD.md | Master GDD: gameplay inti, alur bermain dan alasannya, konsep cerita, pilar, unsur immersive, ekonomi, dan tautan ke semua dokumen lain |
-| fitur/*.md | Satu file per fitur, misalnya combat atau inventory: aturan, angka, layar, keadaan khusus, dan "Selesai jika" |
+| HARAPAN.md | Rating, hal yang tidak boleh ada, dan ringkasan harapan owner dari langkah A, yang sudah owner benarkan |
+| GDD.md | Master GDD: gameplay inti, konsep cerita, pilar, tiga unsur andalan, barang terbatas, dan tautan ke semua dokumen lain |
+| fitur/*.md | Satu file per fitur, misalnya monster, senter, atau sembunyi: aturan, angka, layar, keadaan khusus, dan "Selesai jika" |
 | TDD.md | Platform, arsitektur kode, data, keamanan dan anti-cheat, kode pihak luar, alat, target performa |
 | ART.md | Art bible: ciri khas game (dunia, palet, cahaya, bentuk khas), karakter, lingkungan, UI, pencahayaan, sesuai skill `standar-visual` |
-| GERAK.md | Daftar efek per tingkat, momen wow, animasi dan gesture R6, adegan sinematik, kamera, getaran |
-| NARASI.md | Dunia, tokoh, alur, dialog. Panjangnya sesuai kebutuhan game |
-| LEVEL.md | Denah tiap map dan lobby kalau ada, tempo, rute, dan titik penting, sebelum dibangun di Studio |
+| GERAK.md | Daftar kejutan, tiga momen yang diingat, daftar efek per tingkat, animasi dan gerakan tangan R15, adegan, kamera, getaran |
+| NARASI.md | Satu halaman cerita, tangga misteri, isi tiap bab, dialog, dan catatan |
+| LEVEL.md | Grafik tegang tiap bab, denah tiap tempat dan lobby, ruang aman, jalur monster, dan titik simpan, sebelum dibangun di Studio |
 | UIUX.md | Alur menu dari loading sampai main lagi, HUD sesuai skill `standar-hud`, umpan balik ke pemain, dan daftar tombol tiap aksi untuk sentuhan, keyboard, dan gamepad |
 | AUDIO.md | Arah musik, daftar efek suara, voice over bila perlu, target volume |
 | PEMAIN.md | Psikologi pemain dan shop, sesuai skill `psikologi-pemain` dan `psikologi-shop` |
 | PRODUKSI.md | Siapa, kapan, berapa, ketergantungan, dan risiko |
 | BACKLOG.md | Urutan tugas dan "Selesai jika" |
-| RILIS.md | Rencana tes termasuk daftar uji alur bermain, aturan anak, analytics, dan rencana isi 4 minggu pertama |
+| RILIS.md | Rencana tes termasuk daftar uji alur bermain, rating, terjemahan, analytics, dan rencana isi 4 minggu pertama |
 | MARKETING.md | Judul, pesan utama, konsep ikon, thumbnail, dan trailer, serta daftar bahan peluncuran |
 
 - Setiap fakta ditulis di satu dokumen saja, dan dokumen lain menautkannya. Dokumen yang tidak dibutuhkan cukup satu baris alasan.
-- Catatan kerja selama produksi: STATUS.md, KEPUTUSAN.md, PLAYTEST.md, dan CATATAN.md untuk catatan owner dari Dashboard.
+- Catatan kerja selama produksi: STATUS.md, KEPUTUSAN.md, PLAYTEST.md, `uji-seram/`, dan CATATAN.md untuk catatan owner dari Dashboard.
 - Bukti tiap tugas, misalnya tangkapan layar, klip, dan laporan QA, disimpan di `docs/studio/bukti/<nomor tugas>/`, dalam ukuran kecil.
 
 ## Tempat yang dibaca dashboard
@@ -37,6 +37,7 @@ Semua ada di `docs/studio/`:
 | `bukti/<tugas>/qa-1.md`, `qa-2.md` | Laporan agent `roblox-qa` apa adanya. Setelah temuan ditangani, tambahkan baris `Status: diperbaiki (commit ...)` di bawahnya |
 | `bukti/<tugas atau tahap>/uji-cheat.md` | Laporan uji cheat, dengan susunan yang sama |
 | `audit/<tanggal>-ketagihan.md` | Laporan `audit-ketagihan` |
+| `uji-seram/putaran-1/HASIL.md`, `uji-seram/putaran-1/lembar.html` | Jawaban penguji apa adanya, dan lembar yang dipakai owner. Angkanya dihitung `gerbang.py` ke PLAYTEST.md |
 
 Halaman HTML dibuka terpisah tanpa internet, jadi semua gambar, audio, huruf, dan skripnya disimpan di dalam proyek dengan alamat relatif.
 
@@ -48,8 +49,11 @@ Susunannya tetap, karena dibaca sesi baru dan dashboard. Isi yang belum ada ditu
 # Status
 
 - Game: <judul>
+- Rating: <Moderate 16+ | Restricted 18+>, disetujui <tanggal>
 - Tahap: <A | B | C | persiapan | 1 Prototipe | 2 Contoh jadi | 3 Fitur lengkap | 4 Isi lengkap | 5 Calon rilis | siap review | siap publik | terbit>
 - Langkah terakhir: <langkah di dalam tahap itu>
+- Bab: <selesai>/<jumlah bab>, sedang <nomor dan judul bab>
+- Uji seram: <belum | menunggu penguji | belum lulus | lulus>, putaran <n>, <jumlah> penguji
 - Persetujuan 1 (arah): <belum | tanggal, pilihan>
 - Persetujuan 2 (rancangan): <belum | tanggal>
 - Persetujuan 3 (game jadi): <belum | tanggal>

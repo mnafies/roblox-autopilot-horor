@@ -11,9 +11,10 @@
 - **Superpowers memuat aturannya sendiri di setiap sesi.** Karena itu CLAUDE.md game harus menyebutkan bahwa superpowers hanya dipakai di langkah A dan langkah Tanya milik `rombak`, dan produksi mengikuti `game-director`.
 - **Supaya benar-benar bekerja sendiri:** templat menyertakan daftar izin di `.claude/settings.json` untuk MCP dan perintah aman yang dibutuhkan, dan owner menyetujuinya sekali saat persiapan. Jangan memakai mode tanpa izin sama sekali. Publish, hapus, dan uang tetap bertanya. Ingatkan owner untuk mematikan mode tidur komputer. Selama masih ada tugas yang bisa dikerjakan, agent tidak mengakhiri giliran. Tawarkan `/goal` dengan syarat "siap review" supaya Claude Code melanjutkan sendiri.
 - **Studio yang benar:** sebelum mengubah apa pun, cocokkan placeId dengan yang tercatat di STATUS.md. Isi place tidak tersimpan di Git, jadi simpan place setiap tugas selesai, dan minta owner mengunduh salinan `.rbxl` di akhir tiap tahap.
+- **Restricted 18+:** sebelum unggahan pertama, pastikan owner dan semua yang ikut membuat sudah terverifikasi 18+ di Roblox.
 - **Pemilik game diputuskan sebelum unggahan pertama:** akun pribadi atau grup Roblox. Aset, pass, dan data menempel pada pemiliknya, jadi mengubahnya belakangan merepotkan. Jelaskan bedanya singkat, lalu DEV dan LIVE memakai pemilik yang sama.
 - **Cadangan di luar komputer:** semua karya ada di satu komputer. Tanyakan sekali apakah owner mau menyimpan repo game ke tempat pribadi, misalnya GitHub privat. Jangan mengirim ke mana pun tanpa persetujuan owner. `cek` juga melaporkan sisa ruang disk.
-- Sebelum `buat`: cek ulang MCP yang dipakai, izin, dan setelan yang harus owner klik sendiri, termasuk place DEV yang sudah tersimpan, Script Sync, R6 Only, dan izin unggah aset. Minta yang kurang dalam satu pesan, dengan langkah kliknya.
+- Sebelum `buat`: cek ulang MCP yang dipakai, izin, dan setelan yang harus owner klik sendiri, termasuk place DEV yang sudah tersimpan, Script Sync, avatar **R15 Only**, dan izin unggah aset. Minta yang kurang dalam satu pesan, dengan langkah kliknya.
 - Jalankan juga cadangan sesuai jadwal di skill `cadangan`.
 
 ## Menyambungkan Script Sync

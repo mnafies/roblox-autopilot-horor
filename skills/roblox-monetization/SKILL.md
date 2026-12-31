@@ -179,8 +179,8 @@ Trials, or via Open Cloud): players get a pass's benefits for one session. Start
   users different prices. `receipt.CurrencySpent` has what the user actually paid.
 - From January 21, 2027 `GetProductInfoAsync` stops returning `ProductId` for assets and game passes: key
   on the asset or pass ID you passed in. Developer products and `receipt.ProductId` are unaffected.
-- Never offer a purchase after a loss, when the player is stuck, on join, or during a round. List items in
-  the game's **Shop** tab in Creator Hub.
+- Offer purchases only in the lobby and after the ending: never inside the story, after a death, when the
+  player is stuck, or on join. List items in the game's **Shop** tab in Creator Hub.
 - Open the Roblox Shop overlay from your own buttons, NPCs, or zones with `MarketplaceService:OpenShop(player)`.
 - **Listed** passes and developer products can also be sold outside the game (Home, search, after Robux
   purchases); the player joins with the item already bought. Developer products qualify only with a correct

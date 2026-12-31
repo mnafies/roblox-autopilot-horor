@@ -44,7 +44,7 @@ Owner ditentukan `Ids.owner`. Tidak ada tindakan yang bisa mengubahnya.
 
 ## Keputusan
 
-- Catatan tim tentang pemain dan alasan laporan berupa pilihan, bukan teks bebas, supaya tidak ada data pribadi anak yang tersimpan. Teks bebas hanya untuk pengumuman owner, dan selalu disaring.
+- Catatan tim tentang pemain dan alasan laporan berupa pilihan, bukan teks bebas, supaya tidak ada data pribadi pemain yang tersimpan. Teks bebas hanya untuk pengumuman owner, dan selalu disaring.
 - Moderator melihat Dashboard, Players, dan Reports. Admin ditambah Suspicious, Events, Gifts, dan Announce. Sisanya hanya owner.
 - Moderator tidak bisa menindak sesama Moderator. Admin tidak bisa menindak sesama Admin. Tidak ada yang bisa menindak owner atau dirinya sendiri.
 - Melewati batas per jam membekukan akses. Melewati jatah hadiah harian hanya ditolak.

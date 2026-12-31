@@ -1,22 +1,22 @@
-# Gerak dan gesture: karakter terasa hidup
+# Gerak: tubuh, tangan, dan monster
 
-Tiap game punya daftar gerak sendiri, minimal mencakup:
+Tiap game punya daftar gerak sendiri di GERAK.md, minimal mencakup:
 
 | Kelompok | Contoh |
 | --- | --- |
-| Dasar | Diam dengan beberapa variasi, jalan, lari, lompat, mendarat, jatuh |
-| Aksi inti | Tiap aksi utama punya ancang-ancang, aksi, dan pemulihan, dengan 2-3 variasi untuk aksi yang sering diulang |
-| Reaksi | Kena serang, hampir jatuh, kaget, mendapat barang |
-| Emosi | Menang, kalah dengan lucu, bangga, menunggu lama |
-| Sosial | Melambai, tos, menari, duduk, menunjuk, dari menu gesture yang mudah disentuh |
-| Benda dan NPC | NPC menoleh dan menyapa, hewan bernapas, kendaraan miring dan memantul |
+| Tangan dari mata tokoh | Diam dengan napas pelan, berjalan, berlari, mengangkat senter, mengambil, membuka pintu, menutup mulut saat bersembunyi |
+| Badan R15 yang dilihat teman | Diam, jalan, lari, merunduk, merangkak saat jatuh, menolong, memegang senter |
+| Reaksi | Kaget, menoleh ke arah suara, terpeleset, terluka |
+| Tanda untuk teman | Menunjuk, diam, ke sini, berhenti, aman. Terbaca dari jauh dalam gelap |
+| Monster | Diam terlalu lama, mencari, curiga, mengejar, memeriksa tempat sembunyi, pergi |
+| Benda | Pintu, laci, tirai, lampu, dan benda yang tersenggol |
 
-- **Avatarnya R6, jadi semua gerak dibuat khusus untuk R6.** R6 hanya punya enam bagian tubuh, tanpa siku dan lutut. Rasa hidupnya datang dari pose yang jelas, tempo, putaran badan, ancang-ancang, dan gerak berlebih yang lucu.
-- `generate_animation` di MCP Studio menghasilkan animasi R15, jadi jangan dipakai untuk pemain R6. Jangan mengandalkan emote katalog sebelum terbukti jalan di R6.
-- Jalur Blender sampai diputar di karakter ada di "R6 animation" di skill `roblox-asset-pipeline`. Unggahnya bisa dikerjakan agent. Di tiap game, buktikan dulu satu gerak sampai diputar sebelum membuat sisanya.
-- Lengan R6 pendek: kalau hanya diputar, kepalan tidak melewati kepala. Angkat bahunya 0,4-0,5 stud saat lengan ke atas, dan miringkan ke samping 10-25 derajat supaya siluetnya terbaca.
-- Jongkok R6 berarti badan turun sekitar 0,5 stud dan kedua kaki miring ke arah berlawanan. Putaran penuh dan lompatan ditaruh di tulang `Hips`, supaya kakinya ikut.
-- Sebelum mengunggah, jajarkan posenya di Studio (tiap pose satu badan) dan lihat dari depan.
+- **Avatarnya R15:** 15 bagian dengan siku dan lutut. Animasi pemain dibuat untuk R15, dan harus tetap wajar di ukuran badan yang berbeda.
+- Jalurnya, sampai diputar di karakter, ada di "R15 animation" di skill `roblox-asset-pipeline`. Di tiap game, buktikan dulu satu gerak sampai diputar sebelum membuat sisanya.
+- Sendi R15 sekarang `AnimationConstraint`, bukan `Motor6D`. Pose dari kode ditambahkan ke `Transform`, dan modul `Poses` di kit sudah melakukannya.
+- Tiap aksi punya ancang-ancang, aksi, dan pemulihan. **Kendali tetap langsung merespons:** animasi tidak boleh membuat pemain menunggu, apalagi saat dikejar.
+- **Monster janggal karena temponya:** berhenti terlalu lama, lalu bergerak terlalu halus. Geraknya cocok dengan suaranya, dan setiap perpindahan keadaan punya satu gerak yang bisa dikenali, karena itulah tanda bagi pemain.
+- Kaki tidak meluncur: kecepatan animasi jalan mengikuti kecepatan sebenarnya.
 - Suara, efek, dan momen kena dipasang pada penanda waktu di animasi, supaya pas dengan geraknya.
-- Perpindahan antargerak halus. Kontrol tetap langsung merespons, dan animasi tidak boleh membuat pemain menunggu.
-- Gesture sosial dasar gratis untuk semua. Yang istimewa bisa didapat dengan bermain atau dibeli. Tidak ada gesture yang mengejek, kasar, atau tidak pantas untuk anak.
+- Tanda untuk teman gratis untuk semua. Gerakan hiasan bisa didapat dengan bermain atau dibeli, dan hanya untuk lobby, supaya suasana cerita tidak pecah. Tidak ada gerakan yang mengejek atau kasar.
+- Tidak ada gerak kesakitan yang berlebihan, dan tidak ada tubuh yang dirusak.

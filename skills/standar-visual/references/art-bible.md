@@ -2,76 +2,84 @@
 
 Dasar untuk `docs/studio/ART.md` tiap game. Berkas ini mengatur mutu, bukan tema. Dunia, palet, cahaya, dan bentuk khas ditentukan tiap game di bagian "Ciri khas" di ART.md. Semua aset baru harus lulus daftar di akhir berkas ini sebelum diterima.
 
-Bloxy berarti proporsinya cocok dengan avatar R6. Bloxy **tidak** berarti balok polos bersudut tajam.
+## Memilih gaya
 
-## Lama dan baru
+Tulis tiga hal di ART.md sebelum aset pertama:
 
-| Jangan (gaya lama) | Lakukan |
+1. **Tingkat penyederhanaan:** seberapa jauh bentuknya dari kenyataan, sama untuk semua benda. Yang penting konsisten, bukan realistis.
+2. **Satu kejanggalan khas** yang berulang di seluruh game, misalnya semua pintu terlalu tinggi, atau semua kursi menghadap tembok.
+3. **Keadaan "biasa" dan "berubah":** tiap tempat punya versi normal yang tenang, dan versi setelah ceritanya berubah.
+
+| Jangan | Lakukan |
 | --- | --- |
 | Balok, bola, dan silinder ditumpuk | Satu siluet utuh, bagian-bagiannya menyatu |
-| Sudut tajam | Semua tepi yang terlihat membulat, sekitar 5-15% dari sisi terpendek |
-| Mata bola menempel di samping | Wajah menyatu dengan bentuknya, tertanam di permukaan |
-| Garis hiasan melayang | Hiasan mengikuti permukaan |
-| Cahaya menyala di hampir semua tepi | Bagian menyala paling banyak sekitar 10% layar, hanya untuk yang penting: arah, bahaya, dan hadiah |
-| Bangunan berupa kotak polos | Alas, badan, bukaan berbingkai, tepi atas, dan satu benda yang menandai fungsinya |
-| Cahaya rata, tanpa bayangan | Satu sumber cahaya utama yang jelas arahnya, dan warna bayangan yang dipilih sesuai ciri khas game |
+| Tepi setajam pisau di benda yang dilihat dekat | Tepi yang terlihat menangkap sedikit cahaya, sekitar 2-10% dari sisi terpendek |
+| Hiasan melayang | Hiasan mengikuti permukaan |
+| Semuanya kotor dan rusak | Bersih dan terawat dulu. Satu hal yang salah lebih terasa daripada ruangan yang hancur |
+| Darah di dinding | Bekas yang memancing pertanyaan: kursi terbalik, piring yang masih hangat, foto yang dibalik |
+| Hitam pekat | Gelap berwarna, dengan bentuk yang masih terbaca |
 
-## Avatar
+## Avatar dan tangan
 
-- Semua ukuran memakai R6: badan 2 x 1 x 2, tangan dan kaki 1 x 2 x 1, lebar dengan tangan 4 stud.
-- Avatar selalu terlihat dari kamera bermain. Benda yang dipakai atau dinaiki tidak boleh menutupi kepalanya.
-- Kendaraan punya bukaan, jok, dan pegangan. Pengemudi duduk di dalam, bukan di atas.
+- Semua ukuran memakai R15 bawaan: tinggi sekitar 5 stud, lebar bahu 4 stud, mata sekitar 4,5 stud di atas lantai. Pintu paling kecil 4,5 x 7,5 stud.
+- Dari mata tokoh, yang terlihat adalah lengan, sarung tangan, dan alat. Semuanya harus tetap rapi dalam jarak 1-3 stud dan pada luas pandang 60-90.
+- Avatar teman tetap dikenali dari belakang dalam gelap, dari bentuk dan arah senternya.
 
-## Karakter, kendaraan, dan benda andalan
+## Monster
 
-1. Terbaca fungsinya dulu, baru temanya.
-2. Punya satu ciri yang dikenali dari arah yang paling sering dilihat pemain.
-3. Paling banyak tiga warna utama dan satu warna untuk bagian menyala, semuanya dari palet game.
-4. Wajahnya percaya diri dan ramah. Tidak melotot, tidak seram.
-5. **Tingkatan harus terlihat.** Yang gratis rapi dan sederhana. Yang berbayar mengikuti aturan tampilan dan uji jual di skill `psikologi-shop`.
+1. **Dikenali dari siluet dan satu suara.** Bentuk bayangannya berbeda dari semua benda dan pemain.
+2. Janggal dari proporsi, cara berdiri, atau cara bergerak. Bukan dari wajah cacat, luka, atau ciri penyakit (`batas-dan-rating`).
+3. Punya versi yang enak dilihat sebagian: hanya tangan di pintu, atau hanya bayangan di dinding.
+4. Paling banyak dua warna utama, dan bagian menyalanya hanya kalau menjadi tanda bahaya.
+
+Aturan perilakunya di `monster.md` milik skill `horor`.
 
 ## Lingkungan
 
 - Tiga lapis: dekat, tengah, dan jauh, semuanya berisi benda dari dunia game itu.
-- Tiap map punya **satu bangunan khas** yang terlihat dari titik mulai.
-- Papan memakai gambar, bukan tulisan.
-- Jalur bermain lebih tenang daripada sekitarnya, dan tepinya selalu jelas.
-- Bentuk yang sama tidak diulang bersebelahan. Ganti warna, tinggi, atau bagian atasnya.
-- Tulis satu tabel di ART.md: map, suasana, dan bangunan khas.
+- Tiap tempat punya **satu bangunan atau benda khas** untuk mengenali arah.
+- **Tulisan di dunia game memakai teks asli** (`SurfaceGui`), bukan gambar, supaya ikut diterjemahkan. Tulis singkat, dan dampingi dengan bentuk atau gambar.
+- Jalur utama lebih tenang daripada sekitarnya, dan tepinya selalu jelas.
+- Bentuk yang sama tidak diulang bersebelahan, kecuali pengulangan itu memang bagian ceritanya.
+- Tulis satu tabel di ART.md: tempat, keadaan biasa, keadaan berubah, dan benda khas.
 
 ## Cahaya di Roblox
 
 - `Lighting.LightingStyle = Realistic`. Dokumentasi Roblox menyebut `Soft` menghasilkan tampilan "flat, retro-Roblox".
+- **Gelapnya diatur dari warna:** `Ambient` dan `OutdoorAmbient` berwarna, tidak pernah hitam, ditambah kabut (`Atmosphere`) dan sedikit lampu.
+- Satu warna cahaya untuk jalan dan satu untuk bahaya, sesuai `suara-cahaya-kamera.md` milik skill `horor`.
+- Lampu yang menghasilkan bayangan dibatasi jumlahnya (`performa-game`). Senter pemain selalu termasuk.
 - `CastShadow` menyala untuk benda besar, mati untuk benda kecil.
-- `Ambient` jangan mendekati putih, karena menghapus bayangan.
-- Bloom tipis. Bentuk yang menyala harus tetap terbaca.
-- Waktu, warna langit, dan warna bayangan mengikuti ciri khas game. Tidak ada cahaya bawaan.
+- Bagian yang menyala paling banyak sekitar 10% layar, hanya untuk yang penting: jalan, bahaya, dan benda yang bisa dipakai.
+- Nilai cahaya dicek di HP dengan kecerahan layar setengah, di ruangan terang.
 
 ## Cara membuat
 
 | Aset | Cara |
 | --- | --- |
-| Benda andalan, bangunan khas, dan yang dilihat dari dekat | Blender, dengan `acuan/kit.py` |
-| Bangunan biasa dan benda yang berulang | Blender sebagai potongan modular, diulang di Studio |
-| Jalan dan bidang datar besar | Blender untuk yang terlihat, Part Studio tak terlihat untuk tabrakan |
-| Papan gambar | VectorCraft, atau bentuk Blender |
+| Monster, tangan, alat, benda khas, dan yang dilihat dari dekat | Blender, dengan `acuan/kit.py` untuk bentuk dasarnya |
+| Ruangan dan benda yang berulang | Blender sebagai potongan modular, diulang di Studio |
+| Lantai dan bidang datar besar | Blender untuk yang terlihat, Part Studio tak terlihat untuk tabrakan |
+| Kerangka papan, surat, dan poster | Blender atau VectorCraft. Tulisannya teks asli di Studio |
 
-- Pisahkan MeshPart per warna, supaya warnanya diatur di Studio tanpa tekstur dan bagian cahaya bisa memakai material Neon.
-- Bentuk tabrakan benda sejenis dibuat sama, supaya tampilan tidak mengubah keadilan.
+- Pisahkan MeshPart per warna, supaya warnanya diatur di Studio dan bagian cahaya bisa memakai material Neon. Permukaan yang dilihat dekat boleh memakai tekstur dari MaterialCraft.
+- Bentuk tabrakan benda sejenis dibuat sama, supaya tampilan tidak mengubah keadilan. Celah yang terlihat cukup untuk pemain harus benar-benar cukup.
 
-**Batas segitiga, nilai awal:** kendaraan atau benda andalan 8.000, versi berbayar 12.000, gedung 1.500, bangunan khas 6.000, benda kecil 500. Nilai ulang setelah diukur di HP asli. Syarat FPS di `performa-game` tetap berlaku.
+**Batas segitiga, nilai awal:** monster 12.000, tangan dan alat 6.000, benda khas 6.000, ruangan modular 1.500 per potong, benda kecil 500. Nilai ulang setelah diukur di HP asli. Syarat FPS di `performa-game` tetap berlaku.
 
 ## Lulus kalau
 
 Tiap butir dijawab ya atau tidak dengan bukti, yaitu angka atau foto.
 
-- [ ] Tepi yang terlihat membulat, 5-15% dari sisi terpendek bagiannya. Periksa dengan render dekat
+- [ ] Tepi yang terlihat menangkap cahaya, 2-10% dari sisi terpendek bagiannya. Periksa dengan render dekat
 - [ ] Semua bagian menyatu: `qa_check` (skill `roblox-asset-pipeline`) lulus dengan profil `roblox`, tanpa bagian melayang atau permukaan yang berkedip
 - [ ] Hiasan mengikuti permukaan. Dilihat dari samping, tidak ada celah
 - [ ] Siluetnya dikenali saat diwarnai hitam polos
-- [ ] Paling banyak tiga warna utama dan satu warna menyala, semuanya ada di `theme.json`
-- [ ] Bagian menyala paling banyak sekitar 10% layar, dilihat dari kamera bermain
+- [ ] Terbaca dalam cahaya tempatnya, di layar HP, dengan gambar hitam-putih
+- [ ] Warnanya dari `theme.json`, paling banyak tiga warna utama dan satu warna menyala
+- [ ] Bagian menyala paling banyak sekitar 10% layar, dilihat dari mata tokoh
 - [ ] Cocok dengan "Ciri khas" di ART.md, dan tidak memakai isi game lain
-- [ ] Avatar R6 pas dan terlihat dari kamera bermain
+- [ ] Ukurannya pas di samping avatar R15
+- [ ] Tidak ada darah, luka, atau kekerasan realistis di modelnya, dan isinya sesuai rating
 - [ ] Dilihat di Studio pada layar HP, bukan hanya di Blender
 - [ ] Di bawah batas segitiga

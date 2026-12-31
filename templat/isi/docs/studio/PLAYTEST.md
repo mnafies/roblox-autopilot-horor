@@ -2,12 +2,18 @@
 
 Terbaru di atas. Amati tanpa menjelaskan. Catat yang dilakukan pemain, bukan hanya pendapatnya.
 
-**Jangan tulis nama asli, umur persis, atau kontak pemain.** Pakai "Pemain A" dan kelompok "di bawah 16" atau "16+". Untuk anak, minta izin orang tua lebih dulu.
+**Jangan tulis nama asli, umur, atau kontak pemain.** Pakai "Penguji A". Semua penguji cukup umur menurut rating game ini.
+
+Hasil gerbang uji seram ditulis `gerbang.py` di bawah garis ini. Jawaban aslinya ada di `uji-seram/`.
+
+<!-- hasil-uji -->
+
+## Uji lain
 
 ```text
-## TANGGAL: Tahap, versi (commit)
+## TANGGAL: Tahap, bab, versi (commit)
 
-| Pemain | Kelompok | Perangkat | Bingung di | Tertawa saat | Berhenti saat | Mau main lagi? |
+| Penguji | Sendirian atau bersama | Perangkat | Bingung di | Takut saat | Berhenti saat | Ingin lanjut? |
 | --- | --- | --- | --- | --- | --- | --- |
 
 Masalah yang dialami dua orang atau lebih:

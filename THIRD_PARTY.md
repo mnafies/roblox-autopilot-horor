@@ -19,7 +19,7 @@ Semua skill: deskripsi dipendekkan, `user-invocable: false` ditambahkan, dan ruj
 | Skill | Perubahan |
 | --- | --- |
 | `roblox-monetization` | Tawaran bangkit setelah mati dan boost saat macet, item acak berbayar, dan tawaran setelah kalah dihapus. Iklan tidak dipakai di rilis pertama |
-| `roblox-game-systems` | Hadiah harian tidak pernah kembali ke awal karena absen |
+| `roblox-game-systems` | Hadiah harian tidak pernah kembali ke awal karena absen. `round-system.md` dihapus, karena horor cerita tidak memakai ronde |
 | `roblox-game-systems`, `roblox-teleport-matchmaking` | Menunggu pemain dan mengulang teleport diberi batas waktu. Alur bagi pemain menunjuk ke `alur-bermain.md` milik `game-director` |
 | `roblox-analytics-liveops` | Tekanan streak dan pergantian toko harian dihapus |
 | `roblox-text-chat` | Tanpa tautan luar, batas Quick Words diperbarui, pengumuman bebas disaring, daftar admin contoh dikosongkan |

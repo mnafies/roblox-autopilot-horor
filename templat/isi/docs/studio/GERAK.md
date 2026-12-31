@@ -1,20 +1,31 @@
-# Efek, gerak, dan kamera
+# Kejutan, efek, gerak, dan kamera
+
+## Daftar kejutan
+
+Gabungan pemicu, suara, arah, dan gambar yang sama tidak dipakai dua kali. Kolom terakhir tidak boleh kosong.
+
+| No | Pemicu | Suara | Arah | Gambar | Alasannya | Yang berubah sesudahnya |
+| --- | --- | --- | --- | --- | --- | --- |
+
+## Tiga momen yang diingat
+
+Satu di 10-15 menit pertama: belum
 
 ## Efek per tingkat
 
 belum
 
-## Momen wow
+## Animasi R15 dan gerakan tangan
 
 belum
 
-## Animasi dan gesture R6
+## Gerak monster per keadaan
 
 belum
 
-## Adegan sinematik
+## Adegan
 
-belum
+belum. Sebutkan lamanya, apakah pemain bisa menoleh, dan cara melewatinya.
 
 ## Kamera
 

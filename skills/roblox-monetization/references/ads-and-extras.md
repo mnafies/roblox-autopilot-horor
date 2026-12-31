@@ -102,7 +102,7 @@ and UI transitions when the ad ends.
 
 Ads Manager goals (under **Maximize for**): **Only longer plays** (beta; fewer players at a higher cost per
 play, but longer sessions: use it to judge a new game or update), **All plays** (formerly Plays; broad reach
-and thumbnail tests), **Earnings** (ROAS), and **Roblox Kids and Select** (formerly Engagement). Every
+and thumbnail tests), and **Earnings** (ROAS). The Kids and Select goal does not apply to these games. Every
 campaign shows average session time. Engagement from ad-acquired players is excluded from RFY ranking.
 
 ## Commerce products (real-world goods)

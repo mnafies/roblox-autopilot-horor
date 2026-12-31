@@ -22,14 +22,14 @@
 | --- | --- |
 | Gaya HUD | **Simple**, **Normal**, atau **Detailed**. Normal menjadi bawaan |
 | Ukuran dan transparansi | Penggeser untuk ukuran HUD dan ketebalan latarnya |
-| Tampil atau sembunyi | Info tombol, misi, peta kecil, angka, dan nama pemain, satu per satu |
+| Tampil atau sembunyi | Info tombol, tujuan, dan nama teman, satu per satu |
 | Atur tombol sentuh | Geser, perbesar, dan perkecil tombol di HP, dengan mode kidal |
 | Ganti tombol | Keyboard dan gamepad, dengan peringatan kalau bentrok atau sudah dipakai Roblox |
 | Mode foto | Sembunyikan semua HUD dengan satu tombol |
 
 - Ada pratinjau langsung, tombol **Reset**, dan penyimpanan terpisah untuk HP, PC, dan konsol.
-- Pemain baru tidak perlu mengatur apa pun. Bawaannya sudah nyaman, dan saat pertama masuk hanya ada pilihan Low, Medium, High.
-- Info penting seperti bahaya, waktu, dan tombol keluar tidak bisa disembunyikan sampai membuat pemain bingung. Semua pilihan tetap adil.
+- Pemain baru tidak perlu mengatur apa pun. Bawaannya sudah nyaman, dan saat pertama masuk hanya ada pilihan Low, Medium, High dan pilihan nyaman.
+- Info penting seperti hitung mundur kelompok dan tombol keluar tidak bisa disembunyikan sampai membuat pemain bingung. Semua pilihan tetap adil.
 - Halaman setelan dibagi tab: **Graphics, Sound, HUD, Controls, Comfort**.
 
 **Cocok di semua perangkat**

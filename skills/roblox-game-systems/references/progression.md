@@ -91,7 +91,7 @@ return claimDaily
 
 Store `RewardState` in the player's profile; call from a rate-limited remote; save immediately after.
 
-## Obby checkpoints (server-validated)
+## Stage checkpoints (server-validated)
 
 ```luau
 --!strict

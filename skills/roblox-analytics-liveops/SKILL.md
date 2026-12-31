@@ -166,8 +166,8 @@ Badges are great onboarding and progression milestones and show on players' prof
   their client logs, place version, device, min FPS, memory, and custom events; filter by them to tie a
   drop to a release, then jump to the server logs. Server Management lives there too, and the same logs are
   readable through Open Cloud.
-- **Before launch**: invite up to 10 friends or group members as early testers from the publish flow.
-  Reaching Kids and Select audiences needs 100 Highly Engaged Players (was 250; Publish Settings → Manage Audience).
+- **Before launch**: invite up to 10 friends or group members as early testers from the publish flow. These games stay
+  out of the Kids and Select program (`batas-dan-rating`).
 - **Player Support** (early access, age-checked 13+): add an in-game "report a problem" button that calls
   `SocialService:PromptFeedbackSubmissionAsync({ FeedbackType = Enum.FeedbackType.PlayerSupport })`
   (client, `pcall`); reports arrive with device info and screenshots in Creator Hub → Audience → Player Support.

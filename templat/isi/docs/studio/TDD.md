@@ -8,9 +8,13 @@ belum
 
 belum
 
+## Place dan server
+
+Lobby (place awal) dan cerita. Satu server cerita berisi satu kelompok: belum
+
 ## Data pemain
 
-belum
+belum. Bab, titik simpan, rahasia, akhir cerita, dan setelan nyaman
 
 ## Keamanan dan anti-cheat
 
@@ -24,6 +28,6 @@ belum
 
 belum
 
-## Target performa dan jatah tiap map
+## Target performa dan jatah tiap tempat
 
 belum

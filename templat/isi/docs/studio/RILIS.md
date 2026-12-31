@@ -2,11 +2,16 @@
 
 ## Rencana tes
 
-belum. Termasuk daftar uji alur bermain: sendirian, datang di tengah ronde, koneksi putus, dan untuk game dengan room semua keadaan khususnya.
+belum. Termasuk daftar uji alur bermain di `alur-bermain.md`, dan daftar uji horor milik `roblox-qa`.
 
-## Aturan anak dan rating
+## Rating dan isi
 
-belum
+belum. Jawaban kuesionernya di `peluncuran/RATING.md`.
+
+## Terjemahan
+
+- Tabel teks cerita lengkap dengan konteks: belum
+- Bahasa Indonesia dibaca dan disetujui owner pada: belum
 
 ## Analytics yang dipasang
 
@@ -16,8 +21,8 @@ belum
 
 Terbaru di atas. Kosong sampai game terbit.
 
-| Tanggal | D1 | D7 | Lama main (menit) | Pemain per hari | Sumber |
-| --- | --- | --- | --- | --- | --- |
+| Tanggal | Lewat 3 menit | Tamat bab 1 | Lanjut ke bab 2 | Tamat cerita | D1 | Pemain per hari | Sumber |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## Usulan update
 
@@ -29,5 +34,5 @@ Belum ada.
 | --- | --- | --- |
 | 1 | Perbaikan dari data: titik berhenti, crash, bagian yang membingungkan | belum |
 | 2 | Isi baru kecil yang sudah jadi sebelum rilis | belum |
-| 3 | Event bertema dengan tujuan bersama | belum |
-| 4 | Update dari bagian yang paling disukai | belum |
+| 3 | Perbaikan bab yang paling banyak ditinggalkan | belum |
+| 4 | Alasan kembali yang lebih besar | belum |

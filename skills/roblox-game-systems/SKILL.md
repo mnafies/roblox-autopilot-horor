@@ -1,6 +1,6 @@
 ---
 name: roblox-game-systems
-description: "Recipes: currency, levels, rounds, combat, inventory, shops, obby checkpoints, pets."
+description: "Recipes: currency, levels, combat, inventory, shops, checkpoints."
 user-invocable: false
 ---
 
@@ -16,8 +16,7 @@ Every recipe follows the same contract:
 
 | System | Reference |
 | --- | --- |
-| Leaderstats, currency service, XP/levels, daily rewards, obby checkpoints | [references/progression.md](references/progression.md) |
-| Round loop (intermission → match → results), teams, spawning | [references/round-system.md](references/round-system.md) |
+| Leaderstats, currency service, XP/levels, daily rewards. Story checkpoints come from the kit (`kit/SPEK.md`) | [references/progression.md](references/progression.md) |
 | Melee and ranged combat with server validation, cooldowns, damage attribution | [references/combat.md](references/combat.md) |
 | Inventory, equipping tools, shop purchases (soft currency), pets that follow | [references/inventory-shop.md](references/inventory-shop.md) |
 

@@ -1,19 +1,18 @@
-# Efek visual: pemain terpukau
+# Efek visual
 
-Targetnya pemain spontan bilang "wow", bukan layar yang penuh partikel. Kekuatan efek mengikuti pentingnya kejadian:
+Targetnya rasa cemas dan percaya bahwa tempat itu nyata, bukan layar yang penuh partikel. Kekuatan efek mengikuti pentingnya kejadian:
 
 | Tingkat | Kapan | Contoh |
 | --- | --- | --- |
-| Kecil | Aksi biasa, terus-menerus | Debu saat lari, percikan saat menyentuh, tombol memantul |
-| Sedang | Berhasil atau mendapat sesuatu | Ledakan bintang, jejak cahaya, benda melompat ke tas |
-| Besar | Momen puncak, jarang | Kemenangan, naik tingkat, boss muncul, barang istimewa terbuka |
+| Kecil | Terus-menerus, hampir tidak disadari | Debu di sinar senter, uap napas, lampu yang meredup sedikit |
+| Sedang | Dunia menjawab pemain | Pintu berderit dan debunya turun, kaca bergetar, jejak basah |
+| Besar | Puncak, jarang | Lampu satu lorong padam bergantian, bayangan melintas, dinding yang berubah |
 
-- **Momen wow:** tiap game punya minimal tiga: satu di lima menit pertama, satu di tiap ronde, dan satu yang jarang terjadi sampai ingin diceritakan ke teman.
-- Efek dibangun berlapis: tanda awal, ledakan utama, lalu sisa yang memudar. Gabungkan bentuk, cahaya, partikel, gerak kamera, dan suara.
+- **Tiga momen yang diingat** ada di `ritme-takut.md` milik skill `horor`. Efeknya dikerjakan paling dulu.
+- Efek dibangun berlapis: tanda awal, kejadian utama, lalu sisa yang memudar. Gabungkan cahaya, bentuk, partikel, kamera, dan suara.
 - Bentuk dan warnanya mengikuti ART.md. Jangan memakai efek bawaan Roblox tanpa diubah.
-- Tiap efek punya arti. Bahaya, hadiah, dan kekuatan memakai warna yang berbeda dan konsisten.
-- **Adegan sinematik** seperti pembuka map, kemenangan, atau kemunculan boss dibuat langsung di game dengan kamera, animasi, dan efek. Paling lama sekitar 5 detik dan bisa dilewati.
+- Tiap efek punya arti. Jalan, bahaya, dan benda yang bisa dipakai memakai tanda yang berbeda dan konsisten.
 - **CGI** yang dirender di Blender dan EffectCraft hanya untuk logo dan video media sosial. Trailer di halaman Roblox wajib rekaman game asli, karena Roblox menolak gambar yang lebih bagus dari game sebenarnya. Video di dalam game berbiaya Robux per unggahan, jadi tanyakan dulu.
-- Efek barang berbayar terlihat istimewa, tetapi tidak menutupi pandangan atau memberi keuntungan.
+- Efek barang berbayar terlihat istimewa bagi pemakainya, tetapi tidak menutupi pandangan, tidak menerangi lebih jauh, dan tidak memecah suasana cerita.
 - Hemat di HP: partikel sedikit tetapi besar maknanya, dan tekstur dipakai ulang. Tiap efek punya versi Low, Medium, dan High sesuai skill `performa-game`.
-- Tidak ada kilatan cepat berulang atau layar putih mendadak. Hormati setelan Reduce Motion milik pemain (`GuiService.ReducedMotionEnabled`).
+- Batas kedipan, guncangan, dan kejutan mengikuti `nyaman.md` milik skill `horor`. Tidak ada layar putih mendadak.

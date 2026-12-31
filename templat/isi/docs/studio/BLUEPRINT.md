@@ -8,11 +8,15 @@ Galeri: `rancangan/index.html`, dibuka lewat dashboard di halaman Pilihan dan ra
 
 belum
 
+## Rating dan panjangnya
+
+belum
+
 ## Yang dilakukan pemain
 
 belum
 
-## Kenapa pemain betah dan kembali
+## Kenapa menakutkan, dan kenapa pemain melanjutkan
 
 belum
 

@@ -13,8 +13,9 @@ Semua angka di sini titik mulai. Setel sambil menonton rekaman playtest. Idenya 
 - Nilainya turun sendiri 1,0-1,5 per detik, dan tidak pernah lebih dari 1.
 - Kekuatan yang terlihat adalah nilai dikali nilai, jadi kejadian kecil hampir tidak terasa dan yang besar benar-benar terasa.
 - Geraknya halus dan mengalir (`math.noise`), bukan angka acak tiap frame.
+- Hasil akhirnya dikali pilihan **Camera shake** pemain, bawaannya 50%. Saat pemain harus menghindar atau membidik jalan, nilainya paling tinggi 0,3.
 
-**Henti sekejap saat kena.**
+**Henti sekejap saat kena.** Dipakai hemat: pintu yang ditahan, atau tangan yang mencengkeram.
 
 | Kejadian | Lama |
 | --- | --- |
@@ -26,6 +27,6 @@ Semua angka di sini titik mulai. Setel sambil menonton rekaman playtest. Idenya 
 - Tombol yang ditekan selama berhenti tetap dihitung.
 - Dua henti yang bertumpuk memakai satu waktu selesai, tidak dijumlahkan.
 
-**Pantulan.** Benda melebar 1,25 dan memendek 0,8, lalu kembali dalam sekitar 0,18 detik. Yang berubah hanya tampilannya, bukan bentuk tabrakannya.
+**Ayunan kepala.** Naik turun paling besar 0,08 stud saat berjalan dan 0,14 saat berlari, mengikuti langkah kaki yang terdengar. Mati kalau **Head bob** dimatikan.
 
-**Uji:** picu aksi yang sama dua kali dalam 0,03 detik. Kamera, kecepatan, dan ukuran benda harus kembali normal.
+**Uji:** picu aksi yang sama dua kali dalam 0,03 detik. Kamera dan kecepatan harus kembali normal.

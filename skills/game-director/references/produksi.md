@@ -1,24 +1,27 @@
 # Produksi: perintah `buat`
 
-- `buat`: kerjakan kelima tahap produksi di bawah ini berurutan. Kabari owner saat prototipe bisa dicoba di HP dan PC, lalu lanjut tanpa menunggu. Selama owner belum memberi masukan, dahulukan pekerjaan yang tetap terpakai walaupun core loop berubah, misalnya kit, tema, UI, audio, dan aset utama. Kalau owner memberi masukan, kerjakan itu lebih dulu sebelum menambah konten. Kalau setelah dua putaran perbaikan prototipe tetap tidak seru, berhenti menambah isi dan usulkan core loop baru.
+- `buat`: kerjakan kelima tahap produksi di bawah ini berurutan. Kabari owner saat prototipe bisa dicoba di HP dan PC, lalu lanjut ke tahap 2 tanpa menunggu. Kalau owner memberi masukan, kerjakan itu lebih dulu sebelum menambah isi. **Setelah tahap 2 lulus uji agent, berhenti di gerbang uji seram** dan jangan membuat bab berikutnya.
 - **Tahap produksi dan syarat lulusnya.** "Akhir tahap" di mana pun berarti akhir salah satu tahap ini. Buktinya dicatat di STATUS.md sebelum lanjut:
 
 | Tahap | Istilah studio | Lulus kalau |
 | --- | --- | --- |
-| 1. Prototipe | Prototype | Core loop selesai dimainkan dengan bentuk polos. Animasi R6, performa, dan rantai alat terbukti |
-| 2. Contoh jadi | Vertical slice | Lima menit pertama sudah berkualitas rilis: tampilan, HUD, suara, efek, dan layar loading |
-| 3. Fitur lengkap | Alpha | Semua fitur wajib berfungsi, walaupun isinya belum penuh. Setelah ini tidak ada fitur baru |
-| 4. Isi lengkap | Beta | Semua map, aset, dan teks masuk. Setelah ini hanya perbaikan, keseimbangan, dan performa |
-| 5. Calon rilis | Release candidate | Memenuhi semua syarat siap review |
+| 1. Prototipe | Prototype | Beberapa ruang polos, satu monster, suara asli, sembunyi, simpan dan ulang, sendirian dan berdua. Monster terbukti tidak curang, tidak ada kebuntuan, HP lancar, dan rantai alat terbukti |
+| 2. Contoh jadi | Vertical slice | **10-15 menit pertama** dengan mutu rilis: tampilan, HUD, suara, efek, layar loading, dan pilihan nyaman. Semua uji agent lulus, lalu **gerbang uji seram** lulus |
+| 3. Fitur lengkap | Alpha | Semua sistem termasuk lobby, dan kerangka semua bab bisa dimainkan sampai tamat, sendirian dan berempat, tanpa buntu. Setelah ini tidak ada fitur baru |
+| 4. Isi lengkap | Beta | Bab dikerjakan satu per satu sampai bermutu rilis. Tiap bab lulus "Isi wajib setiap bab" dan dicoba orang yang belum melihat bab itu |
+| 5. Calon rilis | Release candidate | Keseimbangan, performa, terjemahan, dan bahan toko. Memenuhi semua syarat siap review |
 
-- Mutu dibuktikan di tahap 2, lalu menjadi patokan untuk sisanya. Tahap yang belum lulus tidak dilewati. Ini pemeriksaan agent sendiri, bukan tempat menunggu owner.
+- Mutu dibuktikan di tahap 2, lalu menjadi patokan untuk sisanya. Tahap yang belum lulus tidak dilewati. Ini pemeriksaan agent sendiri, bukan tempat menunggu owner, kecuali gerbang uji seram.
+- **Gerbang uji seram** dikerjakan menurut `uji-seram.md` milik skill `horor`: siapkan bahannya, tulis `Uji seram: menunggu penguji` di STATUS.md, lalu akhiri giliran dengan satu langkah pertama untuk owner. Sambil menunggu hanya boleh memperbaiki bug di 10-15 menit itu dan bahan ujinya. `buat` yang dipanggil lagi sebelum lulus menampilkan keadaan ujinya dan membantu mencari penguji.
+- Setelah 10-15 menit pertama jadi, lihat halaman Preview kuesioner rating bersama owner (`rating.md` milik `batas-dan-rating`). Hasil yang tidak sesuai tujuan berarti berhenti dan memberi pilihan.
 - **Mencoba di HP butuh satu klik dari owner.** Game di HP memakai versi yang sudah di-publish, sedangkan agent hanya menyimpan. Minta owner memilih File > Publish to Roblox untuk DEV, dengan DEV tetap privat, lalu jelaskan cara membukanya di HP.
 - `buat` juga dipakai untuk melanjutkan pekerjaan setelah kuota habis atau sesi ditutup. Kalau rancangan belum disetujui, `buat` menolak dan menyebutkan apa yang kurang.
 
 ## Kit dasar
 
 - **Pasang di awal tahap Prototipe**, sebelum menulis kode apa pun: baca `<PLUGIN>/kit/SPEK.md`, lalu jalankan `python "<PLUGIN>/kit/pasang.py" .` dari folder game. Versinya tercatat sendiri di STATUS.md. Lalu sambungkan ke Studio menurut "Menyambungkan Script Sync" di [persiapan](persiapan.md).
-- **Alur bermain:** ikuti [alur-bermain](alur-bermain.md). Di tahap Prototipe, core loop bisa dimainkan sendirian tanpa menunggu. Lobby dan room boleh menyusul di tahap 2, lengkap dengan keadaan khususnya.
+- **Alur bermain:** ikuti [alur-bermain](alur-bermain.md). Tahap 1 dan 2 dimainkan langsung di server uji place cerita. Lobby menyusul di tahap 3, lengkap dengan keadaan khususnya.
+- **Bab, titik simpan, monster, senter, sembunyi, jatuh, kejutan, dan kamera** memakai modul horor di kit. Isi ceritanya di berkas milik game.
 - Data, pembelian, remote, prompt, sentuhan, teleport, HUD, tombol, suara, dan efek memakai modul kit. Jangan membuat versi kedua di game.
 - Isi game ditulis di berkas milik game. Kalau berkas kit perlu diubah, usulkan perubahannya di plugin.
 - Setelah arah visual dipilih dan `theme.json` diganti, jalankan `pasang.py . --tema`, dan perbaiki peringatan kontrasnya.

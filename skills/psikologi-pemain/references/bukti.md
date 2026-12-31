@@ -1,8 +1,8 @@
 # Bukti psikologi pemain
 
-Dikumpulkan 2026-12-31. **(A)** berarti hanya abstraknya yang dibaca. Kekuatan: tinggi = banyak eksperimen atau meta-analisis, sedang = korelasi atau sedikit eksperimen, rendah = teori atau studi kecil. Sedikit sekali yang diuji pada anak.
+Dikumpulkan 2026-12-31. **(A)** berarti hanya abstraknya yang dibaca. Kekuatan: tinggi = banyak eksperimen atau meta-analisis, sedang = korelasi atau sedikit eksperimen, rendah = teori atau studi kecil.
 
-| Prinsip | Yang didukung bukti | Kekuatan | Diuji di game atau anak | Batasnya | Sumber |
+| Prinsip | Yang didukung bukti | Kekuatan | Diuji di game | Batasnya | Sumber |
 | --- | --- | --- | --- | --- | --- |
 | Self-determination theory | Rasa mampu dan bebas memilih berkaitan dengan suka dan niat main lagi. Keterhubungan ikut berperan di game multipemain | Sedang | Game | Mahasiswa dan survei, kebanyakan korelasi | [Ryan, Rigby, Przybylski 2006](https://www.rochester.edu/warner/lida/wp-content/uploads/2022/11/02bfe513dd59366750000000.pdf) |
 | Flow | Kaitan tantangan-kemampuan dengan flow moderat, dengan motivasi lebih kecil (28 studi) | Sedang | Lintas konteks | Dibantah sebagian di bawah | [Fong dkk. 2015](https://instituteofcoaching.org/resources/challenge%E2%80%93skill-balance-and-antecedents-flow-meta-analytic-investigation) |
@@ -19,7 +19,6 @@ Dikumpulkan 2026-12-31. **(A)** berarti hanya abstraknya yang dibaca. Kekuatan: 
 | Rasa ingin tahu | Prediktor rasa suka terkuat, dan satu-satunya prediktor waktu main (n=1.699) | Sedang | Satu RPG | Efek yang dibesarkan menurunkan motivasi | [Kao dkk. 2024](https://publikationen.bibliothek.kit.edu/1000171104/152952099) |
 | Identifikasi avatar | Berkaitan dengan suka dan waktu main (n=126) | Rendah-sedang | Game | Korelasi | [Birk dkk. 2016](https://doi.org/10.1145/2858036.2858062) (A) |
 | Kustomisasi avatar | Lebih sedikit yang berhenti dalam 3 minggu (n=250) | Sedang | Latihan napas, bukan game | Belum tentu berlaku di game | [Birk & Mandryk 2018](https://doi.org/10.1145/3173574.3174234) (A) |
-| Avatar pada anak | Untuk ekspresi diri dan terhubung. Avatar bawaan dianggap "newbie" (48 anak, 8-13 tahun) | Rendah-sedang | **Anak, kebanyakan Roblox** | Kualitatif | [Fu dkk. 2025](https://arxiv.org/html/2502.18705v2) |
 | Teman | Pencapaian penting sejak awal, faktor sosial paling meramalkan di level tertinggi (51 ribu pemain) | Sedang | MMORPG | Korelasi | [Park dkk. 2017](https://arxiv.org/abs/1702.08005) |
 
 Roblox menyarankan bagian yang seru tercapai dalam 5 menit, tanpa angka target retensi ([Retention](https://create.roblox.com/docs/en-us/production/analytics/retention.md), 18-12-2026). Patokan angka ada di rubrik `audit-ketagihan`.
@@ -30,5 +29,4 @@ Roblox menyarankan bagian yang seru tercapai dalam 5 menit, tanpa angka target r
 - Tutorial selalu menaikkan retensi
 - Akhir sesi yang bagus membuat pemain kembali
 - Mengajak teman **menyebabkan** retensi
-- Bar yang sudah terisi sebagian menaikkan retensi game
-- Angka 10 detik, 60 detik, dan 5 menit di skill ini adalah patokan rancangan, bukan hasil riset
+- Angka 10 detik, 60 detik, dan 3 sampai 15 menit di skill ini adalah patokan rancangan, bukan hasil riset

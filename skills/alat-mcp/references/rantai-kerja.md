@@ -14,21 +14,21 @@ Cara yang terbukti: `variable.export` di FigCraft (format json), lalu `python "<
 
 **2. Model 3D**
 
-1. SolidCraft untuk bagian presisi bila perlu, lalu Blender untuk bentuk utama, sudut membulat, skala R6, UV, dan jumlah segitiga.
+1. SolidCraft untuk bagian presisi bila perlu, lalu Blender untuk bentuk utama, tepi yang menangkap cahaya, skala R15, UV, dan jumlah segitiga.
 2. Bagian berwarna polos cukup dipisah per warna di Blender, tanpa tekstur. MaterialCraft dan TextureCraft dipakai hanya kalau permukaannya memang butuh, misalnya kayu, batu, atau sisik.
-3. Papan dan stiker pada model memakai gambar dari VectorCraft.
-4. Render di Blender, periksa dengan daftar "Lulus kalau" di art-bible, dan bandingkan dengan rancangan game itu. Setelah lulus, unggah ke Studio dan foto di samping avatar R6. Sisi teduh benda berwarna hangat bisa tampak kehijauan karena cahaya langit. `PointLight` kecil sewarna bendanya memperbaikinya.
+3. Gambar pada poster dan papan dari VectorCraft. Tulisannya teks asli di Studio, supaya ikut diterjemahkan.
+4. Render di Blender, periksa dengan daftar "Lulus kalau" di art-bible, dan bandingkan dengan rancangan game itu. Setelah lulus, unggah ke Studio dan foto di samping avatar R15, dalam cahaya tempatnya. Sisi teduh benda berwarna hangat bisa tampak kehijauan karena cahaya langit. `PointLight` kecil sewarna bendanya memperbaikinya.
 
-**3. Efek dan momen wow**
+**3. Efek dan momen yang diingat**
 
 1. EffectCraft membuat lembar animasi transparan 8x8 atau 4x4, paling besar 1024x1024, dengan jarak kosong di tiap kotak. Pakai `render_frame` dengan `times`, `columns`, dan `transparent`.
 2. Blender membuat bentuk 3D efeknya, SoundCraft membuat suaranya, lalu Studio menyatukan semuanya dengan kamera dan getaran.
 3. Di kit, lembarnya masuk `GameConfig.effects.<nama>.sheet`. Kit memuat gambarnya di balik layar loading dan memutarnya di belakang tokoh, supaya pemain tidak tertutup. Buat lembarnya putih, karena warnanya dari tema.
 4. Rekam dengan `video_capture` di Studio, lalu lihat bingkainya dengan `scripts/bingkai.cjs` dari skill ini. Skrip itu juga mengukur suara di rekaman. Setel sampai gambar dan suara jatuh tepat di momen kena. Foto diam tidak cukup: efek yang tidak muncul atau buram pada pemakaian pertama hanya ketahuan di rekaman.
 
-**4. Gerak karakter.** Blender dengan rig R6, lalu ke Studio, dengan penanda waktu untuk suara dan efek. Jalurnya sudah terbukti (31 Desember 2026): lihat "R6 animation" di skill `roblox-asset-pipeline`.
+**4. Gerak karakter.** Blender dengan rig R15, lalu ke Studio, dengan penanda waktu untuk suara dan efek. Lihat "R15 animation" di skill `roblox-asset-pipeline`.
 
-**5. Audio.** SoundCraft membuat tema dan variasinya dari motif yang sama, supaya menu, permainan, dan kemenangan terasa satu game. `bounce_mix` melaporkan puncak dan LUFS, jadi pakai angka itu untuk menyamakan volume. Dengarkan lagi di dalam game bersama efeknya.
+**5. Audio.** SoundCraft membuat suasana tiap daerah, keempat keadaan suara monster, dan setiap kejutan dalam versi penuh dan lembut (`selera-audio`). `bounce_mix` melaporkan puncak dan LUFS, jadi pakai angka itu untuk menyamakan volume. Dengarkan lagi di dalam game bersama efeknya.
 
 **6. Marketing**
 

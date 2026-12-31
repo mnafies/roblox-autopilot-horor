@@ -1,11 +1,10 @@
 # Bukti psikologi shop
 
-Dikumpulkan 2026-12-31. **(A)** berarti hanya abstraknya yang dibaca. Arti kekuatan sama dengan bukti di skill `psikologi-pemain`. Tidak ditemukan eksperimen toko pada anak.
+Dikumpulkan 2026-12-31. **(A)** berarti hanya abstraknya yang dibaca. Arti kekuatan sama dengan bukti di skill `psikologi-pemain`. Pemain game horor 16 tahun ke atas. Bukti dari anak tetap disimpan, karena dari situ asal batas belanja yang tidak dilonggarkan (`batas-dan-rating`).
 
-| Prinsip | Yang didukung bukti | Kekuatan | Diuji di game atau anak | Batasnya | Sumber |
+| Prinsip | Yang didukung bukti | Kekuatan | Diuji di mana | Batasnya | Sumber |
 | --- | --- | --- | --- | --- | --- |
 | Rasa memiliki | Barang milik sendiri dinilai lebih tinggi | Sedang | Umum | Relevansinya di lapangan dipertanyakan | [Ericson & Fuster 2014](https://doi.org/10.1146/annurev-economics-080213-041320) (A) |
-| Rasa memiliki pada anak | Muncul setelah perhatian diarahkan ke diri (120 anak, 3-4 tahun) | Rendah-sedang | Anak, mainan | Bukan pembelian | [Hood dkk. 2016](https://doi.org/10.1016/j.cognition.2016.03.019) (A) |
 | Masa coba | Coba lebih pendek rata-rata lebih baik | Sedang | Perangkat lunak | Tidak menguji kosmetik | [Yoganarasimhan dkk. 2022](https://doi.org/10.1287/mnsc.2022.4507) (A) |
 | Pengaruh pemain lain | Pembelian orang lain memengaruhi, terutama sebagai informasi | Sedang | Game daring | Kosmetik tidak dipisahkan | [Jo dkk. 2025](https://doi.org/10.1093/jcr/ucae075) (A) |
 | Sisi buruk status | Anak dengan skin bawaan diejek dan merasa tertekan belanja | Rendah-sedang | **Anak 10-16** | Kualitatif | [Children's Commissioner 2019](https://www.childrenscommissioner.gov.uk/resource/gaming-the-system) |
@@ -37,8 +36,8 @@ Dikumpulkan 2026-12-31. **(A)** berarti hanya abstraknya yang dibaca. Arti kekua
 
 ## Dugaan, bukan fakta
 
-- Menawarkan barang tepat setelah menang menaikkan pembelian yang tidak disesali
-- Mencoba kosmetik gratis membuat anak membelinya
+- Menawarkan barang setelah tamat menaikkan pembelian yang tidak disesali
+- Mencoba kosmetik gratis membuat pemain membelinya
 - Kosmetik yang terlihat menaikkan pembelian kosmetik secara khusus
 - Harga jelas selalu menaikkan penjualan
 - Ada jumlah barang yang ideal. "3-6 per halaman" di skill ini adalah pilihan rancangan

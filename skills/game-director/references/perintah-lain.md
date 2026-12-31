@@ -2,23 +2,23 @@
 
 ## status, cek, uji
 
-- `status` menampilkan satu layar di terminal: tahap sekarang, hasil terakhir dengan buktinya, tugas berikutnya, hambatan, dan yang ditunggu dari owner.
-- `cek`: periksa superpowers, semua MCP, Studio dan place yang terbuka, izin, dan setelan game. Hasilnya satu tabel: siap atau belum, dan cara memperbaikinya. Tidak mengubah apa pun.
-- `uji`: jalankan agent `roblox-qa` untuk bug, cheat, performa, HUD, shop, dan keamanan anak, atau hanya bagian yang owner sebut. Hasilnya daftar temuan menurut beratnya, dengan bukti. Simpan laporannya di `docs/studio/bukti/uji-<tanggal>/qa-1.md`. Tidak memperbaiki sebelum owner minta, kecuali dipanggil dari `buat`.
+- `status` menampilkan satu layar di terminal: rating dan tanggal persetujuannya, tahap sekarang, bab (yang selesai dan yang sedang dikerjakan), keadaan uji seram dengan jumlah pengujinya, hasil terakhir dengan buktinya, tugas berikutnya, hambatan, dan yang ditunggu dari owner.
+- `cek`: periksa superpowers, plugin saudaranya (gerbang 4 di `game-director`), semua MCP, Studio dan place yang terbuka, izin, dan setelan game. Hasilnya satu tabel: siap atau belum, dan cara memperbaikinya. Tidak mengubah apa pun.
+- `uji`: jalankan agent `roblox-qa` untuk bug, cheat, performa, HUD, shop, isi dan rating, serta daftar uji horor, atau hanya bagian yang owner sebut. Hasilnya daftar temuan menurut beratnya, dengan bukti. Simpan laporannya di `docs/studio/bukti/uji-<tanggal>/qa-1.md`. Tidak memperbaiki sebelum owner minta, kecuali dipanggil dari `buat`. `uji` tidak pernah menilai apakah game ini seram: itu hasil gerbang uji seram.
 
 Untuk `cek`, pakai langkah di `cek-mcp.md` milik skill `alat-mcp`, lalu tambahkan superpowers, placeId, setelan yang harus diklik owner, dan sisa ruang disk.
 
 ## revisi
 
-- `revisi`: kumpulkan semua catatan owner, termasuk yang ada di CATATAN.md, kerjakan dalam satu putaran, lalu jawab satu per satu apa yang berubah dan cara melihatnya. Kalau catatan mengubah core loop atau menambah sistem, sebutkan dampaknya dan minta persetujuan dulu.
+- `revisi`: kumpulkan semua catatan owner, termasuk yang ada di CATATAN.md, kerjakan dalam satu putaran, lalu jawab satu per satu apa yang berubah dan cara melihatnya. Kalau catatan mengubah cerita, monster, core loop, atau rating, atau menambah sistem, sebutkan dampaknya dan minta persetujuan dulu.
 - Setelah satu catatan selesai, ubah `Status: baru` menjadi `Status: selesai` di CATATAN.md dan isi `Jawaban:`. Dashboard menampilkannya ke owner.
 - Buat titik kembali yang ringan sebelum mulai (`cadangan`), dan jalankan QA setelah satu putaran selesai.
 
 ## update
 
-- `update`: dipakai setelah game terbit. Baca data pemain, laporan, dan tema ulasan, usulkan satu update beserta alasannya, lalu setelah owner setuju kerjakan di DEV dengan alur yang sama. **Masalah berat didahulukan:** kalau data hilang, pembelian gagal, ada celah cheat, atau game crash, sarankan sakelar atau Emergency di Owner Panel, siapkan perbaikan kecil di DEV, lalu pandu owner menerbitkannya atau kembali ke versi lama. Kalau data belum bisa dibaca, minta owner mengunduh atau memfoto dashboard-nya.
-- **Setelah owner publish:** pandu tahap evaluasi Roblox sampai game terbuka untuk anak, sesuai `batas-dan-rating`. Baca data analytics, lalu usulkan satu update pada satu waktu.
-- Tahap evaluasi, analytics, dan rencana isi ada di skill `peluncuran`.
+- `update`: dipakai setelah game terbit, dan hanya untuk game horor 16+ atau 18+. Baca data pemain, laporan, dan tema ulasan, usulkan satu update beserta alasannya, lalu setelah owner setuju kerjakan di DEV dengan alur yang sama. **Masalah berat didahulukan:** kalau data hilang, pembelian gagal, ada celah cheat, atau game crash, sarankan sakelar atau Emergency di Owner Panel, siapkan perbaikan kecil di DEV, lalu pandu owner menerbitkannya atau kembali ke versi lama. Kalau data belum bisa dibaca, minta owner mengunduh atau memfoto dashboard-nya.
+- **Setelah owner publish:** baca data analytics, lalu usulkan satu update pada satu waktu. Yang dipantau dan rencana isinya ada di skill `peluncuran`.
+- Update yang menambah isi lebih keras membuat kuesioner rating diisi ulang. Bab atau akhir baru tetap gratis.
 
 ## dashboard
 

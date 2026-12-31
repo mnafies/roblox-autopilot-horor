@@ -19,6 +19,6 @@
 
 - **Emergency:** satu tombol menutup shop, hadiah, dan event di semua server. Tombol kedua membekukan akses seluruh tim, untuk saat akun admin dicuri. Keduanya butuh konfirmasi dan bisa dibatalkan.
 - **View as New Player:** owner merasakan game sebagai pemain baru, dengan data percobaan terpisah yang tidak menimpa data asli owner.
-- **Owner Moments:** pintu masuk dan aura khusus, hujan koin, kembang api, panggung, dan sorotan untuk pemain tertentu. Semuanya terlihat umum dan aman untuk anak.
+- **Owner Moments:** pintu masuk dan aura khusus, kembang api, panggung, dan sorotan untuk pemain tertentu. Hanya di lobby, supaya suasana cerita tidak pecah, dan aman untuk umum.
 - **Mode senyap:** tanda Owner atau Admin di atas nama bisa dimatikan. Penanda ini tidak bisa ditiru pemain biasa.
 - **Tampilan sendiri:** owner bisa menyematkan tombol favorit, dan tim hanya melihat tab yang boleh mereka pakai.

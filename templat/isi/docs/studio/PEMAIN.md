@@ -1,6 +1,6 @@
 # Pemain dan shop
 
-## Kenapa pemain nyaman, suka, betah, dan kembali
+## Kenapa pemain melanjutkan, menamatkan, dan kembali
 
 belum
 
@@ -8,6 +8,6 @@ belum
 
 belum
 
-## Batas untuk anak
+## Tempat shop
 
-belum
+Hanya di lobby dan setelah tamat. Pastikan tidak ada tawaran di dalam cerita: belum

@@ -1,16 +1,16 @@
 ---
 name: audit-ketagihan
-description: Skor ketagihan dan retensi game atau rancangannya, D1/D7/D30, tanda merah untuk anak.
+description: Skor daya pikat game cerita atau rancangannya. Lanjut bab, tamat, alasan kembali, tanda merah belanja dan isi.
 user-invocable: false
 ---
 
 # Audit ketagihan
 
-Skor di sini menilai **bukti bahwa pemain ingin main lagi**, bukan banyaknya fitur. Yang belum diuji ditulis sebagai rentang. Keamanan untuk anak dinilai terpisah, jadi skor tinggi tidak menghapus tanda merah.
+Untuk horor cerita, "ketagihan" berarti **pemain ingin tahu kelanjutannya, menamatkannya, dan punya alasan kembali**. Skornya menilai bukti untuk itu, bukan banyaknya fitur, dan bukan seberapa seram gamenya. Yang belum diuji ditulis sebagai rentang. Batas belanja dan isi dinilai terpisah, jadi skor tinggi tidak menghapus tanda merah.
 
 Bobotnya disusun dari riset dan belum divalidasi. Katakan ini sekali di laporan.
 
-Kapan dijalankan dan syarat lulusnya ada di `psikologi-pemain`. Batas untuk anak ada di `batas-dan-rating`. Tanda merah di sini adalah cara memeriksanya.
+Kapan dijalankan dan syarat lulusnya ada di `psikologi-pemain`. Batas belanja dan isi ada di `batas-dan-rating`. Lulus audit tidak menggantikan gerbang uji seram. Tanda merah di sini adalah cara memeriksanya.
 
 ## Langkah
 
@@ -21,10 +21,10 @@ Kapan dijalankan dan syarat lulusnya ada di `psikologi-pemain`. Batas untuk anak
 5. **Hitung dengan skrip.** `--tulis` mengganti baris `[SKOR]` di laporan dengan hasilnya:
 
 ```text
-python "${CLAUDE_SKILL_DIR}/scripts/skor.py" LAPORAN.md --tulis --merah M1,M2 --d1 14 --n1 1200 --d7 2 --n7 3100 --sesi 11
+python "${CLAUDE_SKILL_DIR}/scripts/skor.py" LAPORAN.md --tulis --merah M1,M2 --bab1 34 --n-bab1 900 --lanjut 61 --n-lanjut 310
 ```
 
-   Hapus opsi yang tidak ada datanya. `--n1`, `--n7`, dan `--n30` adalah jumlah pemain baru di balik tiap metrik. Kalau datanya dari kelompok umur yang bukan sasaran game, tetap hitung dan sebutkan.
+   Hapus opsi yang tidak ada datanya. Metriknya `bab1`, `lanjut`, `tamat`, `menit3`, dan `d1`, dan `--n-<metrik>` adalah jumlah pemain di baliknya.
 6. **Sampaikan ke pengguna:** skor dan keputusan, tiga kekuatan, tiga kebocoran, tanda merah, lalu satu langkah berikutnya. Kalau ada audit lama, sebutkan apa yang berubah.
 
 ## Nilai mengikuti bukti
@@ -40,11 +40,11 @@ Pakai baris pertama yang cocok:
 | **Kode**: semua kode atau seluruh dokumen game sudah dibaca dan fiturnya tidak ada | Nol | Nol |
 | **Kode**: tidak disebut, dan kodenya tidak tersedia | Nol | Penuh |
 | **Main**: ada catatan dari 5-8 penguji luar | Nilainya | Nilainya |
-| **Main**: dokumen atau desainnya sudah menunjukkan angka yang gagal atau setengah, misalnya panen pertama menit ke-4 | Nilainya | Nilainya |
+| **Main**: dokumen atau desainnya sudah menunjukkan angka yang gagal atau setengah, misalnya aksi inti pertama baru di menit ke-6 | Nilainya | Nilainya |
 | **Main**: ada hasil tercatat **untuk cek itu** (waktu, jumlah, titik macet) dari bot, pembuat, atau teman | Setengah | Penuh |
 | **Main**: hanya pujian umum, atau tidak ada catatan | Nol | Penuh |
 
-C1 adalah uji polos: main tanpa hadiah, lalu dilihat siapa yang minta main lagi. Pujian "seru banget" bukan uji polos, jadi C1 tetap `0-8/8`.
+C1 diambil dari jawaban penguji baru untuk "ingin lanjut ke bab berikutnya?". Pujian "seram banget" bukan jawaban itu, jadi C1 tetap `0-8/8`.
 
 Tingkat dan keputusan dibaca dari **batas bawah**. Rentang lebar berarti "uji dulu", bukan "game-nya jelek". Jelaskan itu ke pengguna.
 
@@ -52,37 +52,26 @@ Tingkat dan keputusan dibaca dari **batas bawah**. Rentang lebar berarti "uji du
 
 Skrip menerapkan semuanya. Ini untuk menjelaskan hasilnya:
 
-- **Tanpa Skor Data:** Skor Ketagihan = Skor Desain. Plafon 49 kalau C1 nol, dan 69 kalau B1 atau B2 nol.
-- **Dengan Skor Data:** 0,4 x Desain + 0,6 x Data, tanpa plafon. D1 dan D7 harus punya cukup pemain.
-- **Tingkat:** 0-39 Belum nagih, 40-59 Ada potensi, 60-74 Bikin betah, 75-89 Nagih, 90+ Sangat nagih.
+- **Tanpa Skor Data:** Skor Ketagihan = Skor Desain. Plafon 49 kalau C1 nol, dan 69 kalau A2 atau A3 nol.
+- **Dengan Skor Data:** 0,4 x Desain + 0,6 x Data, tanpa plafon. Metrik bab satu dan lanjut harus punya cukup pemain.
+- **Tingkat:** 0-39 Belum memikat, 40-59 Ada potensi, 60-74 Bikin penasaran, 75-89 Memikat, 90+ Sangat memikat.
 
 | Keputusan | Syarat |
 | --- | --- |
 | BELUM | Ada tanda merah, atau syarat di bawah tidak terpenuhi |
 | SIAP DIUJI LUAS | Belum ada Skor Data, batas bawah 60+, C1 minimal setengah |
-| SUDAH BIKIN BETAH | Skor akhir dan Skor Data 60+ |
-| TERBUKTI NAGIH | Skor akhir dan Skor Data 75+ |
+| SUDAH BIKIN PENASARAN | Skor akhir dan Skor Data 60+ |
+| TERBUKTI MEMIKAT | Skor akhir dan Skor Data 75+ |
 
-## Menyesuaikan dengan genre
+## Kalau belum semua bab jadi
 
-| Genre | "Satu putaran" (B2) | Uji polos (C1) |
-| --- | --- | --- |
-| Balap, arena | Satu ronde | Ronde tanpa hadiah |
-| Tycoon, simulator, berkebun | Kumpul, jual, beli upgrade | Kumpul dan bangun tanpa angka uang |
-| Obby | Satu rintangan sampai checkpoint | Rintangan tanpa skin dan koin |
-| Co-op survival | Satu malam atau gelombang | Satu gelombang tanpa unlock |
-| Roleplay, membangun | Satu adegan atau satu bangunan | Main bebas tanpa barang terkunci |
-
-- Tidak ada kondisi gagal: A1 dan A3 penuh. Kehilangan karena absen dinilai di G2, H1, dan M2, bukan di A1.
-- Game kreatif atau roleplay: C2 penuh kalau hasilnya berbeda karena pilihan pemain dan makin mahir makin kelihatan.
-- Bukan Roblox: pakai Skor Desain saja, karena patokan Skor Data berasal dari Roblox.
-- Masih ide: nilai dari rencananya. Hasilnya berguna untuk mencari kelemahan, bukan untuk dipamerkan.
-
-Bandingkan skor game yang sama dari waktu ke waktu, bukan antar-genre.
+- Setelah tahap 2: D, F, dan G dinilai dari rencananya di NARASI.md, sesuai baris "baru rencana" di atas.
+- Masih ide: nilai semuanya dari rencana. Hasilnya berguna untuk mencari kelemahan, bukan untuk dipamerkan.
+- Game yang bukan horor cerita tidak dinilai di sini.
 
 ## Kalau pengguna juga minta diperbaiki
 
-Selesaikan laporan dari kondisi **sebelum** diubah. Setelah itu kerjakan paling banyak tiga perbaikan sebagai pekerjaan terpisah: tanda merah dulu, lalu C1, B1, dan B2, lalu Prioritas tertinggi. Skor baru naik lewat audit ulang.
+Selesaikan laporan dari kondisi **sebelum** diubah. Setelah itu kerjakan paling banyak tiga perbaikan sebagai pekerjaan terpisah: tanda merah dulu, lalu C1, A2, dan A3, lalu Prioritas tertinggi. Skor baru naik lewat audit ulang.
 
 - Harga, isi toko, dan barang yang sudah dibeli pemain adalah keputusan pemilik. Ajukan pilihannya dulu.
 - Kalau kodenya tidak tersedia, tulis perubahan yang disarankan.
@@ -95,14 +84,14 @@ Selesaikan laporan dari kondisi **sebelum** diubah. Setelah itu kerjakan paling 
 # Audit ketagihan: NAMA GAME, TANGGAL (commit)
 
 [SKOR]
-Aman untuk anak: HIJAU | KUNING (K_) | MERAH (M_)
+Batas belanja dan isi: HIJAU | KUNING (K_) | MERAH (M_)
 Dinilai dari: dokumen | kode | playtest | data. Game dijalankan: ya | tidak
 
 | Cek | Nilai | Bukti |
 | --- | --- | --- |
-| A1 | 6/6 | Kembali ke lintasan 1,5 detik, `Race.luau:120` |
-| A2 | 3-6/6 | Bot selalu finis; belum ada penguji luar |
-... sampai H1, 26 baris
+| A1 | 4/4 | Bisa berjalan 3 detik setelah layar terbuka, `Intro.luau:40` |
+| A2 | 3-6/6 | Radio berbunyi di detik ke-35; belum ada penguji luar |
+... sampai G3, 26 baris
 
 Tanda merah dan kuning: nomor, bukti, gantinya
 Tiga kekuatan:
@@ -117,16 +106,18 @@ Belum bisa dinilai, dan cara mengujinya:
 
 | Cek | Cari |
 | --- | --- |
-| A1, A3 | Logika respawn, bantuan kontrol, tingkat lawan komputer |
-| B4 | Skrip klien saat pemain masuk, `ScreenGui` yang langsung terbuka |
-| D1, D3 | Katalog barang, sumber hadiah, kurva XP |
+| A1, A4 | Skrip klien saat pemain masuk, `ScreenGui` yang langsung terbuka, adegan pembuka |
+| B2, B3 | Titik simpan di modul `Chapters`, waktu tenggang, bantuan setelah gagal |
+| C3, D4 | Grafik tegang di LEVEL.md, daftar kejutan di GERAK.md |
+| D1, D3, F1 | Tangga misteri dan isi tiap bab di NARASI.md |
 | E1 | `SocialService`, `PromptGameInvite`, server privat |
-| G2, H1, M2 | Data tersimpan yang memakai `os.time()` atau tanggal |
-| M1, M4, M5 | `MarketplaceService`, `ProcessReceipt`, `math.random` atau `Random.new()` di dekat pembelian, `PolicyService` |
+| M2 | Data tersimpan yang memakai `os.time()` atau tanggal |
+| M1, M4, M5, M6 | `MarketplaceService`, `ProcessReceipt`, `math.random` atau `Random.new()` di dekat pembelian, `PolicyService` |
 
 ## Yang sering keliru
 
-- **Memakai patokan umum "D1 bagus itu 20-40%".** Median Roblox 10,3%, dan 15,9% sudah masuk 10% teratas. Pakai tabel di rubrik.
-- **Membaca D1 dari beberapa ratus pemain.** Angkanya masih goyang. Sebutkan, tetapi jangan masukkan ke skor.
-- **Melewatkan item acak yang tidak langsung.** Robux ke mata uang lalu ke telur tetap M1.
+- **Menilai game cerita dengan D7.** Orang yang tamat tidak wajib kembali minggu depan. Pakai bab satu, lanjut, dan tamat.
+- **Membaca angka dari beberapa ratus pemain.** Masih goyang. Sebutkan, tetapi jangan masukkan ke skor.
+- **Menyebut skor ini sebagai nilai seram.** Yang menilai seram adalah orang.
+- **Melewatkan item acak yang tidak langsung.** Robux ke mata uang lalu ke kotak tetap M1.
 - **Menaikkan skor karena pengguna berharap tinggi.** Tawarkan cerita jujur yang bisa dibagikan sebagai gantinya.

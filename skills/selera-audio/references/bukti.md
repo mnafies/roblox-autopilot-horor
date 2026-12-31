@@ -22,7 +22,7 @@ Dikumpulkan 2026-12-31. Kekuatan: **S** standar resmi, **R** dokumentasi atau st
 | Potong di titik nol, hindari MP3 | O | [Perfect loops](https://devforum.roblox.com/t/creating-perfect-audio-loops/2849057) |
 | Jarak bawaan emitter 4-10.000 stud | R | [AudioEmitter](https://create.roblox.com/docs/reference/engine/classes/AudioEmitter.md) |
 | Urutan prioritas suara | P | [Splice](https://splice.com/blog/dynamic-game-audio-mix/) |
-| 80 dB maksimal 40 jam seminggu, anak 75 dBA | S | [WHO](https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening), [AIHA](https://www.aiha.org/news/250313-new-standard-sets-sound-level-guidelines-for-video-game-consoles) |
+| 80 dB maksimal 40 jam seminggu | S | [WHO](https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening), [AIHA](https://www.aiha.org/news/250313-new-standard-sets-sound-level-guidelines-for-video-game-consoles) |
 | Volume terpisah per jenis suara | S | [WHO-ITU](https://www.who.int/news/item/28-02-2025-new-who-and-itu-standard-aims-to-prevent-hearing-loss-among-gamers) |
 | `Sound`, `SoundGroup`, `SoundEffect` tidak dianjurkan lagi | R | [Audio objects](https://create.roblox.com/docs/audio/objects.md) |
 
@@ -30,11 +30,11 @@ Dikumpulkan 2026-12-31. Kekuatan: **S** standar resmi, **R** dokumentasi atau st
 
 ## Tebakan awal, setel dengan telinga
 
-- Tempo 90-110 BPM untuk menu, 110-135 untuk permainan. Motif 4-8 nada.
+- Motif 4-8 nada. Suasana tidak memakai tempo yang terasa, supaya pemain tidak bisa menghitung kapan sesuatu terjadi.
 - Terhadap efek utama: musik -6 sampai -9 dB, suasana -12 sampai -18 dB.
 - Musik turun 3-6 dB saat efek besar. Volume acak 1-2 dB.
 - 16-24 suara bersamaan di HP, 2-4 per jenis.
-- -17 LUFS adalah titik yang memenuhi dua anjuran di atas, bukan standar.
+- -18 LUFS memenuhi dua anjuran di atas dan menyisakan ruang untuk kejutan. Itu pilihan, bukan standar.
 
 ## Belum bisa dipastikan
 

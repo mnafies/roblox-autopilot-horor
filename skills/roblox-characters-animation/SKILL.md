@@ -6,8 +6,9 @@ user-invocable: false
 
 # Characters and animation
 
-**New games are locked to R6** (six parts, `Motor6D` joints, no elbows or knees); see `standar-visual`. R15-only notes
-below apply to existing games that stay on R15. Check `RigType` during play.
+**New games are locked to R15** (15 parts, `AnimationConstraint` joints, bodies of different sizes); see `standar-visual`.
+The camera sits in the character's eyes: the kit modules `FirstPerson` and `Poses` already handle the visible arms and
+procedural poses on these joints. Check `RigType` during play.
 
 ## Character basics
 
