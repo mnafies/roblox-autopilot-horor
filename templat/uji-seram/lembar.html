@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lembar uji seram, putaran {{PUTARAN}}</title>
+<style>
+  :root { --tinta: #14181c; --redup: #56606a; --garis: #8b959e; --meja: #cfd6db; --tanda: #0b5563; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--meja); color: var(--tinta); font: 400 11.5pt/1.45 Bahnschrift, "Segoe UI", "Noto Sans", sans-serif; }
+  .alat { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; padding: .7rem 1rem; background: var(--tanda); color: #fff; }
+  .alat p { margin: 0; flex: 1 1 16rem; }
+  button { font: inherit; padding: .5rem 1rem; border: 0; border-radius: 4px; background: #fff; color: var(--tanda); cursor: pointer; }
+  button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+  .kertas { position: relative; counter-increment: halaman; width: min(210mm, 100%); min-height: 297mm; margin: 1rem auto; padding: 14mm 15mm; background: #fff; }
+  .kertas::after { content: "Halaman " counter(halaman); position: absolute; right: 15mm; bottom: 8mm; color: var(--redup); }
+  h1 { margin: 0 0 1mm; font-size: 23pt; font-weight: 600; line-height: 1.1; }
+  h2 { margin: 6mm 0 1.5mm; font-size: 13.5pt; font-weight: 600; }
+  h3 { margin: 4.5mm 0 1mm; font-size: 11.5pt; font-weight: 600; }
+  .ket { margin: 0 0 4mm; color: var(--redup); }
+  p, ul, ol { margin: 0 0 2mm; } ul, ol { padding-left: 6mm; } li { margin-bottom: 1.2mm; }
+  table { width: 100%; border-collapse: collapse; } th, td { padding: 1.6mm 2mm; border: .3mm solid var(--garis); text-align: left; vertical-align: top; font-weight: 400; } thead th { font-weight: 600; }
+  small { color: var(--redup); }
+  .pesan { padding: 4mm 5mm; border-left: 1.2mm solid var(--tanda); background: #eef3f4; white-space: pre-line; }
+  .isian { display: grid; grid-template-columns: repeat(auto-fit, minmax(44mm, 1fr)); gap: 2mm 6mm; margin: 3mm 0; }
+  .isian span { padding-bottom: 5mm; border-bottom: .3mm solid var(--garis); }
+  .kosong td { height: 11.5mm; }
+  .skala { display: grid; grid-template-columns: 16mm 30mm 1fr 26mm; gap: 0 2mm; align-items: end; margin-bottom: 1.2mm; }
+  .skala > small { padding-bottom: .4mm; } .skala > small:first-of-type { text-align: right; }
+  .angka { display: grid; grid-template-columns: repeat(10, 1fr); align-items: end; }
+  .angka span { text-align: center; line-height: 1.1; font-size: 13pt; } .angka span::before { content: ""; display: block; width: 3.2mm; margin: 0 auto .6mm; height: calc(.5mm + var(--n) * .42mm); background: var(--tinta); }
+  .garis { height: 8mm; border-bottom: .3mm solid var(--garis); }
+  .pilih span { display: inline-block; margin: 1mm 6mm 0 0; } .pilih span::before { content: ""; display: inline-block; width: 4mm; height: 4mm; margin-right: 1.5mm; border: .4mm solid var(--tinta); vertical-align: -.6mm; }
+  @media (max-width: 700px) { .kertas { min-height: 0; padding: 6mm 5mm; } .gulir { overflow-x: auto; } .skala { grid-template-columns: 1fr; } .skala > small { display: none; } }
+  @page { size: A4; margin: 0; }
+  @media print { body { background: #fff; } .alat { display: none; } .kertas { width: 210mm; height: 297mm; margin: 0; padding: 14mm 15mm; break-after: page; overflow: hidden; } .kertas:last-of-type { break-after: auto; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="alat"><p>Halaman 3 dan 4 dicetak satu lembar untuk setiap penguji. Yang lain cukup satu.</p><button type="button" onclick="print()">Cetak</button></div>
+
+<main>
+<section class="kertas" id="panduan">
+  <h1>Panduan untukmu</h1>
+  <p class="ket">Uji seram putaran {{PUTARAN}}, versi {{VERSI}}, {{RATING}}</p>
+
+  <h2>Siapa yang diajak</h2>
+  <ul>
+    <li>5 sampai 8 orang yang <b>belum pernah melihat game ini</b>, umur <b>{{UMUR}} tahun ke atas</b>. Kamu sendiri tidak dihitung.</li>
+    <li>Paling sedikit dua orang main sendirian, dan satu kelompok (2 sampai 4 orang) main bersama.</li>
+    <li>Akun Roblox mereka sudah cek umur, dan sudah kamu undang sebagai penguji di game DEV. Atau pinjamkan HP dan komputermu.</li>
+  </ul>
+
+  <h2>Sebelum mulai</h2>
+  <ol>
+    <li>Beri setiap orang satu huruf: Penguji A, B, C. Jangan menulis nama, umur, atau nomor mereka.</li>
+    <li>Bacakan ini: "Isinya {{ISI}}. Kamu boleh berhenti kapan saja, tanpa perlu alasan. Yang diuji gamenya, bukan kamu."</li>
+    <li>Rekam hanya kalau mereka setuju.</li>
+    <li>Pakai headset atau speaker HP, di tempat yang tenang. Biarkan mereka memilih sendiri setelan nyamannya.</li>
+  </ol>
+
+  <h2>Saat mereka bermain</h2>
+  <ul>
+    <li>Duduk di samping atau di belakang. <b>Jangan menjelaskan, membantu, atau tertawa duluan.</b></li>
+    <li>Kalau macet lebih dari 3 menit, catat menitnya, baru beri satu petunjuk pendek.</li>
+    <li>Tulis yang mereka lakukan dan katakan di halaman 3.</li>
+  </ul>
+
+  <h2>Begitu selesai</h2>
+  <ol>
+    <li>Langsung berikan halaman 4. Untuk kelompok, isi sendiri-sendiri sebelum mengobrol.</li>
+    <li>Salin ke halaman 5, atau foto lembarnya, lalu berikan ke Claude. Yang kosong biarkan kosong.</li>
+  </ol>
+
+  <h2>Puncak yang diuji</h2>
+  <ol>{{PUNCAK_DAFTAR}}</ol>
+</section>
+
+<section class="kertas" id="ajakan">
+  <h1>Pesan ajakan</h1>
+  <p class="ket">Salin, lalu kirim ke teman atau rekan kerja. Ubah bagian waktunya.</p>
+  <div class="pesan" id="pesan">Halo! Aku sedang membuat game horor di Roblox dan butuh bantuanmu untuk mencobanya, sekitar 30 menit.
+
+Isinya {{ISI}}. Khusus umur {{UMUR}} tahun ke atas. Kalau di tengah jalan tidak nyaman, kamu boleh berhenti kapan saja.
+
+Tidak perlu jago main game. Orang yang tidak suka horor juga membantu. Setelah main ada beberapa pertanyaan singkat, dan aku tidak mencatat nama atau datamu.
+
+Bisa hari apa? Akun Roblox-mu perlu sudah cek umur. Kalau belum, pakai HP-ku saja.</div>
+  <p class="alat" style="position:static;margin-top:3mm;background:none;padding:0"><button type="button" style="background:var(--tanda);color:#fff" onclick="navigator.clipboard.writeText(document.getElementById('pesan').textContent).then(()=>{this.textContent='Tersalin'})">Salin pesan</button></p>
+
+  <h2>Batas lulus</h2>
+  <p>Dikunci pada {{TANGGAL}}, sebelum ada yang bermain. Kalau mau mengubahnya, bilang ke Claude sekarang. Setelah ada jawaban, batasnya tidak diubah lagi.</p>
+  <table><tbody>{{BATAS_BARIS}}<tr><th>Yang takut di antara yang sendirian, dan yang bersama</th><td>1 dan 1 orang</td></tr></tbody></table>
+  <h2>Setelah hasilnya keluar</h2>
+  <ul>
+    <li><b>Lulus:</b> bab berikutnya mulai dibuat.</li>
+    <li><b>Belum lulus:</b> penyebab terbesarnya diperbaiki, lalu diuji ke orang baru. Kejutan hanya baru satu kali.</li>
+    <li><b>Dua kali belum lulus:</b> kita bicarakan lagi idenya, monsternya, atau pembukanya.</li>
+  </ul>
+</section>
+
+<section class="kertas" id="pengamatan">
+  <h1>Lembar pengamatan</h1>
+  <p class="ket">Kamu yang mengisi. Satu lembar untuk setiap penguji.</p>
+  <div class="isian"><span>Penguji (huruf)</span><span>Sendirian, atau kelompok ke-</span><span>HP, tablet, atau komputer</span><span>Mulai jam</span><span>Selesai jam</span><span>Sampai ke bagian mana</span></div>
+  <h2>Di setiap puncak</h2>
+  <table><thead><tr><th style="width:38%">Puncak</th><th>Yang ia lakukan</th><th>Yang ia katakan</th></tr></thead><tbody class="kosong">{{PUNCAK_AMAT}}</tbody></table>
+  <h2>Di menit lain</h2>
+  <p>Catat kalau ia berhenti bergerak, tersesat, bertanya, tertawa, melepas headset, mengubah setelan, atau ingin berhenti.</p>
+  <table><thead><tr><th style="width:18mm">Menit</th><th>Yang terjadi</th></tr></thead><tbody class="kosong"><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></tbody></table>
+</section>
+
+<section class="kertas" id="pertanyaan">
+  <h1>Bagaimana rasanya?</h1>
+  <p class="ket">Diisi penguji, langsung setelah bermain. Tidak ada jawaban yang salah. Penguji (huruf): ______</p>
+  <p>Lingkari satu angka di setiap baris. Coret bagian yang tidak sempat kamu lihat.</p>
+  {{PUNCAK_NILAI}}
+  <h3>Apa aturan monsternya? Ceritakan seperti memberi tahu teman yang mau main.</h3>
+  <div class="garis"></div><div class="garis"></div>
+  <h3>Kapan kamu paling ingin berhenti? Kenapa?</h3>
+  <div class="garis"></div><div class="garis"></div>
+  <h3>Apakah kamu berhenti sebelum selesai?</h3>
+  <p class="pilih"><span>Tidak</span><span>Ya, takut</span><span>Ya, bingung</span><span>Ya, kesal</span><span>Ya, pusing</span><span>Ya, alasan lain</span></p>
+  <h3>Kalau bab berikutnya sudah ada, apakah kamu ingin melanjutkan?</h3>
+  <p class="pilih"><span>Ya</span><span>Tidak</span></p>
+</section>
+
+<section class="kertas" id="rekap">
+  <h1>Lembar hasil</h1>
+  <p class="ket">Salin dari halaman 4, apa adanya. Yang tidak dijawab dibiarkan kosong. Claude yang menghitungnya.</p>
+  <div class="gulir"><table><thead><tr><th></th><th>Main<br><small>sendiri / K1</small></th><th>Baru<br><small>ya / tidak</small></th>{{REKAP_KEPALA}}<th>Tahu aturan<br><small>ya / tidak</small></th><th>Berhenti<br><small>karena</small></th><th>Lanjut<br><small>ya / tidak</small></th></tr></thead><tbody class="kosong">{{REKAP_BARIS}}</tbody></table></div>
+  <h2>Cara mengisi</h2>
+  <ul>
+    <li><b>Main:</b> "sendiri", atau K1 dan K2 untuk kelompok yang main bersama.</li>
+    <li><b>Baru:</b> "ya" kalau belum pernah melihat game ini sama sekali.</li>
+    <li><b>Puncak:</b> tiga angka, misalnya 7 / 5 / 1. Tulis tanda - kalau ia berhenti sebelum sampai.</li>
+    <li><b>Tahu aturan:</b> "ya" kalau ia menyebut paling sedikit satu aturan yang benar dengan kata-katanya sendiri.</li>
+    <li><b>Berhenti:</b> tidak, takut, bingung, kesal, pusing, atau lain.</li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

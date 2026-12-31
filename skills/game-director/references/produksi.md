@@ -12,7 +12,7 @@
 | 5. Calon rilis | Release candidate | Keseimbangan, performa, terjemahan, dan bahan toko. Memenuhi semua syarat siap review |
 
 - Mutu dibuktikan di tahap 2, lalu menjadi patokan untuk sisanya. Tahap yang belum lulus tidak dilewati. Ini pemeriksaan agent sendiri, bukan tempat menunggu owner, kecuali gerbang uji seram.
-- **Gerbang uji seram** dikerjakan menurut `uji-seram.md` milik skill `horor`: siapkan bahannya, tulis `Uji seram: menunggu penguji` di STATUS.md, lalu akhiri giliran dengan satu langkah pertama untuk owner. Sambil menunggu hanya boleh memperbaiki bug di 10-15 menit itu dan bahan ujinya. `buat` yang dipanggil lagi sebelum lulus menampilkan keadaan ujinya dan membantu mencari penguji.
+- **Gerbang uji seram** dikerjakan menurut `uji-seram.md` milik skill `horor`: siapkan bahannya, lalu akhiri giliran dengan satu langkah pertama untuk owner. Sambil menunggu hanya boleh memperbaiki bug di 10-15 menit itu dan bahan ujinya. `buat` yang dipanggil lagi sebelum lulus menampilkan keadaan ujinya dan membantu mencari penguji.
 - Setelah 10-15 menit pertama jadi, lihat halaman Preview kuesioner rating bersama owner (`rating.md` milik `batas-dan-rating`). Hasil yang tidak sesuai tujuan berarti berhenti dan memberi pilihan.
 - **Mencoba di HP butuh satu klik dari owner.** Game di HP memakai versi yang sudah di-publish, sedangkan agent hanya menyimpan. Minta owner memilih File > Publish to Roblox untuk DEV, dengan DEV tetap privat, lalu jelaskan cara membukanya di HP.
 - `buat` juga dipakai untuk melanjutkan pekerjaan setelah kuota habis atau sesi ditutup. Kalau rancangan belum disetujui, `buat` menolak dan menyebutkan apa yang kurang.

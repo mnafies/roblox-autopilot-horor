@@ -7,6 +7,8 @@ Isinya di `isi/`, dan `siapkan.py` menyalinnya. Berkas berakhiran `.templat` (`.
 
 Tesnya `tests/test_templat.py`.
 
+`uji-seram/` bukan bagian folder game baru. Isinya lembar gerbang uji seram, yang diisi dan dihitung oleh `skills/horor/scripts/gerbang.py`. Tesnya `tests/test_gerbang.py`.
+
 Dipakai `ide` untuk menyiapkan folder game baru. Aturan persiapannya ada di `skills/game-director/references/persiapan.md`.
 
 | Isi | Syarat |

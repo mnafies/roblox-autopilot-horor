@@ -19,10 +19,12 @@ Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 
 - **H01** Skill `batas-dan-rating` menggantikan `roblox-kids-audience`. Setiap butir batas belanja lama dijaga oleh `tests/test_aturan.py`.
 - **H02** `game-director`, `CLAUDE.md.templat`, dan `THIRD_PARTY.md`: tujuan horor, urutan yang menang, gerbang plugin saudaranya, dan hanya horor 16+.
 - Skill `horor` dengan sepuluh referensi. `pengalaman-immersive` dan `teman-dan-dunia` digabung ke dalamnya, jadi jumlah skill turun dari 50 ke 49.
+- **H03 sampai H10**: pertanyaan ide, alur produksi, tampilan, suara, HUD, rubrik audit, shop, peluncuran, dan `roblox-qa` memakai aturan horor.
+- **Gerbang uji seram**: `skills/horor/scripts/gerbang.py` menyiapkan lembar cetak, mengunci batasnya sebelum uji, menghitung jawaban, dan menolak menebak yang kosong.
 
 ## Sedang dikerjakan
 
-Tahap 2: `templat/uji-seram/` beserta skripnya, bagian R15 di `roblox-asset-pipeline`, dan uji percakapan. Aturan H03 sampai H10 sudah diganti.
+Tahap 2: bagian R15 di `roblox-asset-pipeline`, dan uji percakapan.
 
 ## Berikutnya
 

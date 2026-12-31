@@ -12,14 +12,14 @@ Di akhir tahap 2, setelah semua uji agent lulus. **Agent berhenti di sini.** Bab
 
 ## Langkahnya
 
-1. **Siapkan bahannya** dari folder game. Puncak diambil dari grafik tegang di LEVEL.md:
+1. **Siapkan bahannya** dari folder game. Ambil 1 sampai 3 puncak utama dari grafik tegang di LEVEL.md, dan tulis isi gamenya dengan jujur di `--isi`:
 
    ```text
-   python "<PLUGIN>/skills/horor/scripts/gerbang.py" siapkan . --versi <commit> --puncak "Lampu lorong padam (menit 4)" --puncak "Dikejar ke loteng (menit 11)"
+   python "<PLUGIN>/skills/horor/scripts/gerbang.py" siapkan . --versi <commit> --puncak "Lampu lorong padam (menit 4)" --puncak "Dikejar ke loteng (menit 11)" --isi "gelap, suara keras mendadak, dan dikejar monster"
    ```
 
    Hasilnya di `docs/studio/uji-seram/putaran-1/`: `lembar.html` siap cetak (panduan satu halaman, pesan ajakan, lembar pengamatan, dan pertanyaan) serta `HASIL.md`. Buka `lembar.html` di browser dan periksa isinya sebelum diberikan.
-2. **Tunjukkan batas lulusnya** dan tanyakan apakah owner mau mengubahnya. Batas dikunci dengan tanggal **sebelum** uji dimulai, dan tidak diubah setelah melihat hasilnya.
+2. **Tunjukkan batas lulusnya** dan tanyakan apakah owner mau mengubahnya. Kalau mau, jalankan `siapkan` lagi dengan `--batas-penguji`, `--batas-takut`, `--batas-lanjut`, `--batas-aturan`, atau `--batas-berhenti`. Batas dan puncak dikunci dengan tanggal **sebelum** uji dimulai. Skrip menolak menghitung kalau keduanya diubah sesudahnya.
 3. **Pengujinya** 5-8 orang yang belum pernah melihat gamenya, 16+ untuk Moderate dan 18+ untuk Restricted. Paling sedikit dua orang main sendirian dan satu kelompok main bersama. Owner sendiri tidak dihitung.
 4. **Owner yang memandu ujinya** dengan lembar itu. Beri tahu isinya, dan mereka boleh berhenti kapan saja. Merekam hanya dengan izin. Nama, umur, dan kontak tidak dicatat: pakai "Penguji A".
 5. **Masukkan jawabannya apa adanya** ke `HASIL.md`, dari foto lembar atau pesan owner. Sel yang tidak dijawab dibiarkan kosong dan ditanyakan ke owner.
@@ -29,7 +29,7 @@ Di akhir tahap 2, setelah semua uji agent lulus. **Agent berhenti di sini.** Bab
    python "<PLUGIN>/skills/horor/scripts/gerbang.py" hitung .
    ```
 
-7. Ubah baris `Uji seram:` di STATUS.md menurut hasilnya: `belum`, `menunggu penguji`, `belum lulus`, atau `lulus`.
+7. Skrip juga mengubah baris `Uji seram:` di STATUS.md: `belum`, `menunggu penguji`, `belum lulus`, atau `lulus`. Jangan mengubahnya dengan tangan.
 
 ## Lulus kalau semuanya terpenuhi
 
@@ -61,7 +61,7 @@ Dicoba paling sedikit satu orang yang belum melihat bab itu, dengan lembar yang 
 
 ## Sebelum siap publik
 
-Paling sedikit **5 orang menamatkan seluruh cerita untuk pertama kali**, dalam satu atau beberapa malam. Penguji 10-15 menit pertama boleh ikut, asal belum pernah melihat kelanjutannya. Waktu tengahnya 1,5 jam atau lebih. Catat di bab mana orang berhenti dan alasannya, di `docs/studio/uji-seram/TAMAT.md`, lalu:
+Paling sedikit **5 orang menamatkan seluruh cerita untuk pertama kali**, dalam satu atau beberapa malam. Penguji 10-15 menit pertama boleh ikut, asal belum pernah melihat kelanjutannya. Waktu tengahnya 1,5 jam atau lebih. Catat di bab mana orang berhenti dan alasannya, di `docs/studio/uji-seram/TAMAT.md`. Perintah ini membuat tabel kosongnya, lalu menghitungnya setelah diisi:
 
 ```text
 python "<PLUGIN>/skills/horor/scripts/gerbang.py" tamat .
