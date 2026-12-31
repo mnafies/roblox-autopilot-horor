@@ -23,7 +23,7 @@ function Travel.goAsync(player: Player, target: CFrame): boolean
 		return false
 	end
 	busy[player] = true
-	remote:FireClient(player, target.Position)
+	remote:FireClient(player, target.Position, target.LookVector)
 	task.wait(COVER)
 	pcall(player.RequestStreamAroundAsync, player, target.Position, STREAM_LIMIT)
 	busy[player] = nil

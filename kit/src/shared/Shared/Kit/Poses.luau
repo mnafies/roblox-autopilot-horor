@@ -1,12 +1,15 @@
 --!strict
--- Gestures for R6, written as poses, so they need no uploaded animation. An R6 body has six parts: the life comes from
--- clear poses, a small wind-up, and turning the whole body.
+-- Gestures for R15, written as poses, so they need no uploaded animation. In a story without chat they are how friends talk, so
+-- each one has to be read from its outline, in the dark, in one look.
 -- Each step is: seconds, then turns in degrees (X, Y, Z) for a joint. Arms and legs turn around their own shoulder or hip.
---   Arms, X: 90 is straight ahead, 180 is up. Z: away from the body.  Body and Head: X nods, Y turns, Z leans.
---   Lift moves the whole body up, in studs.
+--   Arms, X: 90 is straight ahead, 180 is up. Z: away from the body.  Elbow, X: bends the forearm up.  Knee, X: below 0 bends it.
+--   Body, Chest and Head: X above 0 leans back or looks up, Y turns, Z leans.  Lift moves the whole body up, in studs.
 
 export type Turn = { number }
-export type Step = { at: number, RightArm: Turn?, LeftArm: Turn?, RightLeg: Turn?, LeftLeg: Turn?, Head: Turn?, Body: Turn?, Lift: number? }
+export type Step = {
+	at: number, RightArm: Turn?, LeftArm: Turn?, RightElbow: Turn?, LeftElbow: Turn?, RightHand: Turn?, LeftHand: Turn?,
+	RightLeg: Turn?, LeftLeg: Turn?, RightKnee: Turn?, LeftKnee: Turn?, Head: Turn?, Chest: Turn?, Body: Turn?, Lift: number?,
+}
 export type Pose = { label: string, icon: string, loop: boolean?, hold: boolean?, steps: { Step } }
 
 local REST = { 0, 0, 0 }
@@ -16,70 +19,78 @@ local Poses: { [string]: Pose } = {
 		label = "Wave", icon = "👋",
 		steps = {
 			{ at = 0 },
-			{ at = 0.12, RightArm = { -15, 0, 5 }, Body = { 0, 0, 2 } },
-			{ at = 0.34, RightArm = { 175, 0, 14 }, Body = { 0, 8, -5 }, Head = { 0, 0, -8 } },
-			{ at = 0.54, RightArm = { 172, 0, 42 }, Body = { 0, 8, -5 }, Head = { 0, 0, -8 } },
-			{ at = 0.74, RightArm = { 175, 0, 8 }, Body = { 0, 8, -5 }, Head = { 0, 0, -8 } },
-			{ at = 0.94, RightArm = { 172, 0, 42 }, Body = { 0, 8, -5 }, Head = { 0, 0, -8 } },
-			{ at = 1.14, RightArm = { 175, 0, 8 }, Body = { 0, 8, -5 }, Head = { 0, 0, -8 } },
-			{ at = 1.5 },
-		},
-	},
-	Cheer = {
-		label = "Cheer", icon = "🎉",
-		steps = {
-			{ at = 0 },
-			{ at = 0.16, RightArm = { -30, 0, 8 }, LeftArm = { -30, 0, 8 }, Body = { 12, 0, 0 }, Lift = -0.15 },
-			{ at = 0.36, RightArm = { 178, 0, 26 }, LeftArm = { 178, 0, 26 }, Body = { -8, 0, 0 }, Head = { -14, 0, 0 }, RightLeg = { -14, 0, 8 }, LeftLeg = { -14, 0, 8 }, Lift = 1.1 },
-			{ at = 0.58, RightArm = { 160, 0, 16 }, LeftArm = { 160, 0, 16 }, Lift = 0 },
-			{ at = 0.78, RightArm = { 178, 0, 30 }, LeftArm = { 178, 0, 30 }, Body = { -8, 0, 0 }, Head = { -14, 0, 0 }, RightLeg = { -14, 0, 8 }, LeftLeg = { -14, 0, 8 }, Lift = 1.1 },
-			{ at = 1, RightArm = { 160, 0, 16 }, LeftArm = { 160, 0, 16 }, Lift = 0 },
-			{ at = 1.35 },
+			{ at = 0.3, RightArm = { 140, 0, 24 }, RightElbow = { 40, 0, 0 }, Chest = { 0, 6, -4 }, Head = { 0, 0, -6 } },
+			{ at = 0.5, RightArm = { 140, 0, 40 }, RightElbow = { 40, 0, 20 }, Chest = { 0, 6, -4 }, Head = { 0, 0, -6 } },
+			{ at = 0.7, RightArm = { 140, 0, 20 }, RightElbow = { 40, 0, -14 }, Chest = { 0, 6, -4 }, Head = { 0, 0, -6 } },
+			{ at = 0.9, RightArm = { 140, 0, 40 }, RightElbow = { 40, 0, 20 }, Chest = { 0, 6, -4 }, Head = { 0, 0, -6 } },
+			{ at = 1.25 },
 		},
 	},
 	Point = {
-		label = "Point", icon = "👉",
+		label = "Look there", icon = "👉",
 		steps = {
 			{ at = 0 },
-			{ at = 0.14, RightArm = { -20, 0, 0 }, Body = { 0, -10, 0 } },
-			{ at = 0.3, RightArm = { 94, 0, 0 }, Body = { 4, 16, 0 }, Head = { 0, -12, 0 }, LeftLeg = { 12, 0, 0 } },
-			{ at = 1.3, RightArm = { 90, 0, 0 }, Body = { 4, 14, 0 }, Head = { 0, -10, 0 }, LeftLeg = { 12, 0, 0 } },
-			{ at = 1.6 },
+			{ at = 0.12, RightArm = { 30, 0, 0 }, RightElbow = { 80, 0, 0 }, Chest = { 0, -8, 0 } },
+			{ at = 0.3, RightArm = { 92, 0, 0 }, Chest = { -4, 14, 0 }, Head = { 0, -10, 0 } },
+			{ at = 1.8, RightArm = { 90, 0, 0 }, Chest = { -4, 14, 0 }, Head = { 0, -10, 0 } },
+			{ at = 2.1 },
 		},
 	},
-	HighFive = {
-		label = "High five", icon = "🙏",
+	Hush = {
+		label = "Quiet", icon = "🤫",
 		steps = {
 			{ at = 0 },
-			{ at = 0.16, RightArm = { -35, 0, 10 }, Body = { 0, -14, 0 } },
-			{ at = 0.34, RightArm = { 150, 0, 4 }, Body = { 6, 14, 0 }, Lift = 0.25 },
-			{ at = 0.62, RightArm = { 142, 0, 4 }, Body = { 3, 10, 0 }, Lift = 0 },
-			{ at = 0.95 },
+			{ at = 0.3, RightArm = { 62, 0, -18 }, RightElbow = { 112, 0, 0 }, Chest = { -8, 0, 0 }, Head = { -4, 0, 0 }, LeftArm = { 24, 0, 12 }, LeftElbow = { 40, 0, 0 } },
+			{ at = 1.9, RightArm = { 62, 0, -18 }, RightElbow = { 112, 0, 0 }, Chest = { -10, 0, 0 }, Head = { -4, 0, 0 }, LeftArm = { 20, 0, 14 }, LeftElbow = { 46, 0, 0 } },
+			{ at = 2.2 },
 		},
 	},
-	Dance = {
-		label = "Dance", icon = "🕺", loop = true,
-		steps = {
-			{ at = 0, RightArm = { 100, 0, 20 }, LeftArm = { 20, 0, 24 }, Body = { 0, 18, 7 }, Head = { 0, -14, -6 }, RightLeg = { 14, 0, 6 }, LeftLeg = { -8, 0, 4 }, Lift = 0.05 },
-			{ at = 0.25, RightArm = { 60, 0, 34 }, LeftArm = { 60, 0, 34 }, Body = { 6, 0, 0 }, Lift = -0.12 },
-			{ at = 0.5, RightArm = { 20, 0, 24 }, LeftArm = { 100, 0, 20 }, Body = { 0, -18, -7 }, Head = { 0, 14, 6 }, RightLeg = { -8, 0, 4 }, LeftLeg = { 14, 0, 6 }, Lift = 0.05 },
-			{ at = 0.75, RightArm = { 170, 0, 20 }, LeftArm = { 170, 0, 20 }, Body = { -5, 0, 0 }, Head = { -8, 0, 0 }, Lift = 0.3 },
-			{ at = 1, RightArm = { 100, 0, 20 }, LeftArm = { 20, 0, 24 }, Body = { 0, 18, 7 }, Head = { 0, -14, -6 }, RightLeg = { 14, 0, 6 }, LeftLeg = { -8, 0, 4 }, Lift = 0.05 },
-		},
-	},
-	Hero = { -- the last step stays, for photos
-		label = "Hero", icon = "⭐", hold = true,
+	Come = {
+		label = "Come", icon = "🫴",
 		steps = {
 			{ at = 0 },
-			{ at = 0.14, RightArm = { -20, 0, 6 }, LeftArm = { -20, 0, 6 }, Lift = -0.1 },
-			{ at = 0.34, RightArm = { 172, 0, 18 }, LeftArm = { -14, 0, 36 }, Body = { -4, 14, 0 }, Head = { -6, -10, 0 }, RightLeg = { 0, 0, 14 }, LeftLeg = { 0, 0, 14 } },
+			{ at = 0.3, RightArm = { 85, 0, 14 }, Chest = { -4, 10, 0 } },
+			{ at = 0.55, RightArm = { 72, 0, 10 }, RightElbow = { 95, 0, 0 }, Chest = { 2, 4, 0 } },
+			{ at = 0.8, RightArm = { 85, 0, 14 }, RightElbow = { 12, 0, 0 }, Chest = { -4, 10, 0 } },
+			{ at = 1.05, RightArm = { 72, 0, 10 }, RightElbow = { 95, 0, 0 }, Chest = { 2, 4, 0 } },
+			{ at = 1.4 },
+		},
+	},
+	Stop = {
+		label = "Wait", icon = "✋",
+		steps = {
+			{ at = 0 },
+			{ at = 0.2, RightArm = { 88, 0, 4 }, RightHand = { 70, 0, 0 }, Chest = { 3, 8, 0 } },
+			{ at = 1.7, RightArm = { 86, 0, 4 }, RightHand = { 72, 0, 0 }, Chest = { 3, 8, 0 } },
+			{ at = 2 },
+		},
+	},
+	Nod = {
+		label = "Yes", icon = "👍",
+		steps = {
+			{ at = 0 },
+			{ at = 0.2, Head = { -24, 0, 0 }, Chest = { -5, 0, 0 }, RightArm = { 52, 0, 4 }, RightElbow = { 58, 0, 0 } },
+			{ at = 0.42, Head = { 6, 0, 0 }, RightArm = { 52, 0, 4 }, RightElbow = { 58, 0, 0 } },
+			{ at = 0.64, Head = { -24, 0, 0 }, Chest = { -5, 0, 0 }, RightArm = { 52, 0, 4 }, RightElbow = { 58, 0, 0 } },
+			{ at = 1 },
+		},
+	},
+	Brave = { -- the last step stays, for photos
+		label = "Brave", icon = "⭐", hold = true,
+		steps = {
+			{ at = 0 },
+			{ at = 0.35, RightArm = { -18, 0, 42 }, RightElbow = { 84, 0, -40 }, LeftArm = { -18, 0, 42 }, LeftElbow = { 84, 0, -40 }, Chest = { 5, 10, 0 }, Head = { 3, -8, 0 }, RightLeg = { 0, 0, 9 }, LeftLeg = { 0, 0, 9 } },
 		},
 	},
 }
 
 local module = {}
 module.list = Poses
-module.JOINTS = { "RightArm", "LeftArm", "RightLeg", "LeftLeg", "Head", "Body" }
+-- Which part each joint moves.
+module.PARTS = {
+	RightArm = "RightUpperArm", LeftArm = "LeftUpperArm", RightElbow = "RightLowerArm", LeftElbow = "LeftLowerArm", RightHand = "RightHand", LeftHand = "LeftHand",
+	RightLeg = "RightUpperLeg", LeftLeg = "LeftUpperLeg", RightKnee = "RightLowerLeg", LeftKnee = "LeftLowerLeg", Head = "Head", Chest = "UpperTorso", Body = "LowerTorso",
+} :: { [string]: string }
 
 local function ease(t: number): number
 	return t * t * (3 - 2 * t)

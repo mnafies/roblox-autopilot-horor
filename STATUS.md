@@ -25,7 +25,9 @@ Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 
 
 ## Sedang dikerjakan
 
-Tahap 2: tinggal bagian R15 di `roblox-asset-pipeline` (skripnya ada, sedang dibuktikan di Studio). Tahap 3: modul horor di `kit/src/server/Server/Kit/Story/`.
+Tahap 2: tinggal bagian R15 di `roblox-asset-pipeline` (skripnya ada, sedang dibuktikan di Studio).
+
+Tahap 3: semua modul horor di `kit/src/server/Server/Kit/Story/` dan `kit/src/client/Client/Kit/Story/` sudah ditulis dan lulus pemeriksaan jenis serta tes logika. **Belum pernah dijalankan di Studio.** Ruang ujinya di `kit/uji/horor`, dirakit menjadi berkas place dengan `python kit/uji/rakit.py --game horor --place <berkas>.rbxlx`.
 
 ## Berikutnya
 

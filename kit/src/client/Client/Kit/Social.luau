@@ -131,7 +131,7 @@ function Social.takePhoto(onDone: ((string) -> ())?)
 	showTools(false)
 	task.spawn(function()
 		if spot then
-			Gestures.play("Hero")
+			Gestures.play("Brave")
 		end
 		count.Visible = true
 		for i = 3, 1, -1 do

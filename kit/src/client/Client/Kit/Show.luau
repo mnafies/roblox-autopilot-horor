@@ -127,6 +127,12 @@ local handlers: { [string]: (any) -> () } = {
 	end,
 }
 
+-- For other parts of the game: what to do with a message of the server called what.
+function Show.on(what: string, handler: (any) -> ())
+	assert(not handlers[what], `{what} is taken`)
+	handlers[what] = handler
+end
+
 local function events(live: Instance)
 	local text = live:GetAttribute("Events")
 	local worked, list = pcall(HttpService.JSONDecode, HttpService, if type(text) == "string" then text else "[]")

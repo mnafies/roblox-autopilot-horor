@@ -13,5 +13,5 @@ return {
 		Missing = (if workspace:GetAttribute("KitTestProblem") == "Picture" then "rbxassetid://1" else nil) :: any,
 	} :: { [string]: string },
 	sounds = { StarGet = "rbxassetid://104586830615225" } :: { [string]: string },
-	animations = { StarCheer = "rbxassetid://88451677251765" } :: { [string]: string },
+	animations = {} :: { [string]: string } -- the star has no gesture here: the uploaded one was made for R6,
 }

@@ -4,7 +4,7 @@
 local SenseRules = {}
 
 -- How far each thing is heard, in studs, without walls. Starting points: set them by playing.
-SenseRules.LOUD = { Crouch = 4, Walk = 14, Run = 45, Door = 35, Fall = 40, Help = 30, Hiding = 10, Decoy = 75 }
+SenseRules.LOUD = { Crouch = 4, Walk = 14, Run = 45, Door = 35, Fall = 40, Help = 30, Hiding = 10, Decoy = 75 } :: { [string]: number }
 
 export type Eyes = { range: number, angle: number, seconds: number } -- seconds: to be sure of somebody in full view, close by
 SenseRules.EYES = { range = 55, angle = 110, seconds = 1 } :: Eyes

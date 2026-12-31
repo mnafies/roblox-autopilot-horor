@@ -12,6 +12,12 @@ return {
 	kickCheaters = false,
 	panel = { level = "level", adminCoins = 100, adminItems = 3, switches = { { name = "Cave", label = "Cave" } }, together = { goal = 5, reward = 7 } },
 	items = { Hat = { label = "Hat", price = 5 }, Castle = { label = "Castle", price = 1000000 }, Crown = { label = "Crown" } } :: { [string]: any },
+	-- This game has no story. Its horror sister is kit/uji/horor.
+	story = { chapters = { { name = "One", points = { "Start" } } } } :: { chapters: { { name: string, points: { string }, goals: { [string]: string }? } } },
+	supplies = {} :: { [string]: any },
+	monsters = {} :: { [string]: any },
+	scares = {} :: { [string]: any },
+	warnings = {} :: { string },
 	actions = {
 		{ name = "Dash", label = "Dash", icon = "»", keyboard = "Q", gamepad = "ButtonX", touch = true, main = true },
 		{ name = "Lamp", label = "Lamp", icon = "☀", keyboard = "F", gamepad = "ButtonY", touch = true },

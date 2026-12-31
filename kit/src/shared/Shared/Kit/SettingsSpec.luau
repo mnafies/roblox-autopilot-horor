@@ -10,6 +10,7 @@ SettingsSpec.DEVICES = { "Phone", "PC", "Console" }
 SettingsSpec.QUALITIES = { "Low", "Medium", "High" }
 SettingsSpec.HUD_STYLES = { "Simple", "Normal", "Detailed" }
 SettingsSpec.VOLUME_STEPS = 10
+SettingsSpec.SCARES = { "Full", "Softer", "Reduced" }
 
 local volume = Check.integer(0, SettingsSpec.VOLUME_STEPS)
 local MOST_ACTIONS = 40
@@ -42,6 +43,7 @@ SettingsSpec.list = {
 	Music = { default = 6, check = volume },
 	Effects = { default = 8, check = volume },
 	Ambience = { default = 6, check = volume },
+	Scares = { default = 10, check = volume }, -- how loud a scare is, next to its kind in JumpScares
 	HudStyle = { default = "Normal", check = Check.oneOf(SettingsSpec.HUD_STYLES) },
 	HudScale = { default = 1, check = Check.number(0.8, 1.3) },
 	HudOpacity = { default = 0.8, check = Check.number(0.3, 1) },
@@ -52,8 +54,17 @@ SettingsSpec.list = {
 	ShowNames = { default = true, check = Check.boolean },
 	LeftHanded = { default = false, check = Check.boolean },
 	Vibration = { default = true, check = Check.boolean },
-	CameraShake = { default = 1, check = Check.number(0, 1) },
+	CameraShake = { default = 0.5, check = Check.number(0, 1) },
 	CameraSpeed = { default = 1, check = Check.number(0.4, 2) },
+	HeadBob = { default = true, check = Check.boolean },
+	FieldOfView = { default = 75, check = Check.number(60, 90) },
+	-- What makes a horror game bearable. Whoever picks the gentler one gets the same story and the same rewards.
+	JumpScares = { default = "Full", check = Check.oneOf(SettingsSpec.SCARES) },
+	LessFlashing = { default = false, check = Check.boolean },
+	Brightness = { default = 5, check = Check.integer(0, 10) },
+	Captions = { default = true, check = Check.boolean },
+	StoryMode = { default = false, check = Check.boolean }, -- for the whole group as soon as one of them has it on
+	WarningSeen = { default = false, check = Check.boolean },
 	-- KeyCode names, like { Dash = "Q" }
 	Keyboard = { default = {}, check = map(short) },
 	Gamepad = { default = {}, check = map(short) },

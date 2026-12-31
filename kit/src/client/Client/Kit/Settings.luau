@@ -73,7 +73,7 @@ end
 
 function Settings.reset()
 	table.clear(pending)
-	replace(SettingsSpec.fill({ Quality = values.Quality }))
+	replace(SettingsSpec.fill({ Quality = values.Quality, WarningSeen = values.WarningSeen }))
 	Net.send("ResetSettings", Settings.device)
 end
 

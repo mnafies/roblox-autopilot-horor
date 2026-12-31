@@ -45,7 +45,7 @@ end
 local output, limiter = make("AudioDeviceOutput", {}), make("AudioLimiter", { MaxLevel = -1 })
 wire(limiter, output)
 local faders: { [string]: AudioFader } = {}
-for _, name in { "Music", "Effects", "Ambience" } do
+for _, name in { "Music", "Effects", "Ambience", "Scares" } do
 	faders[name] = make("AudioFader", { Name = name })
 	wire(faders[name], limiter)
 end
@@ -251,17 +251,92 @@ local function enter(name: string)
 	Audio.music(if area and area.music then area.music else Config.firstMusic)
 end
 
+---------------------------------------------------------------- for the horror half of the kit
+
+local hushed = false
+
+local function volumes()
+	for name, fader in faders do
+		local quieter = if hushed and (name == "Music" or name == "Ambience") then 0.3 else 1
+		fade(fader, { Volume = (Settings.get(name) / SettingsSpec.VOLUME_STEPS) ^ 1.6 * quieter }, 0.4) -- ears hear steps, not amounts
+	end
+end
+
+-- The world gets quiet, so that breath and footsteps stand out: in a hiding place.
+function Audio.hush(on: boolean)
+	if on ~= hushed then
+		hushed = on
+		volumes()
+	end
+end
+
+-- A place in the world that makes sound: something that moves, like a monster. It is always heard where it really is.
+function Audio.source(parent: Instance, reach: number): AudioEmitter
+	local emitter = Ui.new("AudioEmitter", { Name = "KitVoice", AudioInteractionGroup = GROUP }, parent)
+	emitter:SetDistanceAttenuation({ [0] = 1, [reach * 0.12] = 1, [reach * 0.45] = 0.35, [reach] = 0 })
+	return emitter
+end
+
+-- A sound that goes on, silent until its fader is opened. nil when it is not there yet.
+function Audio.loop(name: string?, to: AudioEmitter): AudioFader?
+	local id = name and Ids.sounds[name]
+	if not id then
+		return nil
+	end
+	local fader = Ui.new("AudioFader", { Name = name, Volume = 0 }, to)
+	local player = Ui.new("AudioPlayer", { Name = name, Asset = id, Looping = true }, to)
+	wire(player, fader)
+	wire(fader, to)
+	player:Play()
+	return fader
+end
+
+function Audio.fade(item: Instance, volume: number, seconds: number)
+	fade(item, { Volume = volume }, seconds)
+end
+
+-- One sound from a place that moves.
+function Audio.from(name: string, at: AudioEmitter)
+	table.insert(Audio.log, name)
+	local id = Ids.sounds[name]
+	if id then
+		local player = Ui.new("AudioPlayer", { Name = name, Asset = id }, at)
+		wire(player, at)
+		player.Ended:Connect(function()
+			player:Destroy()
+		end)
+		player:Play()
+	end
+end
+
+-- The sound of a scare, on its own volume. part: how loud, 0 to 1. rise: seconds until it is that loud, 0 for all at once.
+function Audio.scare(name: string, part: number, rise: number)
+	table.insert(Audio.log, name)
+	local id = Ids.sounds[name]
+	if not id then
+		return
+	end
+	local fader = make("AudioFader", { Volume = if rise > 0 then 0 else part })
+	local player = make("AudioPlayer", { Name = name, Asset = id })
+	wire(player, fader)
+	wire(fader, faders.Scares)
+	player.Ended:Connect(function()
+		player:Destroy()
+		fader:Destroy()
+	end)
+	player:Play()
+	if rise > 0 then
+		fade(fader, { Volume = part }, rise)
+	end
+end
+
 function Audio.start()
 	folder.Parent = SoundService
 	ears.Parent = workspace.CurrentCamera
 	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
 		ears.Parent = workspace.CurrentCamera
 	end)
-	Settings.use({ "Music", "Effects", "Ambience" }, function()
-		for name, fader in faders do
-			fader.Volume = (Settings.get(name) / SettingsSpec.VOLUME_STEPS) ^ 1.6 -- ears hear steps, not amounts
-		end
-	end)
+	Settings.use({ "Music", "Effects", "Ambience", "Scares" }, volumes)
 	Ui.pressed:Connect(function()
 		Audio.play("Click")
 	end)

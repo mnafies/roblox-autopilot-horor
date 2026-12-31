@@ -98,6 +98,7 @@ local toastWidth = Ui.new("UISizeConstraint", {}, toastText)
 Ui.new("UIPadding", { PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 8) }, toastText)
 toast.AutomaticSize = Enum.AutomaticSize.XY
 local toastYes = Ui.button({ text = "Yes", name = "Yes", order = 3, height = 44 }, toast)
+toastYes.Modal = true -- frees the mouse, which first person keeps in the middle
 local toastNo = Ui.button({ text = "No", name = "No", order = 4, height = 44, kind = "quiet" }, toast)
 
 local function nextMessage()

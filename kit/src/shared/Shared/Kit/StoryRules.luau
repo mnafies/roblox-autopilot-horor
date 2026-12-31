@@ -2,7 +2,8 @@
 -- What a player has of the story: which chapters are open, the furthest place, secrets and endings. Numbers and tables only.
 -- It belongs to each player. A group may play a chapter that one of them has open, and nothing further is ever overwritten.
 
-export type Chapter = { name: string, points: { string } } -- points in the order they are reached; the first is the beginning
+-- points in the order they are reached; the first is the beginning. goals: what to do now, by point.
+export type Chapter = { name: string, points: { string }, goals: { [string]: string }? }
 export type Place = { chapter: number, point: string }
 export type Story = { open: { [string]: boolean }, at: Place?, secrets: { [string]: boolean }, endings: { [string]: boolean } }
 

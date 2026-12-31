@@ -261,6 +261,7 @@ local pages: { [string]: () -> () } = {
 		volume("Music", "Music")
 		volume("Effects", "Effects")
 		volume("World sounds", "Ambience")
+		volume("Sudden scares", "Scares")
 	end,
 	HUD = function()
 		local frame = row("Style")
@@ -277,8 +278,18 @@ local pages: { [string]: () -> () } = {
 	end,
 	Controls = controlsPage,
 	Comfort = function()
-		switch("Vibration", "Vibration")
+		local frame = row("Sudden scares", "Same story in all three")
+		Ui.choice(SettingsSpec.SCARES, Settings.get("JumpScares"), frame, function(value)
+			Settings.set("JumpScares", value)
+		end).LayoutOrder = 2
+		switch("Story Mode", "StoryMode", "A gentler threat for your whole group. Same story, same endings")
+		switch("Captions", "Captions", "Words for speech and important sounds")
+		steps("Brightness", "Brightness", 0, 10, 1, tostring)
 		steps("Camera shake", "CameraShake", 0, 1, 0.25, percent)
+		switch("Walking bob", "HeadBob")
+		steps("Field of view", "FieldOfView", 60, 90, 5, tostring)
+		switch("Less flashing", "LessFlashing")
+		switch("Vibration", "Vibration")
 		if Settings.device == "PC" then
 			steps("Mouse speed", "CameraSpeed", 0.4, 2, 0.2, percent)
 		end
@@ -369,6 +380,7 @@ end
 function Menu.start()
 	closeButton = Ui.button({ text = "×", name = "Close", width = 48, kind = "danger" }, panel, Menu.close)
 	closeButton.AnchorPoint, closeButton.Position, closeButton.TextSize = Vector2.new(1, 0), UDim2.new(1, -12, 0, 10), 28
+	closeButton.Modal = true -- frees the mouse, which first person keeps in the middle
 	local reset = Ui.button({ text = "Reset", kind = "quiet", height = 44 }, panel, function()
 		Settings.reset()
 		draw(tab)
@@ -389,7 +401,7 @@ function Menu.start()
 		Ui.button({ text = `{pose.icon} {pose.label}`, name = name, kind = "quiet", width = 104, height = 64, order = i }, wheel, function()
 			Menu.close()
 			Gestures.play(name)
-		end).TextSize = 16
+		end).Modal = true
 	end
 
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")

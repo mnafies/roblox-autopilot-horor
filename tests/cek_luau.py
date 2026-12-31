@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 sys.stdout.reconfigure(encoding="utf-8")
 AKAR = pathlib.Path(__file__).resolve().parent.parent
@@ -28,15 +29,15 @@ def simpul(p, akar):
     return {"name": m[1], "className": "Script" if m[2] else "ModuleScript", "filePaths": [p.relative_to(akar).as_posix()]}
 
 
-def periksa(alat, lsp, uji):
+def periksa(alat, lsp, uji=None):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
         game = pathlib.Path(t) / "game"
         for f in ("docs/studio/STATUS.md", "art-source/theme/theme.json"):
             (game / f).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(AKAR / "templat/isi" / f, game / f)
         subprocess.run([sys.executable, AKAR / "kit/pasang.py", game], check=True, stdout=subprocess.DEVNULL)
-        if uji:  # kit yang sama dengan game uji di kit/uji/game
-            shutil.copytree(AKAR / "kit/uji/game", game / "src", dirs_exist_ok=True)
+        if uji:  # kit yang sama dengan game uji di kit/uji/game atau kit/uji/horor
+            shutil.copytree(AKAR / "kit/uji" / uji, game / "src", dirs_exist_ok=True)
             shutil.copyfile(AKAR / "kit/uji/murni.luau", game / "src/server/Server/PureTests.luau")
         layanan = {}
         for d, s in TEMPAT.items():
@@ -46,17 +47,20 @@ def periksa(alat, lsp, uji):
                            cwd=game, capture_output=True, text=True, encoding="utf-8")
         baris = [b for b in (r.stdout + r.stderr).splitlines() if re.match(r"\S+\.luau", b) or "rror" in b[:12]]
     baris = [re.sub(r"^.*?[\\/](?=src[\\/])| \[game[^\]]*\]", "", b) for b in baris]
-    print(("Game uji" if uji else "Kit") + ", jenis dan API: " + ("\n" + "\n".join(baris) if baris else "bersih"))
-    return baris
+    return (f"Kit dengan kit/uji/{uji}" if uji else "Kit"), baris
 
 
 def main():
     alat = pathlib.Path(sys.argv[1]).resolve()
     lsp, luau = cari(alat, "luau-lsp"), cari(alat, "luau")
-    baris = periksa(alat, lsp, False) + periksa(alat, lsp, True)
+    salah = 0
+    with ThreadPoolExecutor(3) as kerja:
+        for nama, baris in kerja.map(lambda uji: periksa(alat, lsp, uji), (None, "game", "horor")):
+            print(f"{nama}, jenis dan API: " + ("\n" + "\n".join(baris) if baris else "bersih"))
+            salah += len(baris)
     u = subprocess.run([str(luau), "tanpa-studio.luau"], cwd=AKAR / "kit/uji", capture_output=True, text=True, encoding="utf-8")
     print((u.stdout + u.stderr).strip())
-    sys.exit(1 if baris or u.returncode else 0)
+    sys.exit(1 if salah or u.returncode else 0)
 
 
 if __name__ == "__main__":

@@ -83,9 +83,13 @@ function Transition.start()
 	local player = Players.LocalPlayer
 	gui.Parent = player:WaitForChild("PlayerGui")
 	local travel = ReplicatedStorage:WaitForChild("KitTravel") :: RemoteEvent
-	travel.OnClientEvent:Connect(function(goal: Vector3)
+	travel.OnClientEvent:Connect(function(goal: Vector3, look: Vector3)
 		Transition.close()
 		Transition.waitForGround(goal)
+		local camera = workspace.CurrentCamera
+		if camera and player.CameraMode == Enum.CameraMode.LockFirstPerson then -- there the body follows the eyes, not the other way round
+			camera.CFrame = CFrame.lookAlong(camera.CFrame.Position, look)
+		end
 		task.wait(0.25) -- two or three frames of the new place, still behind the doors
 		Transition.open()
 	end)

@@ -9,7 +9,7 @@ export type Ids = {
 	badges: { [string]: number },
 	images: { [string]: string }, -- "rbxassetid://..."
 	sounds: { [string]: string },
-	animations: { [string]: string }, -- made for R6
+	animations: { [string]: string }, -- made for R15
 }
 
 local LIVE_GAME = 0 -- game.GameId of the LIVE experience. Every other game is DEV.

@@ -151,24 +151,24 @@ return function(load: (string) -> any): { { name: string, run: () -> () } }
 		same(next(binds), nil, "back to the start")
 	end)
 
-	test("gestures start and end at rest, and use only R6 joints", function()
+	test("gestures start and end at rest, and use only joints of R15", function()
 		for name, pose in Poses.list do
 			local last = -1
 			for _, step in pose.steps do
 				assert(step.at > last, `{name}: steps out of order`)
 				last = step.at
 				for key in step do
-					assert(key == "at" or key == "Lift" or table.find(Poses.JOINTS, key), `{name}: {key}`)
+					assert(key == "at" or key == "Lift" or Poses.PARTS[key], `{name}: {key}`)
 				end
 			end
-			for _, joint in Poses.JOINTS do
+			for joint in Poses.PARTS do
 				local turn = Poses.at(pose, joint, if pose.hold then 0 else Poses.length(pose))
 				if not pose.loop then
 					same(math.abs(turn[1]) + math.abs(turn[2]) + math.abs(turn[3]), 0, `{name} {joint}`)
 				end
 			end
 			for t = 0, 3, 0.05 do -- no joint may jump from one frame to the next
-				for _, joint in Poses.JOINTS do
+				for joint in Poses.PARTS do
 					local a, b = Poses.at(pose, joint, t), Poses.at(pose, joint, t + 1 / 60)
 					assert(math.abs(a[1] - b[1]) < 40, `{name} {joint} jumps at {t}`)
 				end
@@ -453,6 +453,26 @@ return function(load: (string) -> any): { { name: string, run: () -> () } }
 		for _, moment in did do
 			assert(moment.now >= 10 or moment.mood == "Far" and not moment.goal, `did something after {moment.now} seconds`)
 		end
+	end)
+
+	test("it only ever gets gentler: alone, in Story Mode, and after three failed tries", function()
+		local usual = MonsterRules.TUNE
+		for name, value in usual do
+			same(MonsterRules.tune(usual, false, false, 0)[name], value, `{name} for a group in the usual mode`)
+			same(MonsterRules.tune(usual, false, false, 2)[name], value, `{name} after two tries`)
+		end
+		for _, case in { { true, false, 0 }, { false, true, 0 }, { false, false, 3 }, { true, true, 9 } } :: { { any } } do
+			local tune = MonsterRules.tune(usual, case[1], case[2], case[3])
+			assert(tune.tell > usual.tell and tune.rest > usual.rest, "a shorter sign or rest")
+			assert(tune.lose <= usual.lose and tune.search <= usual.search and tune.chase <= usual.chase, "a longer chase")
+		end
+	end)
+
+	test("it does not wait right at a place where players have to come", function()
+		local need = { v(0, 0), v(100, 0) }
+		same(MonsterRules.keepOff(v(50, 0), need, 14), v(50, 0), "far enough already")
+		same(MonsterRules.keepOff(v(4, 0), need, 14), v(14, 0), "moved away on its own side")
+		same(vector.magnitude(MonsterRules.keepOff(v(0, 0), need, 14)), 14, "right on it")
 	end)
 
 	test("fear comes in waves, and relief lasts until everybody is calm", function()

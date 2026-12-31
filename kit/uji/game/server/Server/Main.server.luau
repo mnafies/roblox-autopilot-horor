@@ -26,11 +26,11 @@ local Store = require(script.Parent.Kit.Panel.Store)
 local Suspicion = require(script.Parent.Kit.Suspicion)
 local Travel = require(script.Parent.Kit.Travel)
 
--- Everyone is R6 here, whatever the place says, because the gestures of the kit are made for it.
+-- Everyone is R15 here, whatever the place says, because the kit is made for it.
 Players.CharacterAutoLoads = false
-local function spawnR6(player: Player)
+local function spawnR15(player: Player)
 	while player.Parent == Players do
-		player:LoadCharacterWithAvatarRulesAsync({ AvatarRules = { AvatarBodyRules = { AvatarType = Enum.GameAvatarType.R6 } } })
+		player:LoadCharacterWithAvatarRulesAsync({ AvatarRules = { AvatarBodyRules = { AvatarType = Enum.GameAvatarType.R15 } } })
 		local character = player.Character
 		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 		if humanoid then
@@ -198,9 +198,9 @@ for i, at in { Vector3.new(0, 1, 18), Vector3.new(20, 1, 14), Vector3.new(-20, 1
 end
 world.Parent = workspace
 
-Players.PlayerAdded:Connect(spawnR6)
+Players.PlayerAdded:Connect(spawnR15)
 for _, player in Players:GetPlayers() do
-	task.spawn(spawnR6, player)
+	task.spawn(spawnR15, player)
 end
 
 local ask: { [string]: (Player, any) -> any } = {}
@@ -218,8 +218,11 @@ end
 function ask.logic()
 	local kits = { shared = ReplicatedStorage.Shared.Kit, server = script.Parent.Kit }
 	local tests = require(script.Parent.PureTests)(function(name: string)
-		local side, file = string.match(name, "^(%w+)/(%w+)$");
-		return (require :: any)((kits :: any)[side][file])
+		local at: any = kits
+		for step in string.gmatch(name, "%w+") do
+			at = at[step]
+		end
+		return (require :: any)(at)
 	end)
 	local failed = {}
 	for _, item in tests do

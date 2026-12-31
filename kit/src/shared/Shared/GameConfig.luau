@@ -11,6 +11,22 @@ export type Action = {
 	touch: boolean?, -- shows a button on touch screens
 	main: boolean?, -- the big touch button, next to jump
 }
+export type Supply = { icon: string, most: number, least: number } -- least: what everybody has again at a point of the story
+export type Monster = {
+	walk: number, run: number, -- studs per second. A player walks 10 and runs 17.
+	reach: number?, heard: number?, -- studs of a catch; studs its voice carries
+	radius: number?, height: number?, -- of its body, for finding a way
+	eyes: { range: number, angle: number, seconds: number }?, -- see SenseRules
+	tune: { tell: number, lose: number, search: number, chase: number, rest: number, near: number }?, -- see MonsterRules
+	sounds: { [string]: string }?, -- Far, Search, Suspicious, Chase go on; Tell is the sign before a chase. Names in Ids.sounds
+	captions: { [string]: string }?, -- the same names, in words
+}
+export type Scare = {
+	sound: string?, image: string?, -- names in Ids
+	caption: string?, warning: string?, -- the words with it, and the ones before it for whoever chose Reduced
+	loud: number?, shake: number?, seconds: number?,
+}
+export type Chapter = { name: string, points: { string }, goals: { [string]: string }? } -- points in the order of the story
 export type Item = { label: string, price: number? }
 export type Area = { ambience: string?, music: string?, reverb: number? }
 export type Music = { calm: string, intense: string? }
@@ -48,8 +64,23 @@ local GameConfig = {
 
 	items = {} :: { [string]: Item },
 
+	-- The story, for the horror half of the kit: "Modul horor" in SPEK.md of the plugin. A game never renames a point that people
+	-- may have saved at.
+	story = { chapters = { { name = "Chapter one", points = { "Start" } } } } :: { chapters: { Chapter } },
+	-- What everybody can carry a few of. The kit itself uses Battery and Decoy.
+	supplies = { Battery = { icon = "🔋", most = 3, least = 1 }, Decoy = { icon = "🍾", most = 3, least = 0 } } :: { [string]: Supply },
+	monsters = {} :: { [string]: Monster },
+	scares = {} :: { [string]: Scare },
+	-- What is in this game, for the first screen: "This game has darkness, chases and sudden scares."
+	warnings = { "darkness", "chases", "sudden scares" } :: { string },
+
 	-- Settings and Photo are part of the kit. Gestures is too: leave it out if the game has no use for it.
 	actions = {
+		{ name = "Run", label = "Run", icon = "»", keyboard = "LeftShift", gamepad = "ButtonL3", touch = true, main = true },
+		{ name = "Crouch", label = "Crouch", icon = "▾", keyboard = "C", gamepad = "ButtonB", touch = true },
+		{ name = "Lamp", label = "Lamp", icon = "🔦", keyboard = "F", gamepad = "ButtonY", touch = true },
+		{ name = "Throw", label = "Throw", icon = "🍾", keyboard = "Q", gamepad = "ButtonR1", touch = true },
+		{ name = "Ping", label = "Look here", icon = "◎", keyboard = "Z", gamepad = "DPadRight", touch = true },
 		{ name = "Settings", label = "Settings", icon = "⚙", keyboard = "P", gamepad = "DPadUp" },
 		{ name = "Photo", label = "Photo", icon = "📷", keyboard = "B", gamepad = "DPadDown" },
 		{ name = "Gestures", label = "Gestures", icon = "👋", keyboard = "G", gamepad = "DPadLeft" },

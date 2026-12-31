@@ -12,6 +12,7 @@ local ProfileStore = require(script.Parent.ThirdParty.ProfileStore)
 local Receipts = require(script.Parent.Receipts)
 local Session = require(script.Parent.Session)
 local Signal = require(ReplicatedStorage.Shared.Kit.Signal)
+local StoryRules = require(ReplicatedStorage.Shared.Kit.StoryRules)
 local Suspicion = require(script.Parent.Suspicion)
 
 -- New fields can be added at any time, here or in GameConfig.data: old saves get the default.
@@ -25,6 +26,7 @@ local TEMPLATE: { [string]: any } = {
 	playSeconds = 0,
 	settings = { Phone = {}, PC = {}, Console = {} }, -- only what the player changed, see SettingsSpec
 	visits = 0,
+	story = StoryRules.new(), -- chapters, the furthest place, secrets and endings
 }
 for key, value in Config.data do
 	assert(TEMPLATE[key] == nil, `GameConfig.data.{key} is a name the kit uses`)

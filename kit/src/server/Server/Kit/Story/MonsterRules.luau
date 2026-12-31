@@ -35,6 +35,28 @@ end
 
 MonsterRules.TUNE = { tell = 2.5, lose = 3, search = 22, chase = 30, rest = 25, near = 5 } :: Tune
 
+-- The same monster, for these players. Somebody alone, Story Mode, and a group that failed three times get longer signs and
+-- longer rests. Nobody is told, and it never gets harder than the game made it.
+function MonsterRules.tune(tune: Tune, alone: boolean, story: boolean, tries: number): Tune
+	local kind = (if alone then 1.25 else 1) * (if story then 1.5 else 1) * (if tries >= 3 then 1.3 else 1)
+	return {
+		tell = tune.tell * kind, rest = tune.rest * kind, lose = tune.lose / (if story then 1.5 else 1), search = tune.search / (if story then 1.5 else 1),
+		chase = tune.chase / (if story then 1.8 else 1), near = tune.near,
+	}
+end
+
+-- A place like this one, but not right at a place where players have to come.
+function MonsterRules.keepOff(at: Vector3, places: { Vector3 }, radius: number): Vector3
+	for _, place in places do
+		local far = apart(at, place)
+		if far < radius then
+			local way = if far < 0.1 then point(1, 0, 0) else (at - place) / far
+			at = place + way * radius
+		end
+	end
+	return at
+end
+
 function MonsterRules.new(): Brain
 	return {
 		mood = "Far", since = 0, sure = 0, target = nil, who = nil, seenAt = -math.huge, strikeAt = math.huge, awayUntil = 0, blindUntil = 0,

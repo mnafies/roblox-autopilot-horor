@@ -35,8 +35,8 @@ function Settings.start()
 	end)
 	Remotes.on("ResetSettings", { rate = 1, burst = 3, args = { device } }, function(player, on)
 		PlayerData.change(player, function(data)
-			-- The choice of Low, Medium or High is about the device, not about taste, so it stays.
-			data.settings[on] = { Quality = data.settings[on].Quality }
+			-- The choice of Low, Medium or High is about the device, not about taste, so it stays. The warning was read already.
+			data.settings[on] = { Quality = data.settings[on].Quality, WarningSeen = data.settings[on].WarningSeen }
 		end)
 	end)
 end
