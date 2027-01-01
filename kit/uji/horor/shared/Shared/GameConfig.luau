@@ -32,7 +32,7 @@ return {
 	warnings = { "darkness", "chases", "sudden scares" } :: { string },
 	actions = {
 		{ name = "Run", label = "Run", icon = "»", keyboard = "LeftShift", gamepad = "ButtonL3", touch = true, main = true },
-		{ name = "Crouch", label = "Crouch", icon = "▾", keyboard = "C", gamepad = "ButtonB", touch = true },
+		{ name = "Crouch", label = "Crouch", icon = "⬇", keyboard = "C", gamepad = "ButtonB", touch = true },
 		{ name = "Lamp", label = "Lamp", icon = "🔦", keyboard = "F", gamepad = "ButtonY", touch = true },
 		{ name = "Throw", label = "Throw", icon = "🍾", keyboard = "Q", gamepad = "ButtonR1", touch = true },
 		{ name = "Ping", label = "Look here", icon = "◎", keyboard = "Z", gamepad = "DPadRight", touch = true },

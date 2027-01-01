@@ -360,7 +360,9 @@ function ask.reread()
 	return true
 end
 
-LiveDoor.start(ask)
+if game.GameId ~= 0 then -- only a published place has the services it needs
+	LiveDoor.start(ask)
+end
 local door = Instance.new("BindableFunction")
 door.Name = "KitTest"
 door.OnInvoke = function(name: string, value: any, who: string?)

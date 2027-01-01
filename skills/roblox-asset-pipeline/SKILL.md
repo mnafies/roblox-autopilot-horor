@@ -68,19 +68,21 @@ Proven in Studio on 2026-12-31 with an icon, a particle sheet, a model, and a so
 5. Model: `insert_asset` into `ServerStorage` in Edit. A `.glb` arrives 1 to 1 in studs and upright, but every mesh sits in its own `<name>_Node` model, the colors are gone, and nothing is anchored. Move the `MeshPart`s into one flat model with its base at the origin, set `Anchored` and `CollisionFidelity`, and give `Color` in code from the theme.
 6. Images: preload **objects** (`ImageLabel`, `ParticleEmitter`), not bare IDs. With bare IDs the first burst showed nothing and the first icon came half a second late. The kit does this for `Ids.images` and `GameConfig.effects`.
 
-## R6 animation: from Blender to the character
+## R15 animation: from Blender to the character
 
-Proven in Studio on 2026-12-31: body heights in the game matched Blender to 0.001 stud, and all markers fired on time.
+Proven in Studio on 2027-01-01 on the default body: every part stood within 0.0005 stud of Blender, and the marker fired on time. Uploading it was not tried again in this plugin.
 
-1. In Blender, through Blender MCP, with `scripts/r6_anim.py` from this skill: `build()` makes a body with the exact R6 joints, `key()` writes complete poses, `mark("Hit", 20)` sets a moment for sound and effects. Keep the poses in a small script in `art-source/blender/`, and save the `.blend`.
-2. `write(rig, path, name)` bakes at the frame rate of the scene, drops frames that a straight line already shows, and writes a Luau module (about 20 KB for 2 seconds).
-3. Put that module and `scripts/r6_clip.luau` in the Script Sync folder for a moment. That way the numbers never pass through the conversation.
-4. In Edit with `execute_luau`: `local clip = require(R6Clip:Clone())(require(StarCheer:Clone()))`. `Clone()` avoids the cached older version.
-5. Look at it before uploading: pose copies of an R6 body side by side, or play it with `AnimationClipProvider:RegisterAnimationClip(clip)`, which works only in Studio.
+1. In Blender, through Blender MCP, with `scripts/r15_anim.py` from this skill: `build()` makes the default R15 body with its exact joints, `key()` writes complete poses, `mark("Grab", 21)` sets a moment for sound and effects. Keep the poses in a small script in `art-source/blender/`, and save the `.blend`.
+2. `write(rig, path, name)` bakes at the frame rate of the scene, drops frames that a straight line already shows, leaves out parts that never move, and writes a Luau module (about 8 KB for a second).
+3. Put that module and `scripts/r15_clip.luau` in the Script Sync folder for a moment. That way the numbers never pass through the conversation.
+4. In Edit with `execute_luau`: `local clip = require(R15Clip:Clone())(require(ReachLow:Clone()))`. `Clone()` avoids the cached older version.
+5. Look at it before uploading, in Play with `AnimationClipProvider:RegisterAnimationClip(clip)`, which works only in Studio. Look from the character's own eyes too: that is where most of these moves are seen.
 6. Upload, free of charge: `AssetService:CreatePlatformContentAsync(clip, Enum.AssetType.Animation, { Name = ... })`. It needs the `asset:write` permission, but no upload folder. The answer is `rbxassetid://<id>&version=1`. A later version of the same animation uses `UpdateTarget`.
 7. Prove it in Play on the real character: `RigType`, `track.Length`, the markers, and the track on the server's `Animator`.
 
-Remove the two modules from the synced folder afterwards; the game only needs the asset ID. The FBX importer was not needed. `generate_animation` makes R15 and does not replace this.
+Players come in other sizes: on a smaller avatar the same pose ended up to half a stud away. Never let a hand have to meet a thing exactly; cover the contact with the thing itself moving, a sound, or a small `IKControl`.
+
+Remove the two modules from the synced folder afterwards; the game only needs the asset ID. The FBX importer was not needed. When `generate_animation` is enough instead is in the `alat-mcp` skill.
 
 ## Automatic check in Blender
 

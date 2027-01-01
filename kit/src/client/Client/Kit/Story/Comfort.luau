@@ -114,11 +114,11 @@ function Comfort.showAsync(again: boolean?)
 	Ui.switch(Settings.get("Captions"), row("Captions", "Words for speech and important sounds"), function(value)
 		Settings.set("Captions", value)
 	end).LayoutOrder = 2
+	order += 1
+	Comfort.picture(body).LayoutOrder = order -- above its switch, so both are in view on a small phone
 	Ui.steps(0, 10, 1, Settings.get("Brightness"), tostring, row("Brightness", "Until the middle sign is barely there"), function(value)
 		Settings.set("Brightness", value)
 	end).LayoutOrder = 2
-	order += 1
-	Comfort.picture(body).LayoutOrder = order
 	text("All of this stays in Settings, under Comfort.", 15)
 	local done = false
 	local go = Ui.button({ text = "Start", name = "Start", width = 200, height = 52 }, panel, function()

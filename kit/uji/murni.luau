@@ -10,6 +10,7 @@ return function(load: (string) -> any): { { name: string, run: () -> () } }
 	end
 
 	local Check, KeyRules, Poses, SettingsSpec = load("shared/Check"), load("shared/KeyRules"), load("shared/Poses"), load("shared/SettingsSpec")
+	local TouchPlaces = load("shared/TouchPlaces")
 	local MoveRules, RateLimit, Receipts = load("server/MoveRules"), load("server/RateLimit"), load("server/Receipts")
 
 	test("fake numbers are refused", function()
@@ -502,6 +503,32 @@ return function(load: (string) -> any): { { name: string, run: () -> () } }
 			end
 		end
 		same(table.concat(phases, " ", 1, 5), "Build Peak Relief Quiet Build")
+	end)
+
+	test("touch buttons never cover each other, the jump button or the edge", function()
+		for _, screen in { { 640, 262 }, { 705, 280 }, { 844, 330 }, { 390, 700 }, { 1180, 760 } } do
+			local w, h = screen[1], screen[2]
+			local small = math.min(w, h) <= 500
+			for _, scale in { 0.8, 1, 1.3 } do
+				for _, left in { false, true } do
+					local base = (if small then 58 else 72) * scale
+					local sizes = { base * 1.25, base, base, base, base }
+					local spots = TouchPlaces.of(w, h, sizes, (if small then 88 else 122) * math.max(1, scale), small, left)
+					local where = `{w}x{h} scale {scale} left {left}`
+					for i, a in spots do
+						local half = sizes[i] / 2
+						assert(a.x >= half and a.x <= w - half and a.y >= half and a.y <= h - half, `{where}: button {i} leaves the screen`)
+						if not left then
+							local jump = if small then { x = w - 60, y = h - 55 } else { x = w - 110, y = h - 150 }
+							assert(math.sqrt((a.x - jump.x) ^ 2 + (a.y - jump.y) ^ 2) > half + (if small then 35 else 60) - 11, `{where}: button {i} covers the jump button`)
+						end
+						for j = 1, i - 1 do
+							assert(math.sqrt((a.x - spots[j].x) ^ 2 + (a.y - spots[j].y) ^ 2) >= half + sizes[j] / 2, `{where}: {j} and {i} cover each other`)
+						end
+					end
+				end
+			end
+		end
 	end)
 
 	test("the director never names the place of a player", function()

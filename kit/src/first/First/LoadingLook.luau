@@ -4,6 +4,6 @@ return {
 	title = "My Game",
 	image = "", -- "rbxassetid://..." of the main picture
 	logo = "",
-	tips = { "Play with a friend for more fun", "You can change every key in Settings" },
+	tips = { "Best with headphones. Every important sound also has words.", "You can soften the scares in Settings, under Comfort" },
 	quality = { Low = "", Medium = "", High = "" }, -- pictures of the three cards; without them they are drawn
 }

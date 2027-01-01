@@ -239,7 +239,7 @@ function Ui.steps(from: number, to: number, step: number, value: number, words: 
 	Ui.button({ text = "–", name = "Less", kind = "quiet", width = 48, height = 44, order = 1 }, frame, add(-step))
 	local bar = Ui.new("Frame", { LayoutOrder = 2, Size = UDim2.fromOffset(148, 34), BackgroundColor3 = Theme.color.buttonQuiet, ClipsDescendants = true }, frame)
 	Ui.corner(bar, 8)
-	fill = Ui.new("Frame", { BackgroundColor3 = Theme.color.buttonPrimary, BackgroundTransparency = 0.55 }, bar)
+	fill = Ui.new("Frame", { BackgroundColor3 = Theme.color.buttonPrimary, BackgroundTransparency = 0.74 }, bar) -- the number on it stays readable
 	Ui.corner(fill, 8)
 	label = Ui.new("TextLabel", { Size = UDim2.fromScale(1, 1), FontFace = Theme.font.title, ZIndex = 2 }, bar)
 	Ui.button({ text = "+", name = "More", kind = "quiet", width = 48, height = 44, order = 3 }, frame, add(step))

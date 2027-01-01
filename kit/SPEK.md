@@ -281,16 +281,21 @@ Diuji 1 Januari 2027 di `kit/uji/horor`, sebagai berkas place lokal yang tidak d
 | Jatuh, ditolong, dan keluar dari permainan | 2 dan 3 | Yang jatuh hanya bisa merangkak, menolong bersuara, yang tidak ditolong jadi penonton dengan satu peran kecil, lalu kembali di titik berikutnya |
 | Pintu untuk sebagian besar kelompok | 3 | 1 dari 3 belum cukup, 2 dari 3 memulai hitung mundur, yang tertinggal dibawa |
 | Pemain jujur ditarik mundur | 3 | 0 kali |
+| Kejutan penuh, lebih lembut, dikurangi | 1 | Keras suara 1, 0,5, dan 0,22. Ukuran gambar 0,95, 0,7, dan 0,36. Yang dikurangi memberi peringatan 1,4 detik dulu |
+| Pilihan nyaman lain | 1 | Ayunan dan guncangan mati menjadi 0, luas pandang 60 sampai 90, terang -0,8 sampai +0,8, volume kejutan 0 sampai 1, teks bisa mati, Mode Cerita sampai ke server |
+| Layar HP kecil (Galaxy A06 tiruan, 705 x 338) | 1 | Layar grafis, layar nyaman, setelan, dan tombol sentuh muat dan terbaca |
+| Low dan High dari tempat yang sama | 1 | Pintu merah, ujung lorong, dan pintu samping sama terbacanya |
+| Umpan | 1 | Botol terlihat mendarat, monster datang ke bunyinya, dan teksnya menunjuk arahnya |
 
-Yang ketahuan di sini dan sudah diperbaiki: monster tidak bisa mencapai pemain di lemari, sembunyi yang terbawa ke pengulangan, monster yang mengejar pemain yang masih membaca layar pertama, dan tokoh baru yang dipindahkan terlalu cepat. Roblox menaruh tokoh di tempat lahirnya **setelah** `CharacterAdded`, jadi `MoveCheck.teleport` sekarang menunggu itu. Alat pemain yang masih menampilkan tempat lama setelah dipindahkan game diberi tahu lagi, tanpa dihitung sebagai curang.
+Yang ketahuan di sini dan sudah diperbaiki: monster tidak bisa mencapai pemain di lemari, sembunyi yang terbawa ke pengulangan, monster yang mengejar pemain yang masih membaca layar pertama, dan tokoh baru yang dipindahkan terlalu cepat. Roblox menaruh tokoh di tempat lahirnya **setelah** `CharacterAdded`, jadi `MoveCheck.teleport` sekarang menunggu itu. Alat pemain yang masih menampilkan tempat lama setelah dipindahkan game diberi tahu lagi, tanpa dihitung sebagai curang. Di HP kecil, lima tombol sentuh saling menimpa dan satu menutupi tombol lompat. Sekarang tempatnya dihitung `TouchPlaces`, dan tesnya mencoba lima ukuran layar, tiga ukuran tombol, dan pemain kidal.
+
+Bagian 1, 3, dan 4 diulang dengan tokoh R15 di `kit/uji/game` yang dirakit dari repo ini: 10 koin jujur masuk tanpa ditarik mundur, struk yang sama lima kali hanya diberi sekali, dan nilai palsu, banjir pesan, teleport, lari 80, serta terbang ditolak.
 
 ### Belum diuji
 
 - **Modul horor:** empat pemain sekaligus (RAM komputer ini tidak cukup untuk lima jendela Studio), server Roblox asli, HP asli, dan dua monster sekaligus. Seram atau tidaknya hanya bisa dinilai orang.
-- Bagian 1 sampai 6 dengan tokoh R15, dan sejak disalin ke plugin ini.
-
+- Bagian 2, 5, dan 6 dengan tokoh R15, dan sejak disalin ke plugin ini.
 - Kartu di TV, dan momen bintang dengan "Reduce Motion" menyala.
-
 - HP, tablet, dan konsol asli. Lebih dari dua pemain sekaligus.
 - Produk dan pass Robux asli, dan data yang sedang dibuka di server lain.
 - Musik dan suasana dengan aset sungguhan. Yang sudah sungguhan baru satu efek suara, jadi untuk musik yang terlihat hanya keputusan area dan lagunya.

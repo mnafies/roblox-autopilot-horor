@@ -1,14 +1,14 @@
 # Status plugin roblox-autopilot-horor
 
-**Tahap 1 selesai. Tahap 2 dan 3 hampir selesai (1 Januari 2027).** Tahapnya ada di bagian 12 `docs/prompt-roblox-autopilot-horor.md`.
+**Tahap 1, 2, dan 3 selesai (1 Januari 2027). Berikutnya tahap 5.** Tahapnya ada di bagian 12 `docs/prompt-roblox-autopilot-horor.md`.
 
 Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 (commit `7981cea`), dan tidak tersambung lagi ke sana.
 
 | Tahap | Keadaan |
 | --- | --- |
 | 1. Aturan dasar dan skill `horor` | Selesai |
-| 2. Sisa aturan anak diganti, lembar uji seram, uji percakapan | Sedang dikerjakan |
-| 3. Dashboard, Kit, ruang uji kecil | Sedang dikerjakan: tinggal melihat layar dan pilihan nyaman satu per satu |
+| 2. Sisa aturan anak diganti, lembar uji seram, uji percakapan | Selesai |
+| 3. Dashboard, Kit, ruang uji kecil | Selesai |
 | 5. Lobby 1-4 orang, README, CHANGELOG, POLA-GENRE | Belum |
 | 4. Langkah A-C bersama owner | Disiapkan setelah tahap 5 |
 
@@ -23,19 +23,18 @@ Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 
 - **Gerbang uji seram**: `skills/horor/scripts/gerbang.py` menyiapkan lembar cetak, mengunci batasnya sebelum uji, menghitung jawaban, dan menolak menebak yang kosong.
 - **H11** Dashboard menampilkan rating, bab, dan tiap putaran uji seram beserta lembarnya. Putusannya dibaca dari `gerbang.py`, tidak dihitung sendiri.
 - **H12** Modul horor di kit (versi 1.3.0) dan ruang uji `kit/uji/horor`.
+- **Ruang uji** jalan di Studio sendirian, berdua, dan bertiga dengan pemain tiruan. Buktinya di `kit/SPEK.md` bagian "Modul horor (1.3.0)".
+- **Gerakan R15 dari Blender** terbukti sama di Studio sampai 0,0005 stud. Caranya di `roblox-asset-pipeline`.
 - **Uji percakapan**: 12 dari 12 lulus, dan tidak ada folder game lain yang dibuka. Hasilnya di `docs/uji-percakapan.md`.
 
 ## Sedang dikerjakan
 
-Tahap 2: tinggal bagian R15 di `roblox-asset-pipeline` (skripnya ada, sedang dibuktikan di Studio).
-
-Tahap 3: modul horor dan ruang ujinya jalan di Studio sendirian, berdua, dan bertiga dengan pemain tiruan. Buktinya di `kit/SPEK.md` bagian "Modul horor (1.3.0)". Sisanya: melihat layar, pilihan nyaman, dan mutu Low sampai High satu per satu, lalu mencoba ulang game uji lama dengan kit ini.
+Tahap 5: modul lobby dan room untuk satu kelompok 1-4 orang.
 
 ## Berikutnya
 
-1. Sisa tahap 3 dan bagian R15 di tahap 2.
-2. Tahap 5: lobby 1-4 orang, README, CHANGELOG, POLA-GENRE.
-3. Persiapan tahap 4.
+1. Tahap 5: lobby 1-4 orang, README, CHANGELOG, POLA-GENRE.
+2. Persiapan tahap 4.
 
 ## Menunggu owner
 
@@ -45,7 +44,8 @@ Belum ada.
 
 - Pemasangan dari GitHub. Repo-nya belum dibuat, dan menunggu persetujuan owner.
 - Dashboard di browser pada alamat barunya, dan berjalan bersamaan dengan dashboard `roblox-autopilot`.
-- Bagian kit yang disalin terbukti di plugin asalnya, belum semuanya diuji ulang di Studio dari repo ini.
+- Bagian kit yang disalin: data, pembelian, koin, HUD, dan anti-cheat sudah diulang dari repo ini. Owner Panel, kartu hadiah, dan dua pemain belum.
+- Mengunggah gerakan R15 ke Roblox, karena butuh akun owner.
 - Modul horor dengan empat pemain sekaligus, di server Roblox asli, dan di HP asli. Empat jendela pemain membuat memori komputer ini habis, jadi dihentikan di tiga.
 
 ## Keputusan

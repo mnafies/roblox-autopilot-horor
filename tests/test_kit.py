@@ -91,7 +91,7 @@ class Pasang(unittest.TestCase):
         self.lulus()
         f = self.game / "art-source/theme/theme.json"
         d = json.loads(f.read_text(encoding="utf-8"))
-        d["peran"] |= {"coin": "#112233", "textMuted": "#EEEEEE"}
+        d["peran"] |= {"coin": "#112233", "textMuted": "#222222"}  # gelap di atas panel gelap
         f.write_text(json.dumps(d), encoding="utf-8")
         self.assertIn("PERINGATAN: textMuted", self.lulus("--tema"))
         tema = self.game / "src/first/First/Theme.luau"

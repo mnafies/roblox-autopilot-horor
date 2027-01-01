@@ -13,6 +13,7 @@ local Config = require(ReplicatedStorage.Shared.GameConfig)
 local Controls = require("./Controls")
 local Data = require("./Data")
 local Settings = require("./Settings")
+local TouchPlaces = require(ReplicatedStorage.Shared.Kit.TouchPlaces)
 local Ui = require("./Ui")
 
 local color = Ui.theme.color
@@ -203,6 +204,11 @@ end)
 local right = group("Right", Vector2.new(1, 0.5), UDim2.new(1, -10, 0.5, 0), false, bar)
 local coins = pill("Coins", right, 40)
 coins.LayoutOrder = 1
+local function onlyOutside() -- nothing about money inside the story
+	coins.Visible = workspace:GetAttribute("KitStory") ~= true
+end
+workspace:GetAttributeChangedSignal("KitStory"):Connect(onlyOutside)
+onlyOutside()
 Ui.icon("Coin", "●", 28, color.coin, coins)
 local coinText = words("Amount", coins, 2, true)
 local shownCoins = -1
@@ -304,27 +310,22 @@ function Hud.placeTouchButtons()
 		return
 	end
 	local small = math.min(area.X, area.Y) <= 500
-	local jump = if small then Vector2.new(area.X - 60, area.Y - 55) else Vector2.new(area.X - 110, area.Y - 150)
-	local base = (if small then 58 else 72) * Settings.get("HudScale")
-	local leftHanded, own = Settings.get("LeftHanded"), Settings.get("Touch")
-	local angle = 0
+	local hudScale, own = Settings.get("HudScale"), Settings.get("Touch")
+	local names: { string }, sizes: { number } = {}, {}
 	for _, def in Config.actions do
-		local button = Hud.touchButtons[def.name]
-		if button then
-			local mine = own[def.name]
-			local size = math.max(48, base * (if def.main then 1.25 else 1) * (if mine then mine.s else 1))
-			local far = if small then 88 else 122
-			local spot = jump + Vector2.new(-math.cos(math.rad(angle)), -math.sin(math.rad(angle))) * far * math.max(1, Settings.get("HudScale"))
-			angle += 48
-			if mine then
-				spot = Vector2.new(mine.x * area.X, mine.y * area.Y)
-			elseif leftHanded then
-				spot = Vector2.new(area.X - spot.X, spot.Y - (if small then 110 else 150)) -- above the thumb stick
-			end
-			local half = size / 2 + 4
-			button.Size = UDim2.fromOffset(size, size)
-			button.Position = UDim2.fromOffset(math.clamp(spot.X, half, area.X - half), math.clamp(spot.Y, half, area.Y - half))
+		if Hud.touchButtons[def.name] then
+			table.insert(names, def.name)
+			table.insert(sizes, math.max(48, (if small then 58 else 72) * hudScale * (if def.main then 1.25 else 1)))
 		end
+	end
+	local spots = TouchPlaces.of(area.X, area.Y, sizes, (if small then 88 else 122) * math.max(1, hudScale), small, Settings.get("LeftHanded"))
+	for i, name in names do
+		local mine = own[name]
+		local size = if mine then math.max(48, sizes[i] * mine.s) else sizes[i]
+		local x, y = if mine then mine.x * area.X else spots[i].x, if mine then mine.y * area.Y else spots[i].y
+		local half = size / 2 + 4
+		Hud.touchButtons[name].Size = UDim2.fromOffset(size, size)
+		Hud.touchButtons[name].Position = UDim2.fromOffset(math.clamp(x, half, math.max(half, area.X - half)), math.clamp(y, half, math.max(half, area.Y - half)))
 	end
 end
 

@@ -74,10 +74,11 @@ local GameConfig = {
 	-- What is in this game, for the first screen: "This game has darkness, chases and sudden scares."
 	warnings = { "darkness", "chases", "sudden scares" } :: { string },
 
-	-- Settings and Photo are part of the kit. Gestures is too: leave it out if the game has no use for it.
+	-- Settings and Photo are part of the kit. Gestures is too: leave it out if the game has no use for it. Look at every icon once
+	-- in Studio: a sign that the font of Roblox does not have turns into the Roblox logo.
 	actions = {
 		{ name = "Run", label = "Run", icon = "»", keyboard = "LeftShift", gamepad = "ButtonL3", touch = true, main = true },
-		{ name = "Crouch", label = "Crouch", icon = "▾", keyboard = "C", gamepad = "ButtonB", touch = true },
+		{ name = "Crouch", label = "Crouch", icon = "⬇", keyboard = "C", gamepad = "ButtonB", touch = true },
 		{ name = "Lamp", label = "Lamp", icon = "🔦", keyboard = "F", gamepad = "ButtonY", touch = true },
 		{ name = "Throw", label = "Throw", icon = "🍾", keyboard = "Q", gamepad = "ButtonR1", touch = true },
 		{ name = "Ping", label = "Look here", icon = "◎", keyboard = "Z", gamepad = "DPadRight", touch = true },

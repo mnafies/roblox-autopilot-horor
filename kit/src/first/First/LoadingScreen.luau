@@ -65,19 +65,25 @@ function LoadingScreen.show()
 		new("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Image = Look.logo, ScaleType = Enum.ScaleType.Fit }, logo)
 	end
 
-	-- One small thing to touch while waiting: a block that hops.
-	local toy = new("TextButton", { Name = "Toy", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 0.95), Size = UDim2.fromOffset(64, 64), BackgroundColor3 = color.coin, AutoButtonColor = false, Text = "◕‿◕", TextSize = 34, TextColor3 = color.loading }, middle)
-	round(toy, UDim.new(0, 16))
-	local hopping = false
+	-- One small thing to touch while waiting: a lamp that comes on, and slowly goes out again.
+	local toy = new("TextButton", { Name = "Toy", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 0.95), Size = UDim2.fromOffset(64, 64), BackgroundTransparency = 1 }, middle)
+	local function ring(size: number, clear: number): Frame
+		local item = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(size, size), BackgroundColor3 = color.coin, BackgroundTransparency = clear, Active = false }, toy)
+		round(item, UDim.new(0.5, 0))
+		return item
+	end
+	local wide, near, lamp = ring(2.6, 0.97), ring(1.5, 0.93), ring(0.34, 0.45)
 	toy.Activated:Connect(function()
-		if hopping then
-			return
+		for item, clear in { [wide] = 0.86, [near] = 0.72, [lamp] = 0 } do
+			local out = item.BackgroundTransparency
+			if out > clear + 0.01 then -- never again while it is still on: it does not flicker
+				TweenService:Create(item, TweenInfo.new(0.35), { BackgroundTransparency = clear }):Play()
+			end
 		end
-		hopping = true
-		TweenService:Create(toy, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, true), { Position = UDim2.new(0.5, 0, 0.95, -56) }):Play()
-		TweenService:Create(toy, TweenInfo.new(0.44), { Rotation = toy.Rotation + 90 }):Play()
-		task.wait(0.46)
-		hopping = false
+		task.wait(0.8)
+		for item, clear in { [wide] = 0.97, [near] = 0.93, [lamp] = 0.45 } do
+			TweenService:Create(item, TweenInfo.new(2.2), { BackgroundTransparency = clear }):Play()
+		end
 	end)
 
 	local track = new("Frame", { Name = "Track", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -64), Size = UDim2.new(0.6, 0, 0, 12), BackgroundColor3 = color.loadingText, BackgroundTransparency = 0.75 }, back)
@@ -114,9 +120,6 @@ function LoadingScreen.show()
 	end)
 	task.spawn(function()
 		while gui.Parent do
-			if not GuiService.ReducedMotionEnabled then
-				logo.Rotation = math.sin(os.clock() * 1.6) * 1.5
-			end
 			if skipAllowed and os.clock() - LoadingScreen.since > SKIP_AFTER and not wantsSkip then
 				skipButton.Visible = true
 			end
@@ -146,35 +149,41 @@ end
 
 -- A small drawing of the same place at each quality, so nobody has to read to choose.
 local function scene(level: number, picture: string, parent: Instance)
-	local frame = new("Frame", { Name = "Scene", Size = UDim2.new(1, -16, 0.62, 0), Position = UDim2.fromOffset(8, 8), BackgroundColor3 = if level == 3 and picture == "" then Color3.new(1, 1, 1) else Color3.fromRGB(150, 212, 245), ClipsDescendants = true }, parent)
+	local paint = Color3.fromRGB
+	local frame = new("Frame", { Name = "Scene", Size = UDim2.new(1, -16, 0.62, 0), Position = UDim2.fromOffset(8, 8), BackgroundColor3 = if level == 3 and picture == "" then Color3.new(1, 1, 1) else paint(44, 54, 62), ClipsDescendants = true }, parent)
 	round(frame, UDim.new(0, 10))
 	if picture ~= "" then
 		new("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Image = picture, ScaleType = Enum.ScaleType.Crop }, frame)
 		return
 	end
 	if level == 3 then
-		new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(120, 196, 250), Color3.fromRGB(255, 226, 190)) }, frame)
+		new("UIGradient", { Rotation = 20, Color = ColorSequence.new(paint(30, 38, 47), paint(84, 78, 68)) }, frame)
 	end
-	local function shape(x: number, y: number, width: number, height: number, paint: Color3, soft: number?, clear: number?)
-		local item = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(x, y), Size = UDim2.fromScale(width, height), BackgroundColor3 = paint, BackgroundTransparency = clear or 0 }, frame)
+	local function shape(x: number, y: number, width: number, height: number, fillWith: Color3, soft: number?, clear: number?)
+		local item = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(x, y), Size = UDim2.fromScale(width, height), BackgroundColor3 = fillWith, BackgroundTransparency = clear or 0 }, frame)
 		round(item, UDim.new(soft or 0, 0))
 	end
-	shape(0.82, 0.2, 0.16, 0.24, Color3.fromRGB(255, 236, 150), 0.5)
-	if level > 1 then
-		shape(0.82, 0.2, 0.3, 0.44, Color3.fromRGB(255, 240, 170), 0.5, if level == 3 then 0.6 else 0.8)
-	end
-	shape(0.5, 0.92, 1.1, 0.4, Color3.fromRGB(104, 190, 100), 0)
-	local trees = ({ { 0.25 }, { 0.2, 0.62 }, { 0.14, 0.4, 0.64, 0.9 } })[level]
-	for i, x in trees do
-		local tall = if i % 2 == 1 then 1 else 0.8
+	-- The same room every time: a door, a lamp, a floor. What is in it, and what the light does, is the difference.
+	shape(0.5, 0.95, 1.1, 0.26, paint(27, 33, 39))
+	shape(0.27, 0.55, 0.25, 0.68, paint(96, 84, 70))
+	shape(0.27, 0.57, 0.19, 0.62, paint(10, 13, 17))
+	for i, x in ({ { 0.55 }, { 0.52, 0.93 }, { 0.5, 0.92, 0.62 } })[level] do
+		local tall = ({ 0.24, 0.34, 0.14 })[i]
 		if level > 1 then
-			shape(x + 0.05, 0.8, 0.22, 0.07, Color3.fromRGB(50, 110, 60), 0.5, 0.45)
+			shape(x - 0.03, 0.845, 0.2, 0.07, paint(8, 10, 13), 0.5, 0.45)
 		end
-		shape(x, 0.68, 0.04, 0.24, Color3.fromRGB(140, 94, 60))
-		shape(x, 0.5 - tall * 0.02, 0.19 * tall, 0.34 * tall, Color3.fromRGB(56, 150, 80), 0.3)
+		shape(x, 0.83 - tall / 2, 0.12, tall, paint(74, 65, 56))
 	end
-	for i = 1, ({ 0, 3, 9 })[level] do
-		shape((i * 0.37) % 1, 0.12 + (i * 0.23) % 0.6, 0.02, 0.035, Color3.new(1, 1, 1), 0.5)
+	if level > 1 then
+		shape(0.74, 0.22, 0.36, 0.54, paint(255, 205, 130), 0.5, if level == 3 then 0.72 else 0.84)
+	end
+	if level == 3 then
+		shape(0.74, 0.3, 0.72, 1.06, paint(255, 205, 130), 0.5, 0.88)
+	end
+	shape(0.74, 0.1, 0.012, 0.2, paint(16, 20, 24))
+	shape(0.74, 0.22, 0.06, 0.1, paint(255, 226, 170), 0.5)
+	for i = 1, ({ 0, 0, 9 })[level] do
+		shape(0.5 + (i * 0.37) % 0.48, 0.12 + (i * 0.23) % 0.6, 0.01, 0.018, paint(255, 232, 190), 0.5, 0.35)
 	end
 end
 
