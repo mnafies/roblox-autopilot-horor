@@ -28,7 +28,7 @@ Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 
 - **H13** Lobby untuk kelompok 1-4 orang, pindah ke server cerita, kembali setelah putus, dan layar akhir bab (kit 1.4.0). Dicoba dengan dua dan tiga pemain tiruan, di HP kecil, PC, dan Xbox tiruan. Panduannya `kit/LOBBY.md`, buktinya `kit/SPEK.md` bagian 8.
 - **Uji percakapan**: 12 dari 12 lulus, dan tidak ada folder game lain yang dibuka. Empat diulang dengan versi akhir. `cek` dan `ide` juga sudah dijalankan dengan sebelas alat yang asli. Hasilnya di `docs/uji-percakapan.md`.
 - **Dashboard di browser**: 52 dari 52 pemeriksaan lulus di `localhost:7980`, sambil dashboard `roblox-autopilot` menyala di 7979.
-- **Pemasangan** lewat `marketplace add` dan `install` dengan `--scope local` berhasil dari salinan repo ini di komputer.
+- **Pemasangan** lewat `marketplace add` dan `install` dengan `--scope local` berhasil dari salinan repo ini di komputer. Dari repo GitHub privat dengan `--scope user` juga berhasil.
 - README, CHANGELOG, dan `docs/POLA-GENRE.md`.
 - **Script Sync tanpa owner** (`kit/sambungkan.py`, permintaan owner). Dicoba di Studio dengan place kosong: kit lengkap 116 berkas tersambung dalam 74 detik dan semua berkas tetap sama. Dijalankan ulang selesai dalam 4 detik tanpa mengklik, dan placeId yang salah ditolak. Kalau kode berubah saat Studio tertutup, `--pakai-disk` menyalin versi Studio lalu menyambungkan ulang (48 detik, disk tetap sama).
 - **Dari nol sampai versi uji di HP** (`kit/terbitkan.py`, permintaan owner). Dari Studio tertutup: experience privat dibuat dan diberi nama (52 detik), kit tersambung (123 detik), dan versi baru terbit (144 detik), tanpa klik owner. Nomor versi dan `PRIVATE` dibaca dari Roblox. ID DEV yang sama dengan LIVE, game yang tidak terbuka, dan kode yang belum sama dengan `src/` ditolak.
@@ -50,7 +50,7 @@ Diperiksa 1 Januari 2027, menurut daftar di akhir prompt.
 | Ruang uji tamat sendirian dan bersama, monster jujur, tidak mati beruntun | Ya, di Studio | `kit/SPEK.md`. Di server asli belum |
 | Lembar uji seram bisa dipakai tanpa penjelasan | Menunggu owner | Owner yang menilai. Contohnya dibuka dari dashboard, halaman Kualitas |
 | Yang belum diuji ditulis jujur | Ya | Bagian "Belum diuji" di bawah |
-| Panduan pasang tinggal disalin | Ya | README. Baru bisa dipakai setelah repo GitHub dibuat |
+| Panduan pasang tinggal disalin | Ya | README. Repo privat dibuat dan dipasang dari GitHub, 1 Januari 2027 |
 
 ## Sedang dikerjakan
 
@@ -59,16 +59,14 @@ Tidak ada. Menunggu owner.
 ## Menunggu owner
 
 1. **Tahap 4.** Ikuti [docs/TAHAP-4.md](docs/TAHAP-4.md). Folder dan izinnya sudah siap di `../roblox-autopilot-horor-uji/tahap-4`.
-2. **Izin membuat repo GitHub privat** `mnafies/roblox-autopilot-horor`, lalu mengirim isinya. Belum ada yang dikirim ke mana pun.
 
 ## Setelah Tahap 4
 
 1. Perbaiki cara kerja plugin dari catatan owner. Isi idenya tidak masuk ke plugin.
-2. Setelah diizinkan: `python tests/cek_isi.py --riwayat`, buat repo privat, kirim, lalu coba pasang dari GitHub.
+2. Naikkan versi di `plugin.json` setiap mengirim perubahan yang perlu sampai ke pemasangan, karena `plugin update` membandingkan versinya. Sebelum mengirim, jalankan `python tests/cek_isi.py --riwayat`.
 
 ## Belum diuji
 
-- Pemasangan dari GitHub. Repo-nya belum dibuat, dan menunggu persetujuan owner.
 - Langkah B dan C (gambar konsep sampai rancangan lengkap), dan gerbang uji seram dengan penguji sungguhan.
 - Bagian kit yang disalin: data, pembelian, koin, HUD, dan anti-cheat sudah diulang dari repo ini. Owner Panel, kartu hadiah, dan dua pemain belum.
 - Mengunggah gerakan R15 ke Roblox, karena butuh akun owner.
