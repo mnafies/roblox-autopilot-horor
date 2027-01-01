@@ -1,21 +1,23 @@
 """Hook Claude Code: mencatat kejadian terakhir di satu proyek game, untuk dashboard. Tidak memakai token.
 
-Yang dicatat hanya jenis kejadian, nama alat, dan waktunya. Isi pesan, perintah, dan berkas tidak pernah disimpan.
+Aktivitas memuat jenis kejadian, nama alat, dan waktu. Penghitung terpisah membaca metadata pemakaian. Isi pesan, perintah, dan berkas tidak pernah disimpan.
 Catatannya di ~/.roblox-autopilot-horor/aktivitas/<id>.json, bukan di proyek, jadi tidak pernah masuk Git.
 Proyek yang tidak terdaftar di dashboard dilewati. Skrip ini tidak pernah menggagalkan pekerjaan agent.
 SessionEnd sengaja tidak dipakai: Claude Code hanya memberinya 1,5 detik, lalu menampilkan galat kalau komputer sibuk.
 """
+import contextlib
 import datetime
 import json
 import os
 import sys
+from pathlib import Path
 
 RUMAH = os.path.join(os.path.expanduser("~"), ".roblox-autopilot-horor")
 BERTANYA = {"AskUserQuestion": "Agent bertanya kepadamu.", "ExitPlanMode": "Agent menunggu persetujuan rencananya."}
 
 
 def proyek(d):
-    """Id proyek terdaftar yang berisi folder kerja sesi ini."""
+    """Proyek terdaftar yang berisi folder kerja sesi ini."""
     with open(os.path.join(RUMAH, "proyek.json"), encoding="utf-8-sig") as f:
         semua = json.load(f)["proyek"]
     for tempat in (d.get("cwd"), os.environ.get("CLAUDE_PROJECT_DIR")):
@@ -23,7 +25,7 @@ def proyek(d):
             sini = os.path.normcase(os.path.realpath(tempat))
             cocok = [p for p in semua if (sini + os.sep).startswith(os.path.normcase(os.path.realpath(p["folder"])).rstrip(os.sep) + os.sep)]
             if cocok:
-                return max(cocok, key=lambda p: len(p["folder"]))["id"]
+                return max(cocok, key=lambda p: len(p["folder"]))
     return None
 
 
@@ -60,9 +62,20 @@ def susun(d, lama, waktu):
 def main():
     waktu = datetime.datetime.now().astimezone().isoformat(timespec="milliseconds")
     d = json.loads(sys.stdin.buffer.read().decode("utf-8"))
-    id_proyek = proyek(d)
-    if not id_proyek:
+    project = proyek(d)
+    if not project:
         return
+    id_proyek = project["id"]
+    if d.get("hook_event_name") in ("Stop", "SubagentStop", "PostToolUse") and d.get("transcript_path"):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dashboard"))
+        try:
+            import usage
+            root = project["folder"]
+            with contextlib.closing(usage.connect(root)) as db:
+                usage.ingest(db, d, usage.policy(root).get("billing", "unknown"))
+        except Exception:
+            # An unavailable transcript must never swallow the normal activity signal.
+            pass
     p = os.path.join(RUMAH, "aktivitas", f"{id_proyek}.json")
     try:
         with open(p, encoding="utf-8") as f:

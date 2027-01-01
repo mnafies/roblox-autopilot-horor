@@ -1,0 +1,154 @@
+"""Local usage counters only. No credentials, transcript text, or provider calls."""
+import datetime as dt
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+
+COUNTERS = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
+BILLING = ("unknown", "subscription", "api")
+
+
+def fingerprint(value):
+    return hashlib.sha256(value.encode()).hexdigest()
+
+
+def database(root):
+    name = fingerprint(os.path.normcase(str(Path(root).resolve())))
+    return Path.home() / ".roblox-autopilot-horor" / "usage" / (name + ".sqlite3")
+
+
+def connect(root):
+    path = database(root)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(path, timeout=3)
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS offsets (source TEXT PRIMARY KEY, pos INTEGER, anchor TEXT, gaps INTEGER, checked_month TEXT);
+        CREATE TABLE IF NOT EXISTS calls (id TEXT PRIMARY KEY, month TEXT, billing TEXT, model TEXT,
+            role TEXT, uncached INTEGER, generated INTEGER, hits INTEGER, writes INTEGER);
+        CREATE INDEX IF NOT EXISTS by_month ON calls(month);
+        CREATE TABLE IF NOT EXISTS claims (task TEXT PRIMARY KEY, step TEXT, stamp TEXT);
+    """)
+    return db
+
+
+def policy(root):
+    path = Path(root) / "docs/studio/EFISIENSI.json"
+    if Path(root).resolve() not in path.resolve().parents:
+        raise ValueError("policy outside project")
+    data = json.loads(path.read_text("utf-8-sig")) if path.exists() else {}
+    if not isinstance(data, dict) or data.get("billing", "unknown") not in BILLING:
+        raise ValueError("billing")
+    allowed = {"monthly_tokens", "monthly_idr", "spent_idr", "reserve_tokens", "reserve_idr",
+               "parallel", "idr_per_million", "billing", "spent_month"}
+    if set(data) - allowed:
+        raise ValueError("unknown EFISIENSI.json field")
+    for key in ("monthly_tokens", "monthly_idr", "spent_idr", "reserve_tokens", "reserve_idr", "parallel"):
+        n = data.get(key, 0)
+        if type(n) is not int or n < 0:
+            raise ValueError(key)
+    if data.get("parallel", 3) not in (1, 2, 3):
+        raise ValueError("parallel")
+    prices = data.get("idr_per_million", {})
+    if not isinstance(prices, dict):
+        raise ValueError("idr_per_million")
+    for rates in prices.values():
+        if not isinstance(rates, list) or len(rates) != 4 or any(type(x) is not int or x < 0 for x in rates):
+            raise ValueError("idr_per_million")
+    return data
+
+
+def month():
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m")
+
+
+def record(db, event, billing, role):
+    if event.get("type") != "assistant":
+        return
+    message = event["message"]
+    model = message["model"]
+    if model == "<synthetic>":
+        return
+    raw = message["usage"]
+    key = message["id"]
+    if not isinstance(key, str) or not key or not re.fullmatch(r"[\w.:/-]{1,128}", model):
+        raise ValueError("message")
+    tokens = [raw[k] if k in COUNTERS[:2] else raw.get(k, 0) for k in COUNTERS]
+    if any(type(n) is not int or n < 0 or n > 10**10 for n in tokens):
+        raise ValueError("usage")
+    date = dt.datetime.fromisoformat(event["timestamp"].replace("Z", "+00:00"))
+    period = date.astimezone(dt.timezone.utc).strftime("%Y-%m")
+    # One API response may be split across many assistant content blocks.
+    db.execute("""INSERT INTO calls VALUES (?,?,?,?,?,?,?,?,?)
+        ON CONFLICT(id) DO UPDATE SET
+        uncached=max(uncached,excluded.uncached), generated=max(generated,excluded.generated),
+        hits=max(hits,excluded.hits), writes=max(writes,excluded.writes)""",
+               (fingerprint(key), period, billing, model, role, *tokens))
+
+
+def ingest(db, event, billing):
+    """Only the session identified by the hook. Re-read a partial tail next time."""
+    base = (Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / "projects").resolve()
+    main = Path(event["transcript_path"]).expanduser().resolve()
+    sid = event["session_id"]
+    if main.parent.parent != base or main.name != sid + ".jsonl":
+        raise ValueError("transcript_path")
+    path, role = main, "director"
+    if event["hook_event_name"] == "SubagentStop":
+        path = Path(event["agent_transcript_path"]).expanduser().resolve()
+        if path.parent != main.parent / sid / "subagents" or path.name != "agent-" + event["agent_id"] + ".jsonl":
+            raise ValueError("agent_transcript_path")
+        name = event.get("agent_type", "").split(":")[-1]
+        role = name if name in ("roblox-qa", "roblox-pembuat", "roblox-peninjau") else "subagent"
+    source = fingerprint(str(path))
+    with path.open("rb") as stream, db:
+        db.execute("BEGIN IMMEDIATE")
+        pos, anchor, gaps, checked = db.execute(
+            "SELECT pos,anchor,gaps,checked_month FROM offsets WHERE source=?", (source,)
+        ).fetchone() or (0, "", 0, None)
+        if checked != month():
+            gaps = 0
+        stream.seek(max(0, pos - 128))
+        if pos and hashlib.sha256(stream.read(min(pos, 128))).hexdigest() != anchor:
+            pos, gaps = 0, 0
+        stream.seek(pos)
+        for line in stream:
+            if not line.endswith(b"\n"):
+                break
+            try:
+                record(db, json.loads(line), billing, role)
+            except (ValueError, TypeError, KeyError, AttributeError, OverflowError):
+                gaps += 1
+            pos = stream.tell()
+        stream.seek(max(0, pos - 128))
+        anchor = hashlib.sha256(stream.read(min(pos, 128))).hexdigest()
+        db.execute("INSERT OR REPLACE INTO offsets VALUES (?,?,?,?,?)", (source, pos, anchor, gaps, month()))
+
+
+def summary(db, config):
+    period = month()
+    result = {"utc_month": period, "observed_tokens": None, "groups": [], "estimated_api_idr": None,
+              "skipped_records": 0, "reported_spend_idr": None}
+    if config.get("spent_month") == period:
+        result["reported_spend_idr"] = config.get("spent_idr")
+    if db is None:
+        return result
+    result["skipped_records"] = db.execute("SELECT coalesce(sum(gaps),0) FROM offsets WHERE checked_month=?", (period,)).fetchone()[0]
+    charges, priced = [], True
+    for billing, model, role, count, *values in db.execute("""
+            SELECT billing,model,role,count(*),sum(uncached),sum(generated),sum(hits),sum(writes)
+            FROM calls WHERE month=? GROUP BY billing,model,role""", (period,)):
+        result["groups"].append(dict(billing=billing, model=model, role=role, requests=count,
+                                     **dict(zip(COUNTERS, values))))
+        result["observed_tokens"] = (result["observed_tokens"] or 0) + sum(values)
+        if billing == "api":
+            rates = config.get("idr_per_million", {}).get(model)
+            if rates is None:
+                priced = False
+            else:
+                charges.append(sum(n * rate for n, rate in zip(values, rates)))
+    if charges and priced:
+        result["estimated_api_idr"] = (sum(charges) + 999999) // 1000000
+    return result

@@ -1,0 +1,9 @@
+{
+  "billing": "unknown",
+  "parallel": 3,
+  "monthly_tokens": 0,
+  "reserve_tokens": 0,
+  "monthly_idr": 0,
+  "reserve_idr": 0,
+  "idr_per_million": {}
+}

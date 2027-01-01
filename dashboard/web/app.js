@@ -331,6 +331,17 @@ function halamanSemua({ proyek: semua, tahap }) {
 }
 const namaTahap = (t) => ({ A: "tanya ide", B: "pilih arah", C: "rancangan" })[t] ?? t;
 
+function pemakaian(u) {
+  if (!u || u.observed_tokens == null) return h("p.redup", {}, "Pemakaian model belum terukur.");
+  const angka = n => n.toLocaleString("id-ID");
+  return h("section", {}, h("h2", {}, `Pemakaian tercatat ? ${u.utc_month} UTC`),
+    h("p", {}, `${angka(u.observed_tokens)} token termasuk cache. Data bisa belum lengkap.`),
+    u.groups.map(g => h("p.kecil", {}, `${g.role} ? ${g.model} ? ${g.billing} ? masuk ${angka(g.input_tokens)} ? keluar ${angka(g.output_tokens)} ? cache baca ${angka(g.cache_read_input_tokens)} ? tulis ${angka(g.cache_creation_input_tokens)}`)),
+    h("p.redup", {}, u.estimated_api_idr == null ? "Estimasi API belum tersedia." : `Estimasi API Rp${angka(u.estimated_api_idr)}.`,
+      u.reported_spend_idr != null && ` Pengeluaran dilaporkan Rp${angka(u.reported_spend_idr)}.`),
+    u.skipped_records > 0 && h("p.peringatan", {}, "Sebagian data tidak dapat dibaca."));
+}
+
 function halamanRingkasan(d) {
   const s = d.status, tunggu = [...s.menunggu];
   const m = d.aktivitas.menunggu;
@@ -338,6 +349,7 @@ function halamanRingkasan(d) {
   const baru = d.catatan.filter((c) => !/^(selesai|ditolak)/.test(c.status));
   return [
     h("div", { style: { display: "grid", gap: "6px" } }, h("h1", {}, s.judul), aktivitas(d.aktivitas)),
+    pemakaian(d.pemakaian),
     s.peringatan.map((p) => h("p.peringatan", {}, p)),
     tunggu.length ? h("section.giliran", {}, h("h2", {}, "Giliran kamu"), h("ul", {}, tunggu.map((x) => h("li", {}, md(x.teks),
       x.sejak && h("p.kecil", {}, "Menunggu sejak ", waktu(x.sejak)),

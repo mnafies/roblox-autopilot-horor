@@ -1,6 +1,6 @@
 """Membaca berkas satu proyek game menjadi data untuk dashboard. Modul ini tidak pernah menulis.
 
-Berkas proyek adalah satu-satunya sumber. Yang susunannya tidak dikenali tetap dikirim apa adanya bersama peringatan.
+Data proyek berasal dari berkas proyek. Pemakaian berasal dari penghitung lokal. Yang susunannya tidak dikenali tetap dikirim apa adanya bersama peringatan.
 """
 import datetime
 import hashlib
@@ -8,9 +8,12 @@ import json
 import os
 import pathlib
 import re
+import sqlite3
 import subprocess
 import threading
 import wave
+
+import usage
 
 RUMAH = pathlib.Path.home() / ".roblox-autopilot-horor"
 STUDIO = "docs/studio"
@@ -340,9 +343,9 @@ class Proyek:
                     break
         return hasil
 
-    def tugas(self):
+    def tugas(self, *, history=True):
         kolom = {"menunggu": (), "dikerjakan": ("sedang",), "selesai": ("selesai",), "terhambat": ("terhambat", "hambatan")}
-        commit, hasil = self.commit(), []
+        commit, hasil = self.commit() if history else [], []
         for judul, isi in bagian(self.teks(f"{STUDIO}/BACKLOG.md")).items():
             kol = next((k for k, a in kolom.items() if a and judul.lower().startswith(a)), "menunggu")
             for x in butir(isi):
@@ -365,7 +368,7 @@ class Proyek:
                            or nomor and re.search(rf"\b{nomor}\b", c["pesan"])]
                 hasil.append({
                     "nomor": nomor, "nama": nama.strip().rstrip("."), "kolom": "selesai" if x["centang"] else kol, "nanti": nanti,
-                    "setelah": isian.get("setelah", ""), "akses": isian.get("akses", ""),
+                    "profil": isian.get("profil", "").lower(), "setelah": isian.get("setelah", ""), "akses": isian.get("akses", ""),
                     "pemilik": isian.get("pemilik", ""), "pemeriksa": isian.get("pemeriksa", ""),
                     "kelompok": judul, "tahap": isian.get("tahap", ""), "selesai_jika": isian.get("selesai jika", ""),
                     "bukti": "" if kosong(bukti) else bukti, "berkas": self.bukti(bukti),
@@ -409,9 +412,22 @@ class Proyek:
                         "rating": s["rating"], "bab": s["bab"], "uji_seram": s["uji_seram"],
                         "progres": self.progres(self.tugas()), "aktivitas": self.aktivitas(), "ikon": self.ikon()}
 
+    def pemakaian(self):
+        path = usage.database(self.folder)
+        if not path.exists() or self.baca_saja:
+            return None
+        try:
+            db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=.2)
+            try:
+                return usage.summary(db, usage.policy(self.folder))
+            finally:
+                db.close()
+        except (ValueError, sqlite3.Error, OSError):
+            return None
+
     def ringkasan(self):
         t = self.tugas()
-        return {"status": self.status(), "progres": self.progres(t), "aktivitas": self.aktivitas(),
+        return {"status": self.status(), "pemakaian": self.pemakaian(), "progres": self.progres(t), "aktivitas": self.aktivitas(),
                 "dikerjakan": [x for x in t if x["kolom"] == "dikerjakan"], "terhambat": [x for x in t if x["kolom"] == "terhambat"],
                 "catatan": self.catatan()}
 
