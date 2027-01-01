@@ -18,6 +18,8 @@ local HOLD = 25 -- seconds a line waits for the end of a chase before it is let 
 local GAP = 0.35 -- seconds of air between two lines
 
 export type Line = {
+	assets: { [string]: string }?,
+	subtitles: { [string]: string }?,
 	text: string, who: string?,
 	sounds: { [string]: string }?, -- { English = "IntroEn", Indonesian = "IntroId" }, names in Ids.sounds
 	seconds: number?, -- the longest of the recordings; the server waits this long
@@ -51,8 +53,12 @@ end
 
 -- The voice for this player: their language, else the other one with their own words below it, else the draft.
 local function voice(def: Line, at: Vector3?): (any, string)
-	local now, sounds = Language.now(), def.sounds or {}
+	local now, sounds = Language.track("VoiceLanguage"), def.sounds or {}
 	for _, language in { now, "English", "Indonesian" } do
+		local asset = def.assets and def.assets[language]
+		if asset then
+			return Audio.voice(asset, nil, at), language
+		end
 		local sound = sounds[language]
 		if sound and Ids.sounds[sound] then
 			return Audio.voice(Ids.sounds[sound], nil, at), language
@@ -78,7 +84,8 @@ local function speak(job: Job)
 		return
 	end
 	local seconds = if player then player.TimeLength else Narrator.seconds(def)
-	Captions.say(def.text, { who = def.who, at = job.at, seconds = seconds + 0.3 })
+	local subtitle = Language.track("SubtitleLanguage")
+	local caption = Captions.say(def.text, { who = def.who, at = job.at, seconds = seconds + 0.3, subtitles = def.subtitles })
 	if player then
 		Audio.duck(true)
 		player:Play()
@@ -97,8 +104,11 @@ local function speak(job: Job)
 	if player then
 		player:Destroy()
 	end
+	if caption and ended ~= "whole" then
+		Captions.dismiss(caption)
+	end
 	Audio.duck(false)
-	table.insert(Narrator.log, { name = job.name, voice = from, language = Language.now(), seconds = seconds, ended = ended })
+	table.insert(Narrator.log, { name = job.name, voice = from, language = subtitle, seconds = seconds, ended = ended })
 	if ended == "chase" and not job.again then -- once more, from the start, when it is quiet
 		job.again, job.since = true, os.clock()
 		table.insert(queue, 1, job)
@@ -124,6 +134,9 @@ local function work()
 	end
 	busy = true
 	while #queue > 0 do
+		if #Narrator.log >= 100 then
+			table.remove(Narrator.log, 1)
+		end
 		local i = pick()
 		if i then
 			speak(table.remove(queue, i) :: Job)

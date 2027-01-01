@@ -41,6 +41,8 @@ local place, size = Check.number(0, 1), Check.number(0.7, 1.8)
 
 SettingsSpec.list = {
 	Quality = { default = "", check = Check.oneOf({ "", "Low", "Medium", "High" }) }, -- "" is: not chosen yet
+	VoiceLanguage = { default = "", check = Check.oneOf({ "", "English", "Indonesian" }) },
+	SubtitleLanguage = { default = "", check = Check.oneOf({ "", "English", "Indonesian" }) },
 	Language = { default = "", check = Check.oneOf({ "", "English", "Indonesian" }) }, -- "" is: not chosen yet
 	Music = { default = 6, check = volume },
 	Effects = { default = 8, check = volume },

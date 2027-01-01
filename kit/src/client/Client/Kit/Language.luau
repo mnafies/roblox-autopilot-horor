@@ -1,5 +1,5 @@
 --!strict
--- One choice for everything: the words on the screen, the words in the world, and the voices. English is written in the code.
+-- Interface language with independent voice and caption overrides. English is written in the code.
 -- The other language comes from Shared/Words (this game) and Shared/Kit/KitWords (the kit), both written by people who speak it.
 --
 -- Nothing else has to know about it: this follows every label, button and prompt, and puts the words of the chosen language in.
@@ -32,6 +32,10 @@ for name, list in Words do
 		books[name] = WordRules.book({ KitWords[name] or {}, list })
 	end
 end
+if #options == 1 and next(require(ReplicatedStorage.Shared.Dialogue) :: any) then
+	table.insert(options, "Indonesian")
+	books.Indonesian = WordRules.book({ KitWords.Indonesian })
+end
 Language.options = options
 
 local function code(): string
@@ -49,14 +53,19 @@ function Language.now(): string
 	return if table.find(options, chosen) then chosen else Language.likely()
 end
 
--- Whether the player still has to be asked.
+-- Empty track preferences follow the interface.
+function Language.track(setting: string): string
+	local chosen = Settings.get(setting)
+	return if table.find(options, chosen) then chosen else Language.now()
+end
+
 function Language.open(): boolean
 	return #options > 1 and not table.find(options, Settings.get("Language"))
 end
 
 -- A line of English in the language of this player.
-function Language.of(text: string): string
-	local book = books[Language.now()]
+function Language.of(text: string, language: string?): string
+	local book = books[language or Language.now()]
 	if not book then
 		return text
 	end
@@ -105,7 +114,7 @@ end
 local function follow(item: Instance)
 	if item:IsA("LayerCollector") or item:IsA("ProximityPrompt") then
 		layers[item] = true;
-		(item :: any).AutoLocalize = byMachine()
+		(item :: any).AutoLocalize = item.Name ~= "KitCaptions" and byMachine()
 	end
 	local parts = PARTS[item.ClassName]
 	if not parts or watched[item] or not item.Parent or kept(item) then
@@ -158,7 +167,7 @@ function Language.start()
 		end
 		last = Language.now()
 		for item in layers do
-			(item :: any).AutoLocalize = byMachine()
+			(item :: any).AutoLocalize = item.Name ~= "KitCaptions" and byMachine()
 		end
 		for item, watch in watched do
 			for part, seen in watch.seen do

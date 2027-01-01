@@ -13,6 +13,17 @@ return function(load: (string) -> any): { { name: string, run: () -> () } }
 	local TouchPlaces = load("shared/TouchPlaces")
 	local MoveRules, RateLimit, Receipts = load("server/MoveRules"), load("server/RateLimit"), load("server/Receipts")
 
+	test("independent dialogue tracks and legacy saves", function()
+		local legacy = SettingsSpec.fill({ Language = "Indonesian" })
+		same(legacy.VoiceLanguage, "")
+		same(legacy.SubtitleLanguage, "")
+		local saved = SettingsSpec.fill({ VoiceLanguage = "English", SubtitleLanguage = "Indonesian" })
+		same(saved.VoiceLanguage, "English")
+		same(saved.SubtitleLanguage, "Indonesian")
+		same(SettingsSpec.accepts("VoiceLanguage", 42), false)
+		same(SettingsSpec.accepts("SubtitleLanguage", "other"), false)
+	end)
+
 	test("fake numbers are refused", function()
 		local check = Check.integer(1, 10)
 		for _, bad in { 0 / 0, math.huge, -math.huge, 0, 11, 1.5, "5", true, {} } :: { any } do

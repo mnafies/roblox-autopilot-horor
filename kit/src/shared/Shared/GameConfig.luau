@@ -28,7 +28,9 @@ export type Scare = {
 	loud: number?, shake: number?, seconds: number?,
 }
 export type Line = {
-	text: string, who: string?, -- the English words, and who says them. The Indonesian is in art-source/teks/cerita.csv
+	assets: { [string]: string }?,
+	subtitles: { [string]: string }?,
+	text: string, who: string?, -- English fallback and character. Dialogue carries its own subtitles.
 	sounds: { [string]: string }?, -- { English = "IntroEn", Indonesian = "IntroId" }, names in Ids.sounds
 	seconds: number?, -- of the longest recording
 	draft: string?, -- number of a Roblox voice that reads the English until it is recorded; not in a finished game
@@ -80,7 +82,7 @@ local GameConfig = {
 	monsters = {} :: { [string]: Monster },
 	scares = {} :: { [string]: Scare },
 	-- Everything that is spoken. Narration.say("Intro") on the server lets each player hear it in their own language.
-	lines = {} :: { [string]: Line },
+	lines = require("./Dialogue") :: { [string]: Line },
 	-- What is in this game, for the first screen: "This game has darkness, chases and sudden scares."
 	warnings = { "darkness", "chases", "sudden scares" } :: { string },
 

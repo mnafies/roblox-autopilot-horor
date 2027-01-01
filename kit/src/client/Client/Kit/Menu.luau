@@ -299,10 +299,19 @@ local pages: { [string]: () -> () } = {
 	Controls = controlsPage,
 	Comfort = function()
 		if #Language.options > 1 then
-			local languages = row("Language", if next((Config :: any).lines or {}) then "Words and voices" else "Words on the screen")
+			local languages = row("Language", "Words on the screen")
 			Ui.choice(Language.options, Language.now(), languages, function(value)
 				Settings.set("Language", value)
 			end).LayoutOrder = 2
+			for _, setting in { "VoiceLanguage", "SubtitleLanguage" } do
+				local choices = table.clone(Language.options)
+				table.insert(choices, 1, "Follow interface")
+				local saved = Settings.get(setting)
+				local label = if setting == "VoiceLanguage" then "Voice language" else "Subtitle language"
+				Ui.choice(choices, if saved == "" then choices[1] else saved, row(label), function(value)
+					Settings.set(setting, if value == choices[1] then "" else value)
+				end).LayoutOrder = 2
+			end
 		end
 		local frame = row("Sudden scares", "Same story in all three")
 		Ui.choice(SettingsSpec.SCARES, Settings.get("JumpScares"), frame, function(value)
