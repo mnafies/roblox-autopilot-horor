@@ -126,6 +126,16 @@ class Suara(unittest.TestCase):
         self.assertNotIn(str(self.game), str(catatan))
         self.assertEqual(list(self.data.iterdir()), [])
 
+    def test_membaca_24_bit(self):
+        asli = [0, 1, -1, 1000, -1000, 32767, -32768]
+        f = self.game / "a.wav"
+        with suara.wave.open(str(f), "wb") as w:
+            w.setnchannels(2)
+            w.setsampwidth(3)
+            w.setframerate(R)
+            w.writeframes(b"".join((x * 256).to_bytes(3, "little", signed=True) + b"\x01\x02\x03" for x in asli))
+        self.assertEqual((list(suara.baca(f)[0]), suara.baca(f)[1]), (asli, R))
+
     def test_efek(self):
         h = suara.efek("An old wooden door creaks on rusted hinges", "art/pintu.wav", detik=4)["jadi"][0]
         self.assertIn("duration_sec=4", self.perintah[0][1])

@@ -2,6 +2,10 @@
 
 Versi terbaru di atas. Yang ditulis hanya yang terasa oleh pemakai plugin.
 
+## 0.3.1 (1 Januari 2027)
+
+- Alat `suara` menerima rekaman 24-bit sebagai contoh suara tokoh, misalnya yang dibuat dengan Mirli atau direkam orang.
+
 ## 0.3.0 (1 Januari 2027)
 
 **Suara tokoh dan efek suara, gratis dan dibuat di komputermu sendiri**

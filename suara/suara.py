@@ -118,9 +118,14 @@ def pasang():
 def baca(f):
     try:
         with wave.open(str(f)) as w:
-            if w.getsampwidth() != 2:
-                raise Salah(f"{f.name}: harus WAV 16-bit")
-            return array.array("h", w.readframes(w.getnframes()))[::w.getnchannels()], w.getframerate()
+            lebar, kanal, isi = w.getsampwidth(), w.getnchannels(), w.readframes(w.getnframes())
+            if lebar not in (2, 3):
+                raise Salah(f"{f.name}: harus WAV 16-bit atau 24-bit")
+            if lebar == 3:  # cukup dua bita teratas dari tiap sampel
+                dua = bytearray(len(isi) // 3 * 2)
+                dua[::2], dua[1::2] = isi[1::3], isi[2::3]
+                isi = bytes(dua)
+            return array.array("h", isi)[::kanal], w.getframerate()
     except (wave.Error, EOFError) as e:
         raise Salah(f"{f.name} bukan WAV yang bisa dibaca: {e}")
 
