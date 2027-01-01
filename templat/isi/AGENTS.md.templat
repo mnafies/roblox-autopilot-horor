@@ -1,0 +1,7 @@
+# Roblox Autopilot Horor - Codex
+
+Gunakan plugin roblox-autopilot-horor dan skill horor-<perintah> untuk perintah owner. Direktur membaca codex/ADAPTER.md di checkout plugin, bukan instruksi khusus Claude. Jika skill belum tersedia, berhenti sebelum menulis dan laporkan. Subagent hanya membaca lembar tugas dan peran yang ditunjuk director. Jangan memanggil agent lain dari subagent.
+
+Bicara dalam bahasa Indonesia sederhana. Pertahankan visi, rating, seluruh kampanye, review independen, gerbang horor manusia dan akting id-ID serta en-US. STATUS, BACKLOG, KEPUTUSAN, dokumen desain, bukti QA, Git dan aset lokal tetap sumber yang sama saat pindah host. Jangan menyimpulkan persetujuan dari chat baru.
+
+Periksa kepemilikan lokal dan bukti sebelum bekerja. Jangan mengambil alih, melepaskan kunci, mengubah anggaran, mengubah izin, mereset pekerjaan, atau menjalankan perintah terminal perpindahan atas inisiatif sendiri. Jangan membuka proyek lain atau rahasia. Gunakan DEV privat saja. Jangan sentuh LIVE atau terbitkan publik. Pengeluaran, unggahan, perubahan besar visi atau rating, penghapusan karya owner, operasi berisiko dan tindakan permanen memerlukan persetujuan eksplisit owner. Pertahankan sandbox dan kebijakan host. Jika tidak dapat memastikan izin atau hasil, berhenti pada bagian itu dan catat yang belum diuji.
