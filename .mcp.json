@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "suara": {
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/suara/suara.py", "mcp"]
+    }
+  }
+}

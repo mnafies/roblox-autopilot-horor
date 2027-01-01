@@ -7,6 +7,8 @@ Di awal `ide` dan `rombak`, setelah cek superpowers dan sebelum pertanyaan perta
 3. Kalau ada yang belum siap, berhenti dan minta owner membereskan semuanya dalam satu pesan, dengan perintah atau langkah klik yang tepat. Setelah MCP baru didaftarkan, minta owner membuka sesi baru, lalu cek ulang.
 4. Jangan mengganti alat diam-diam, melewatinya, atau memakai CLI sebagai pengganti MCP. Kalau owner memilih melanjutkan tanpa satu alat, catat di KEPUTUSAN.md.
 
+**`suara` berbeda dari yang lain.** Servernya ikut plugin, jadi tidak perlu didaftarkan. Yang belum tentu ada hanya mesin dan modelnya. Kalau `cek` menjawab `"siap": false`, sebutkan ke owner: gratis, sekali unduh sekitar 8,4 GB, tersimpan di komputer, dan berjalan tanpa internet. Setelah owner setuju, jalankan perintah di `cara`, di latar belakang. Ini tidak menahan `ide`, karena baru dipakai saat membuat suara. Tanpa `suara`, ucapan tetap bisa direkam orang dan efeknya dibuat di SoundCraft.
+
 Ulangi cek ini di awal `buat` dan setiap sesi baru, cukup untuk alat yang dipakai tahap itu. Kalau MCP mati di tengah kerja, coba sambungkan sekali lagi, lalu kerjakan tugas lain yang tidak membutuhkannya.
 
 ## Panggilan baca-saja untuk pembuktian
@@ -19,6 +21,7 @@ Ulangi cek ini di awal `buat` dan setiap sesi baru, cukup untuk alat yang dipaka
 | `soundcraft` | `inspect_session` |
 | `filmcraft` | `project_inspect` |
 | `solidcraft` | `inspect_design` |
+| `suara` (bawaan plugin) | `cek` |
 
 Nama alat bisa berubah. Kalau tidak ada, baca daftar alat server itu dan pilih yang hanya membaca. Panggilan di tabel ini sudah diizinkan di `ide`, `cek`, dan `rombak`, jadi pakai ini supaya owner tidak ditanya satu per satu. Alat lain bertanya. Sebagian alat ditunda, jadi muat skemanya dulu lewat ToolSearch.
 

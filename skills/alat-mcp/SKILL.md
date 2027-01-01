@@ -1,6 +1,6 @@
 ---
 name: alat-mcp
-description: Alat MCP dan rantai kerja aset. Blender, FigCraft, VectorCraft, EffectCraft, SoundCraft, Studio, cek MCP.
+description: Alat MCP dan rantai kerja aset. Blender, FigCraft, VectorCraft, EffectCraft, SoundCraft, suara tokoh, Studio, cek MCP.
 user-invocable: false
 ---
 
@@ -18,7 +18,8 @@ Tiap jenis hasil punya **satu alat pemilik**. Alat lain memakai hasilnya, bukan 
 | TextureCraft (`texturecraft`) | Tekstur khusus satu model dan bake | Tekstur PBR |
 | EffectCraft (`effectcraft`) | Lembar animasi partikel, gerak logo, efek video | PNG transparan, video |
 | PhotoCraft (`photocraft`) | Thumbnail, ikon game, penggabungan dan perapian gambar | PNG |
-| SoundCraft (`soundcraft`) | Musik, efek suara, suasana | WAV atau FLAC |
+| SoundCraft (`soundcraft`) | Musik, suasana, bunyi buatan, pelapisan, dan volume akhir | WAV atau FLAC |
+| Suara (`suara`, bawaan plugin) | Ucapan tokoh dalam dua bahasa, dan efek suara benda nyata | WAV |
 | FilmCraft (`filmcraft`) | Trailer dan klip media sosial | MP4 |
 | Roblox Studio (`Roblox_Studio`) | Perakitan, playtest, unggah, tangkapan layar, rekaman | Game jadi |
 

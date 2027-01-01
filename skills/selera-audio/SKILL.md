@@ -6,7 +6,7 @@ user-invocable: false
 
 # Selera audio
 
-Semua dibuat di SoundCraft dan diputar dengan Audio API. Pemasangan di Roblox ada di `roblox-audio`. Kapan suara dipakai untuk menakuti, keempat keadaan suara monster, dan kapan harus sunyi ada di `suara-cahaya-kamera.md` milik skill `horor`. Sumber, kekuatan bukti, dan angka yang masih tebakan ada di [bukti](references/bukti.md).
+Ucapan tokoh dan efek suara alami dibuat dengan alat `suara` bawaan plugin. Musik, suasana, pelapisan, dan penyamaan volume dikerjakan di SoundCraft. Semuanya diputar dengan Audio API. Cara memakai alat `suara` ada di [alat-suara](references/alat-suara.md), dibaca sebelum membuat ucapan atau efek pertama. Pemasangan di Roblox ada di `roblox-audio`. Kapan suara dipakai untuk menakuti, keempat keadaan suara monster, dan kapan harus sunyi ada di `suara-cahaya-kamera.md` milik skill `horor`. Sumber, kekuatan bukti, dan angka yang masih tebakan ada di [bukti](references/bukti.md).
 
 ## Suasana dan musik
 
@@ -33,6 +33,7 @@ Semua dibuat di SoundCraft dan diputar dengan Audio API. Pemasangan di Roblox ad
 
 - Aksi yang sering terdengar punya minimal 4 variasi dengan volume yang sama. Yang terakhir diputar tidak langsung diulang.
 - Acak nada sekitar 5% dan volume 1-2 dB.
+- **Bunyi benda nyata** (pintu tua, engsel berkarat, kayu, rantai, air, kaca) dibuat dengan `suara`, dari penjelasan yang rinci. Bunyi buatan, seperti nada tanda bahaya dan menu, dibuat di SoundCraft.
 - Susun tiap suara dari serangan, badan, dan ekor. Variasikan per lapisan supaya hasilnya jauh lebih banyak daripada jumlah berkasnya.
 - Suara jalan aman, bahaya, dan benda yang bisa dipakai bisa dibedakan tanpa melihat layar.
 - Langkah kaki, pintu, dan napas direkam atau dibuat paling rapi, karena paling sering terdengar dan memberi tahu pemain seberapa berisik dirinya.
@@ -44,11 +45,12 @@ Ucapan dan narasi ada dalam bahasa Inggris dan Indonesia. Pemain mendengar bahas
 - **Sedikit dan pendek.** Satu ucapan paling lama sekitar 6 detik, satu pikiran. Isinya hal yang tidak bisa dilihat: ingatan, keraguan, suara dari balik pintu. Jangan menjelaskan yang sudah terlihat.
 - **Nadanya lemas dan ketakutan, tidak pernah ceria.** Semua tokoh terdengar kehabisan tenaga: pelan, gemetar, napas pendek, sering berhenti di tengah kalimat. Berlaku untuk kedua bahasa, juga untuk radio, pesan rekaman, kenangan, dan tokoh yang ramah. Tidak ada tawa riang, sapaan bersemangat, atau nada iklan. Lega pun terdengar lelah. Tulis nadanya di samping tiap ucapan, dan tulis ulang kalimat yang hanya cocok diucapkan dengan gembira.
 - **Lemas bukan berarti rekamannya pelan.** Direkam atau dibuat dengan volume normal. Bisikan yang dikeraskan belakangan membawa desis.
+- **Orang Indonesia, bukan Melayu.** Ucapan Indonesia ditulis dengan bahasa sehari-hari: denger, matiin, bukain, nggak. Kata baku seperti "dengar" dan "matikan" sama dengan bahasa Melayu, dan logatnya ikut terdengar ke sana. Teks di layar sama dengan yang diucapkan.
 - **Tidak menutupi monster.** Ucapan ditaruh di saat tenang. Waktu dikejar, kit menahannya sampai selesai, kecuali yang ditandai `urgent` (satu atau dua kata).
 - **Dari tempatnya.** Radio, telepon, dan suara di balik pintu berasal dari bendanya. Hanya pikiran tokoh yang terdengar di kepala.
-- **Sumbernya dipilih owner:** orang yang merekam sendiri, pengisi suara yang dibayar, atau layanan suara AI dengan izin pakai komersial. Simpan bukti izinnya di `art-source/suara/`. Suara orang sungguhan tidak pernah ditiru, dan anak tidak diminta mengisi suara.
+- **Sumbernya dipilih owner:** alat `suara` (disarankan, gratis dan boleh komersial), orang yang merekam sendiri, atau pengisi suara yang dibayar. Simpan bukti izinnya di `art-source/suara/`. Untuk alat `suara`, buktinya `SUMBER.jsonl` yang ditulisnya sendiri. Suara orang sungguhan tidak pernah ditiru, dan anak tidak diminta mengisi suara.
 - **Suara sementara** (`draft`) dibacakan Roblox, hanya dalam bahasa Inggris, karena Roblox belum punya suara Indonesia. Dipakai untuk mengatur waktunya, dan tidak ikut rilis. Selama rekaman Indonesia belum ada, pemain Indonesia mendengar yang Inggris dengan teks Indonesia.
-- **Rekaman:** ruang sunyi, mulut sekitar sejengkal dari mikrofon, tiga kali tiap kalimat. Lalu di SoundCraft: potong sunyi di awal dan akhir, buang dengung, samakan kerasnya antarkalimat dan antarbahasa (beda paling banyak 1 LU), ekspor mono 48 kHz. Gema ruang dan efek radio sama di kedua bahasa.
+- **Rekaman orang:** ruang sunyi, mulut sekitar sejengkal dari mikrofon, tiga kali tiap kalimat. Lalu di SoundCraft: potong sunyi di awal dan akhir, buang dengung, samakan kerasnya antarkalimat dan antarbahasa (beda paling banyak 1 LU), ekspor mono 48 kHz. Gema ruang dan efek radio sama di kedua bahasa.
 - Catat tiap ucapan di tabel AUDIO.md. `seconds` di `GameConfig.lines` diisi panjang rekaman yang **terlama**, supaya satu kelompok tetap serempak.
 - Roblox membatasi unggahan audio: 2.000 berkas per 30 hari kalau identitas akun sudah diverifikasi, 100 kalau belum. Hitung dulu sebelum mengunggah.
 

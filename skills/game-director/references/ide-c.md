@@ -9,7 +9,7 @@ Kembangkan pilihan owner menjadi dokumen lengkap dan satu galeri visual di `docs
 - **Monster:** janji monster, bayangannya, ukurannya di samping avatar R15, dan contoh suara keempat keadaannya.
 - **Alur:** 10-15 menit pertama dalam gambar berurutan, dimulai dari layar loading dan transisi pembukanya yang bergerak. Lalu alur bermain dari masuk sampai akhir bab, bisa diklik, dengan satu nomor untuk tiap langkah dan tiap keadaan khusus di [alur-bermain](alur-bermain.md).
 - **Efek dan gerak:** daftar kejutan, daftar efek per tingkat, dan daftar gerakan tangan. Ketiga momen yang diingat dan gerak inti ditampilkan sebagai animasi pendek.
-- **Audio:** suasana tiap daerah, suara monster, dan efek suara inti yang bisa diputar. Juga **naskah ucapan bab satu** dalam bahasa Inggris dan Indonesia berdampingan, dengan tokoh dan nadanya. Di sini owner memilih siapa yang mengisi suaranya, menurut "Suara tokoh" di skill `selera-audio`.
+- **Audio:** suasana tiap daerah, suara monster, dan efek suara inti yang bisa diputar. Juga **naskah ucapan bab satu** dalam bahasa Inggris dan Indonesia berdampingan, dengan tokoh dan nadanya. Sertakan satu ucapan tiap tokoh dalam dua atau tiga pilihan suara dari alat `suara`, supaya owner memilih dengan mendengar. Di sini owner memilih siapa yang mengisi suaranya, menurut "Suara tokoh" di skill `selera-audio`.
 - **Marketing:** konsep ikon, dua konsep thumbnail, dan urutan adegan trailer, semuanya aman untuk umum menurut `rating.md` milik `batas-dan-rating`.
 
 Owner menyetujui semuanya sekaligus atau menyebut nomor yang perlu diubah. Ubah hanya nomor itu, lalu tampilkan lagi. Yang disetujui menjadi patokan: hasil akhir dibandingkan dengannya, dan perbedaan yang terlihat dilaporkan beserta alasannya.

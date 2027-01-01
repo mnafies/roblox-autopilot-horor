@@ -22,13 +22,13 @@ Cara yang terbukti: `variable.export` di FigCraft (format json), lalu `python "<
 **3. Efek dan momen yang diingat**
 
 1. EffectCraft membuat lembar animasi transparan 8x8 atau 4x4, paling besar 1024x1024, dengan jarak kosong di tiap kotak. Pakai `render_frame` dengan `times`, `columns`, dan `transparent`.
-2. Blender membuat bentuk 3D efeknya, SoundCraft membuat suaranya, lalu Studio menyatukan semuanya dengan kamera dan getaran.
+2. Blender membuat bentuk 3D efeknya, `suara` atau SoundCraft membuat bunyinya, lalu Studio menyatukan semuanya dengan kamera dan getaran.
 3. Di kit, lembarnya masuk `GameConfig.effects.<nama>.sheet`. Kit memuat gambarnya di balik layar loading dan memutarnya di belakang tokoh, supaya pemain tidak tertutup. Buat lembarnya putih, karena warnanya dari tema.
 4. Rekam dengan `video_capture` di Studio, lalu lihat bingkainya dengan `scripts/bingkai.cjs` dari skill ini. Skrip itu juga mengukur suara di rekaman. Setel sampai gambar dan suara jatuh tepat di momen kena. Foto diam tidak cukup: efek yang tidak muncul atau buram pada pemakaian pertama hanya ketahuan di rekaman.
 
 **4. Gerak karakter.** Blender dengan rig R15, lalu ke Studio, dengan penanda waktu untuk suara dan efek. Lihat "R15 animation" di skill `roblox-asset-pipeline`.
 
-**5. Audio.** SoundCraft membuat suasana tiap daerah, keempat keadaan suara monster, dan setiap kejutan dalam versi penuh dan lembut (`selera-audio`). `bounce_mix` melaporkan puncak dan LUFS, jadi pakai angka itu untuk menyamakan volume. Dengarkan lagi di dalam game bersama efeknya.
+**5. Audio.** `suara` membuat ucapan tokoh dan bunyi benda nyata. SoundCraft membuat suasana tiap daerah, lalu melapisi dan menyelesaikan keempat keadaan suara monster serta setiap kejutan dalam versi penuh dan lembut (`selera-audio`). `bounce_mix` melaporkan puncak dan LUFS, jadi pakai angka itu untuk menyamakan volume. Dengarkan lagi di dalam game bersama efeknya.
 
 **6. Marketing**
 

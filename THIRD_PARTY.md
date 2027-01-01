@@ -49,7 +49,23 @@ Dicek 30 Desember 2026. Dokumentasi Roblox yang menang. Semua baris ini sudah di
 - Yang disalin tanpa diubah: `qa_check.py`, `review_shots.py`, dan `_bpyx.py`, ke `skills/roblox-asset-pipeline/scripts/`
 - Skrip ini tidak memakai jaringan dan tidak menjalankan shell. Di plugin ini dijalankan lewat MCP Blender, bukan baris perintah.
 
-## 3. Hasil tinjauan skill dari internet
+## 3. Mesin dan model suara
+
+Tidak ikut di repo ini. `suara/suara.py pasang` mengunduhnya ke komputer owner setelah ia setuju, dari versi yang dikunci, lalu mencocokkan SHA-256-nya. Yang tidak cocok dibuang. Semuanya Apache-2.0, jadi hasilnya boleh dipakai komersial. Diperiksa 1 Januari 2027.
+
+| Bagian | Sumber | Dipakai untuk |
+| --- | --- | --- |
+| audio.cpp 0.9.9 | https://github.com/0xShug0/audio.cpp | Mesinnya, lewat Vulkan |
+| VoxCPM2 | https://huggingface.co/openbmb/VoxCPM2 | Ucapan tokoh |
+| MOSS-SoundEffect v2 | https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0 | Efek suara |
+| MossFormer2 SE 48K | https://huggingface.co/alibabasglab/MossFormer2_SE_48K | Membuang desis |
+| Qwen3-ASR 0.6B | https://huggingface.co/Qwen/Qwen3-ASR-0.6B | Mencocokkan kata |
+
+Modelnya diambil dalam bentuk GGUF dari `audio-cpp/audio.cpp-gguf`, revisi `0dc9c9307387635eb7731ae879671026c6994824`.
+
+Tidak dipakai: OmniVoice, Fish Audio, dan Higgs Audio (lisensinya membatasi komersial), serta Stable Audio 3 (wajib mendaftar untuk komersial).
+
+## 4. Hasil tinjauan skill dari internet
 
 Sembilan kandidat dari skills.sh dibaca isi dan skripnya. Tidak ada yang meminta kredensial, mengirim data, atau memakai jaringan. Halaman skills.sh menunjukkan lulus audit Gen, Socket, dan Snyk untuk semuanya, tetapi belum dipastikan versi yang diaudit sama dengan commit di bawah.
 
@@ -66,7 +82,7 @@ Sembilan kandidat dari skills.sh dibaca isi dan skripnya. Tidak ada yang meminta
 
 Yang "disesuaikan" ditulis ulang untuk Roblox dengan kata sendiri, bukan disalin.
 
-## 4. Pustaka tampilan dashboard
+## 5. Pustaka tampilan dashboard
 
 Dibundel di `dashboard/web/`, supaya jalan tanpa internet. Versi dan cara membuat ulang ada di `dashboard/pustaka/README.md`.
 
@@ -77,7 +93,7 @@ Dibundel di `dashboard/web/`, supaya jalan tanpa internet. Versi dan cara membua
 | DOMPurify | 3.5.2 | Apache-2.0 atau MPL-2.0, `LICENSES/dompurify-Apache-2.0-MPL-2.0.txt` |
 | Atkinson Hyperlegible Next | dari @fontsource-variable 6.0.1 | OFL-1.1, `LICENSES/atkinson-hyperlegible-next-OFL-1.1.txt` |
 
-## 5. ProfileStore di Kit dasar
+## 6. ProfileStore di Kit dasar
 
 - Sumber: https://github.com/MadStudioRoblox/ProfileStore, commit `45c9847cbcf1fc260369c50eb335aba7c35aecdd`
 - Lisensi: Apache-2.0, `LICENSES/ProfileStore-Apache-2.0.txt`

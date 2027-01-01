@@ -2,6 +2,18 @@
 
 Versi terbaru di atas. Yang ditulis hanya yang terasa oleh pemakai plugin.
 
+## 0.3.0 (1 Januari 2027)
+
+**Suara tokoh dan efek suara, gratis dan dibuat di komputermu sendiri**
+
+- Alat baru `suara`, MCP yang ikut terpasang bersama plugin. Membuat ucapan tokoh dalam bahasa Indonesia dan Inggris, serta bunyi benda nyata seperti pintu tua berkarat.
+- Tidak butuh akun, kunci, atau internet setelah dipasang. Sekali unduh sekitar 8,4 GB, dan agent bertanya dulu sebelum mengunduh. Hasilnya boleh dipakai komersial.
+- Arahan lemas dan ketakutan sudah tertanam. Permintaan nada ceria ditolak.
+- Ucapan Indonesia memakai bahasa sehari-hari dan logat Jakarta, supaya tidak terdengar Melayu.
+- Setelah kamu memilih suara satu tokoh, suara itu dipakai untuk semua ucapannya di kedua bahasa. Desis dibuang dan kata-katanya dicocokkan sebelum sampai ke kamu.
+
+Game yang sudah ada: tambahkan `"mcp__plugin_roblox-autopilot-horor_suara"` ke daftar `allow` di `.claude/settings.json` supaya agent tidak bertanya setiap kali membuat suara.
+
 ## 0.2.1 (1 Januari 2027)
 
 - Semua suara tokoh terdengar lemas dan ketakutan, tidak pernah ceria, di kedua bahasa. Nadanya ditulis di samping tiap ucapan.

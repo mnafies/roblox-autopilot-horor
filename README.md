@@ -2,7 +2,7 @@
 
 Plugin Claude Code khusus untuk membuat **game horor Roblox**, dari ide mentah sampai siap kamu review, lengkap dengan bahan peluncurannya. Kamu membawa ide, memilih, menyetujui, mencoba, dan merilis ke umum. Sisanya dikerjakan agent.
 
-> **Status: versi 0.2.1, siap dicoba untuk game horor pertama.** Aturan, alur kerja, dashboard, dan modul horornya sudah jadi dan diuji di komputer ini. Yang belum pernah dicoba dengan pemain dan server sungguhan ditulis jujur di [STATUS.md](STATUS.md), bagian "Belum diuji".
+> **Status: versi 0.3.0, siap dicoba untuk game horor pertama.** Aturan, alur kerja, dashboard, dan modul horornya sudah jadi dan diuji di komputer ini. Yang belum pernah dicoba dengan pemain dan server sungguhan ditulis jujur di [STATUS.md](STATUS.md), bagian "Belum diuji".
 
 Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). Plugin ini berdiri sendiri, dan tidak membaca game atau plugin lain.
 
@@ -13,6 +13,7 @@ Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). P
 | Monster yang jujur | Tidak pernah tahu tempat pemain yang tidak ia lihat atau dengar, dan selalu memberi tanda sebelum menyerang |
 | Pilihan nyaman | Kejutan, kedip, guncangan, dan teks bisa diatur sebelum mulai |
 | Dua bahasa | Pemain memilih Inggris atau Indonesia di awal. Teks dan suara tokoh ikut pilihan itu |
+| Suara gratis | Ucapan tokoh yang lemas dan ketakutan, serta bunyi seperti pintu berkarat, dibuat di komputermu sendiri. Kamu yang memilih suaranya |
 | Batas belanja | Tidak ada shop di dalam cerita, tidak ada judi, dan tidak ada diskon palsu |
 
 ## Yang harus ada dulu
@@ -25,7 +26,7 @@ Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). P
    ```
 
 3. **Python 3.9 atau lebih baru**, dengan perintah `python`, untuk dashboard, folder game baru, cadangan, dan skor audit. **Git LFS**, untuk berkas seni.
-4. **Sebelas MCP** di bagian bawah halaman ini.
+4. **Sebelas MCP** di bagian bawah halaman ini. Yang kedua belas, `suara`, ikut terpasang bersama plugin.
 
 ## Pasang, perbarui, copot
 
@@ -67,7 +68,7 @@ claude plugin uninstall roblox-autopilot-horor@roblox-autopilot-horor --scope lo
 
 **Hati-hati:** `claude plugin marketplace remove roblox-autopilot-horor` mencopot plugin dari semua folder, walaupun diberi `--scope local`. Jalankan hanya kalau plugin tidak dipakai lagi di folder mana pun.
 
-Daftar game dan dashboard ada di folder `.roblox-autopilot-horor` milik pengguna, dan tidak ikut tercopot. Matikan dashboard dulu kalau mau menghapusnya.
+Daftar game, dashboard, dan alat suara (sekitar 8,7 GB) ada di folder `.roblox-autopilot-horor` milik pengguna, dan tidak ikut tercopot. Matikan dashboard dulu kalau mau menghapusnya. Kalau hanya ingin mengosongkan disk, hapus folder `suara` di dalamnya.
 
 ## Sepuluh perintah
 
@@ -178,6 +179,8 @@ claude mcp add --scope user vectorcraft -- "C:\Program Files\ArtCraft\VectorCraf
 claude mcp add --scope user solidcraft -- "C:\Program Files\SolidCraft\solidcraft-cli.exe" mcp
 claude mcp add --scope user filmcraft -- "C:\Program Files\ArtCraft\FilmCraft\filmcraft-cli.exe" --bridge 127.0.0.1:47610 mcp
 ```
+
+**Suara (`suara`).** Tidak perlu didaftarkan. Saat pertama dibutuhkan, agent meminta izin mengunduh mesin dan modelnya sekali saja, sekitar 8,4 GB. Semuanya gratis, berlisensi Apache 2.0, dan berjalan di komputermu tanpa internet. Butuh Windows 64-bit dan kartu grafis dengan memori sekitar 6 GB. Di GTX 1060, satu ucapan sekitar 1 menit dan satu efek 3-5 menit.
 
 FilmCraft hanya menjawab kalau aplikasinya terbuka dengan akses kontrol untuk agent menyala. Baru dibutuhkan saat membuat trailer.
 

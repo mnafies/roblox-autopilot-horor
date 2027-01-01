@@ -121,15 +121,16 @@ class IzinSebelumAdaFolderGame(unittest.TestCase):
     def test_perintah_awal_boleh_memanggil_pembuktian_mcp(self):
         teks = (AKAR / "skills/alat-mcp/references/cek-mcp.md").read_text(encoding="utf-8")
         tabel = re.findall(r"^\| (`[^|]+) \| ([^|]+) \|$", teks, re.M)
-        self.assertEqual(len(tabel), 6, "tabel pembuktian berubah, periksa juga allowed-tools")
-        perlu = {f"mcp__{server}__{alat}" for servers, isi in tabel for server in re.findall(r"`(\w+)`", servers)
+        self.assertEqual(len(tabel), 7, "tabel pembuktian berubah, periksa juga allowed-tools")
+        bawaan = json.loads((AKAR / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]  # namanya diberi awalan oleh Claude Code
+        perlu = {f"mcp__{'plugin_roblox-autopilot-horor_' if server in bawaan else ''}{server}__{alat}" for servers, isi in tabel for server in re.findall(r"`(\w+)`", servers)
                  for alat in re.findall(r"`(\w+)`", isi) if alat not in {"list_commands", "command_list"}}
-        self.assertEqual(len(perlu), 12)
+        self.assertEqual(len(perlu), 13)
         for nama in ("ide", "cek", "rombak"):
             baris = re.search(r"^allowed-tools: (.+)$", (AKAR / f"skills/{nama}/SKILL.md").read_text(encoding="utf-8"), re.M)[1]
-            boleh = set(re.findall(r"mcp__\w+", baris))
+            boleh = set(re.findall(r"mcp__[\w-]+", baris))
             self.assertEqual(perlu - boleh, set(), nama)
-            bukan_baca = {x for x in boleh if not re.search(r"__(list_|get_|inspect_|agent_folders$|command_list$|project_inspect$)", x)}
+            bukan_baca = {x for x in boleh if not re.search(r"__(list_|get_|inspect_|agent_folders$|command_list$|project_inspect$|cek$)", x)}
             self.assertEqual(bukan_baca, set(), f"{nama}: hanya panggilan baca yang boleh diizinkan dari awal")
 
     def test_semua_skrip_plugin_ada_di_daftar_izin_game(self):

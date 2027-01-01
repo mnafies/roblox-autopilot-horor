@@ -73,7 +73,7 @@ Lengkapi halaman yang sama untuk pilihan yang owner teruskan. Bagian atas tetap 
 | HUD, menu, dan shop yang bisa diklik | FigCraft, diekspor sebagai prototipe HTML |
 | Adegan utama, aset utama, dan gerakan tangan R15 | Blender, dengan SolidCraft bila perlu |
 | Momen yang diingat, bergerak | EffectCraft, digabung dengan render Blender |
-| Suasana, suara monster, dan efek suara | SoundCraft |
+| Suasana, suara monster, dan efek suara | SoundCraft, dengan bunyi benda nyata dari `suara` |
 | Panel skenario, denah, dan perapian gambar | VectorCraft dan PhotoCraft |
 
 - Tiap pilihan punya palet sendiri, dan semua alat memakainya, supaya UI, aset, dan efeknya terasa dari satu game.

@@ -35,6 +35,8 @@ Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 
 
 - **Dua bahasa dan suara tokoh** (kit 1.5.0, permintaan owner). Pemain memilih Inggris atau Indonesia di awal, untuk teks dan suara. Dicoba di Studio, di PC dan HP kecil tiruan. Buktinya `kit/SPEK.md` bagian 9.
 
+- **Alat suara sendiri** (`suara/suara.py`, permintaan owner). MCP bawaan plugin untuk ucapan dua bahasa dan efek suara, gratis dan tanpa internet. Dicoba di GTX 1060 6 GB lewat jalur MCP: suara baru, suara tiruan dari Indonesia ke Inggris, dan pintu berkarat. Kata-katanya cocok menurut pengenal suara. Owner sudah mendengar suara ibu (cocok) dan logat prianya (cocok).
+
 ## "Selesai jika"
 
 Diperiksa 1 Januari 2027, menurut daftar di akhir prompt.
@@ -69,6 +71,7 @@ Tidak ada. Menunggu owner.
 
 ## Belum diuji
 
+- **Alat suara:** penilaian owner untuk pria yang lebih lemas dan kedua bunyi pintu, pengunduhan penuh 8,4 GB dari nol di komputer lain, kartu grafis selain GTX 1060, dan suaranya di dalam game.
 - **Suara tokoh:** rekaman sungguhan yang diunggah, dan dua pemain dengan bahasa berbeda dalam satu kelompok.
 - Langkah B dan C (gambar konsep sampai rancangan lengkap), dan gerbang uji seram dengan penguji sungguhan.
 - Bagian kit yang disalin: data, pembelian, koin, HUD, dan anti-cheat sudah diulang dari repo ini. Owner Panel, kartu hadiah, dan dua pemain belum.
@@ -81,6 +84,8 @@ Tidak ada. Menunggu owner.
 
 ## Keputusan
 
+- Semua tokoh terdengar lemas dan ketakutan, tidak pernah ceria, dan yang berbahasa Indonesia terdengar seperti orang Indonesia (owner, 1 Januari 2027).
+- Alat suaranya dibuat sendiri di atas audio.cpp, bukan memasang Mirli. Pemasang Mirli belum bertanda tangan, harus selalu menyala, dan belum punya model efek suaranya.
 - Satu pilihan bahasa untuk teks dan suara sekaligus (owner, 1 Januari 2027). Suara Indonesia harus rekaman, karena suara otomatis Roblox belum mendukungnya.
 - `sambungkan.py` tidak pernah mengklik pertanyaan "Instances in Studio don't match files on disk", dan tidak mengosongkan folder Studio setelah tombolnya ditekan. Saat dicoba, keduanya bisa menghapus kode di disk. Catatan sync di registry tidak dipakai sebagai bukti, karena Studio terlambat menulisnya.
 - `terbitkan.py` hanya untuk DEV yang `PRIVATE` menurut Roblox, diperiksa sebelum dan sesudah mengirim. Studio membuka jendela "Manage audience" setelah publish pertama, dan yang boleh diklik di sana hanya **Done**. Izin MCP tidak diubah, karena Roblox menyerahkannya ke owner.
