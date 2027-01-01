@@ -2,7 +2,7 @@
 
 python suara.py pasang     unduh mesin dan modelnya sekali (sekitar 8,4 GB), lalu cocokkan sidik jarinya. Bisa dilanjutkan kalau terputus
 python suara.py cek        sudah lengkap atau belum, tanpa mengubah apa pun
-python suara.py mcp        server MCP lewat stdin dan stdout. Dijalankan Claude Code dari .mcp.json
+python suara.py mcp        server MCP lewat stdin dan stdout. Dijalankan Claude Code dari plugin.json
 
 Setelah dipasang tidak memakai internet, akun, atau kunci. Hanya membaca dan menulis .wav di dalam folder game, dan tidak pernah menimpa.
 Semua pekerjaan antre satu per satu, karena satu kartu grafis hanya muat satu model.

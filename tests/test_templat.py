@@ -122,7 +122,7 @@ class IzinSebelumAdaFolderGame(unittest.TestCase):
         teks = (AKAR / "skills/alat-mcp/references/cek-mcp.md").read_text(encoding="utf-8")
         tabel = re.findall(r"^\| (`[^|]+) \| ([^|]+) \|$", teks, re.M)
         self.assertEqual(len(tabel), 7, "tabel pembuktian berubah, periksa juga allowed-tools")
-        bawaan = json.loads((AKAR / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]  # namanya diberi awalan oleh Claude Code
+        bawaan = json.loads((AKAR / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["mcpServers"]  # namanya diberi awalan oleh Claude Code
         perlu = {f"mcp__{'plugin_roblox-autopilot-horor_' if server in bawaan else ''}{server}__{alat}" for servers, isi in tabel for server in re.findall(r"`(\w+)`", servers)
                  for alat in re.findall(r"`(\w+)`", isi) if alat not in {"list_commands", "command_list"}}
         self.assertEqual(len(perlu), 13)

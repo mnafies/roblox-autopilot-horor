@@ -4,5 +4,8 @@
   "description": "Studio game horor Roblox dalam satu plugin: dari ide mentah sampai game siap review dan bahan peluncurannya siap dipasang.",
   "author": { "name": "mnafies" },
   "repository": "https://github.com/mnafies/roblox-autopilot-horor",
-  "keywords": ["roblox", "horror", "game", "luau", "studio"]
+  "keywords": ["roblox", "horror", "game", "luau", "studio"],
+  "mcpServers": {
+    "suara": { "command": "python", "args": ["${CLAUDE_PLUGIN_ROOT}/suara/suara.py", "mcp"] }
+  }
 }

@@ -165,7 +165,7 @@ class Suara(unittest.TestCase):
         self.assertIn("error", balas[6])
 
     def test_terdaftar_dan_terkunci(self):
-        server = json.loads((AKAR / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]["suara"]
+        server = json.loads((AKAR / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["mcpServers"]["suara"]
         self.assertEqual(server["args"], ["${CLAUDE_PLUGIN_ROOT}/suara/suara.py", "mcp"])
         for _, besar, sidik, url in [suara.MESIN, *suara.MODEL.values()]:
             self.assertRegex(sidik, r"^[0-9a-f]{64}$")
