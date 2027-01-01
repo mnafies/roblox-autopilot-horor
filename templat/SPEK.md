@@ -24,7 +24,7 @@ Dipakai `ide` untuk menyiapkan folder game baru. Aturan persiapannya ada di `ski
 ## CLAUDE.md game
 
 - Bahasa: Indonesia ke owner, Inggris dan Indonesia untuk pemain, dipilih di awal.
-- Produksi mengikuti skill `game-director`. Superpowers hanya dipakai di langkah A dan langkah Tanya milik `rombak`, karena superpowers memuat aturannya sendiri di setiap sesi.
+- Produksi mengikuti skill `game-director`, dan pekerjaannya dibagi ke subagent. Subagent ikut membaca CLAUDE.md, jadi di sana tertulis bahwa skill itu hanya untuk sesi utama. Superpowers hanya dipakai di langkah A dan langkah Tanya milik `rombak`, karena superpowers memuat aturannya sendiri di setiap sesi.
 - Urutan yang menang: `batas-dan-rating`, dokumentasi resmi Roblox, aturan plugin, lalu skill pihak ketiga. Bawa daftar perbedaan dari `THIRD_PARTY.md`.
 - Sumber kebenaran: kode di `src/`, map dan susunan UI di place, seni dan audio yang bisa diedit di `art-source/`.
 - Kode diedit di disk, bukan dengan `multi_edit`. Setelah `git pull` atau pindah branch dengan Studio tertutup, pilih **Disk version**. Kalau ada skrip yang diedit di Studio sejak commit terakhir, tinjau dulu perbedaannya.

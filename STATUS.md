@@ -37,6 +37,8 @@ Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 
 
 - **Alat suara sendiri** (`suara/suara.py`, permintaan owner). MCP bawaan plugin untuk ucapan dua bahasa dan efek suara, gratis dan tanpa internet. Dicoba di GTX 1060 6 GB lewat jalur MCP: suara baru, suara tiruan dari Indonesia ke Inggris, dan pintu berkarat. Kata-katanya cocok menurut pengenal suara. Owner sudah mendengar dan menyetujui suara ibu, pria yang lemas dalam dua bahasa, dan pintu berkarat (1 Januari 2027).
 
+- **Tim agent** (permintaan owner, 0.4.0). Di semua perintah yang membuat atau menguji sesuatu, sesi utama menjadi director, dan tiap tugas dikerjakan serta diperiksa subagent yang berbeda. Aturannya di `skills/game-director/references/tim-agent.md`. Dicoba di Claude Code sungguhan lewat `revisi`: satu tugas biasa, dua tugas bersamaan, dan tugas terputus yang harus diperbaiki di putaran kedua. Hasilnya di `docs/uji-percakapan.md`.
+
 ## "Selesai jika"
 
 Diperiksa 1 Januari 2027, menurut daftar di akhir prompt.
@@ -71,6 +73,7 @@ Tidak ada. Menunggu owner.
 
 ## Belum diuji
 
+- **Tim agent:** memakai Studio, Blender, dan alat suara yang asli lewat subagent, perintah selain `revisi`, `roblox-qa` yang dipanggil dengan lembar tugas, tugas yang gagal lalu dikembalikan, perbaikan lewat agent yang sama (`SendMessage`), dan tahap panjang sampai kuota habis.
 - **Alat suara:** pengunduhan penuh 8,4 GB dari nol di komputer lain, kartu grafis selain GTX 1060, dan suaranya di dalam game.
 - **Suara tokoh:** rekaman sungguhan yang diunggah, dan dua pemain dengan bahasa berbeda dalam satu kelompok.
 - Langkah B dan C (gambar konsep sampai rancangan lengkap), dan gerbang uji seram dengan penguji sungguhan.
@@ -84,6 +87,7 @@ Tidak ada. Menunggu owner.
 
 ## Keputusan
 
+- Semua perintah memakai pola subagent (owner, 1 Januari 2027). Aturannya ditulis sendiri, bukan memuat `superpowers:subagent-driven-development`, karena worktree-nya memutus Script Sync dan Studio hanya satu. Hanya director yang mengunggah, commit, dan berbicara dengan owner.
 - Semua tokoh terdengar lemas dan ketakutan, tidak pernah ceria, dan yang berbahasa Indonesia terdengar seperti orang Indonesia (owner, 1 Januari 2027).
 - Alat suaranya dibuat sendiri di atas audio.cpp, bukan memasang Mirli. Pemasang Mirli belum bertanda tangan, harus selalu menyala, dan belum punya model efek suaranya.
 - Satu pilihan bahasa untuk teks dan suara sekaligus (owner, 1 Januari 2027). Suara Indonesia harus rekaman, karena suara otomatis Roblox belum mendukungnya.

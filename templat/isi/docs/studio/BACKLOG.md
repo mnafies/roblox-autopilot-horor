@@ -13,7 +13,7 @@ Susunannya tetap, karena dibaca dashboard. Tugas dipindah antarbagian, bukan dis
 
 ## Sedang dikerjakan
 
-Paling banyak satu.
+Paling banyak tiga, tanpa alat atau berkas yang sama.
 
 ## Menunggu
 

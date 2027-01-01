@@ -4,7 +4,8 @@ Game horor Roblox (16 tahun ke atas) yang dibuat dengan plugin `roblox-autopilot
 
 ## Cara kerja
 
-- Semua pekerjaan game mengikuti skill `roblox-autopilot-horor:game-director`. Muat skill itu di awal sesi, lalu baca `docs/studio/STATUS.md`.
+- **Sesi utama** adalah director: muat skill `roblox-autopilot-horor:game-director` di awal sesi, lalu baca `docs/studio/STATUS.md`. Pekerjaannya dibagi ke subagent milik plugin.
+- **Subagent** tidak memuat skill itu. Kerjakan hanya lembar tugas yang diberikan, lalu lapor.
 - **Superpowers** hanya dipakai di langkah A perintah `ide` dan langkah Tanya milik `rombak`. Produksi mengikuti `game-director`, walaupun superpowers memuat aturannya sendiri di setiap sesi.
 - **Urutan yang menang** kalau aturan bertentangan: `batas-dan-rating`, dokumentasi resmi Roblox, aturan plugin, lalu skill pihak ketiga.
 

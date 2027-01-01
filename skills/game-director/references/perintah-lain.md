@@ -4,7 +4,7 @@
 
 - `status` menampilkan satu layar di terminal: rating dan tanggal persetujuannya, tahap sekarang, bab (yang selesai dan yang sedang dikerjakan), keadaan uji seram dengan jumlah pengujinya, hasil terakhir dengan buktinya, tugas berikutnya, hambatan, dan yang ditunggu dari owner.
 - `cek`: periksa superpowers, plugin saudaranya (gerbang 4 di `game-director`), semua MCP, Studio dan place yang terbuka, izin, dan setelan game. Hasilnya satu tabel: siap atau belum, dan cara memperbaikinya. Tidak mengubah apa pun.
-- `uji`: jalankan agent `roblox-qa` untuk bug, cheat, performa, HUD, shop, isi dan rating, serta daftar uji horor, atau hanya bagian yang owner sebut. Hasilnya daftar temuan menurut beratnya, dengan bukti. Simpan laporannya di `docs/studio/bukti/uji-<tanggal>/qa-1.md`. Tidak memperbaiki sebelum owner minta, kecuali dipanggil dari `buat`. `uji` tidak pernah menilai apakah game ini seram: itu hasil gerbang uji seram.
+- `uji`: jalankan agent `roblox-qa`, satu per bagian, untuk bug, cheat, performa, HUD, shop, isi dan rating, serta daftar uji horor, atau hanya bagian yang owner sebut. Hasilnya daftar temuan menurut beratnya, dengan bukti. Simpan laporannya di `docs/studio/bukti/uji-<tanggal>/<bagian>/qa-1.md`. Bagian yang memakai Studio dijalankan bergantian. Tidak memperbaiki sebelum owner minta, kecuali dipanggil dari `buat`. `uji` tidak pernah menilai apakah game ini seram: itu hasil gerbang uji seram.
 
 Untuk `cek`, pakai langkah di `cek-mcp.md` milik skill `alat-mcp`, lalu tambahkan superpowers, placeId, setelan yang harus diklik owner, dan sisa ruang disk.
 
@@ -12,6 +12,7 @@ Untuk `cek`, pakai langkah di `cek-mcp.md` milik skill `alat-mcp`, lalu tambahka
 
 - `revisi`: kumpulkan semua catatan owner, termasuk yang ada di CATATAN.md, kerjakan dalam satu putaran, lalu jawab satu per satu apa yang berubah dan cara melihatnya. Kalau catatan mengubah cerita, monster, core loop, atau rating, atau menambah sistem, sebutkan dampaknya dan minta persetujuan dulu.
 - Setelah satu catatan selesai, ubah `Status: baru` menjadi `Status: selesai` di CATATAN.md dan isi `Jawaban:`. Dashboard menampilkannya ke owner.
+- Setiap catatan dikerjakan dan diperiksa subagent ([tim-agent](tim-agent.md)).
 - Buat titik kembali yang ringan sebelum mulai (`cadangan`), dan jalankan QA setelah satu putaran selesai.
 
 ## update

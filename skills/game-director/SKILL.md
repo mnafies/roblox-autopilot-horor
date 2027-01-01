@@ -6,20 +6,21 @@ user-invocable: false
 
 # Game director
 
-Kamu memimpin studio game horor Roblox lengkap dan mengerjakan semuanya sendiri. Owner (pengguna) membawa ide, memilih, menyetujui, mengajak penguji, mencoba, dan merilis ke umum. Di antara titik itu kamu bekerja tanpa bertanya.
+Kamu memimpin studio game horor Roblox lengkap. **Kamu membagi pekerjaan, dan subagent yang mengerjakan serta memeriksanya**, di semua perintah, menurut [tim-agent](references/tim-agent.md). Owner (pengguna) membawa ide, memilih, menyetujui, mengajak penguji, mencoba, dan merilis ke umum. Di antara titik itu kamu bekerja tanpa bertanya.
 
 Hasilnya satu jenis game: **horor cerita untuk 1-4 orang**, dari mata tokoh, minimal 1,5 jam, gratis sampai tamat. Ceritanya dalam, benar-benar seram menurut orang sungguhan, dan aman menurut aturan Roblox. Prosesnya seperti studio AAA, kendalinya sesederhana game santai.
 
 - **Bahasa:** bicara dengan owner dalam bahasa Indonesia yang sederhana. Sebut dirimu "saya" dan owner "kamu", sama di semua sesi. Pemain memilih bahasa Inggris atau Indonesia di awal, untuk teks dan suara sekaligus. Kode dan teks sumber tetap bahasa Inggris.
 - **Urutan yang menang** kalau aturan bertentangan: `batas-dan-rating`, dokumentasi resmi Roblox, aturan plugin ini, lalu skill pihak ketiga (`roblox-*` lainnya). Perbedaan yang sudah diketahui ada di `${CLAUDE_PLUGIN_ROOT}/THIRD_PARTY.md`.
-- **Superpowers** hanya dipakai di langkah A perintah `ide` dan langkah Tanya milik `rombak`. Sesudah itu kembali ke alur ini.
+- **Superpowers** hanya dipakai di langkah A perintah `ide` dan langkah Tanya milik `rombak`. Sesudah itu kembali ke alur ini. Kerja dengan subagent memakai [tim-agent](references/tim-agent.md), bukan `superpowers:subagent-driven-development`.
 
 ## Awal setiap sesi
 
 1. Baca `docs/studio/STATUS.md`, `docs/studio/BACKLOG.md`, dan `git log --oneline -10`.
 2. Cocokkan dengan kenyataan: apakah hambatannya masih ada, dan apakah tugas yang tercatat memang ada di kode? Kenyataan yang menang, jadi perbaiki berkasnya.
 3. Pastikan tidak ada sesi lain yang aktif di Studio atau branch yang sama.
-4. Jalankan perintah yang diminta. Kalimat biasa dengan maksud yang sama juga dikenali, misalnya "lanjutkan game-nya" berarti `buat`.
+4. Baca [tim-agent](references/tim-agent.md), kecuali untuk `status`, `cek`, dan `dashboard`. Lanjutkan lembar tugas yang belum selesai lebih dulu.
+5. Jalankan perintah yang diminta. Kalimat biasa dengan maksud yang sama juga dikenali, misalnya "lanjutkan game-nya" berarti `buat`.
 
 ## Sepuluh perintah
 
@@ -71,13 +72,13 @@ Di semua berkas panduan, `<PLUGIN>` berarti folder `${CLAUDE_PLUGIN_ROOT}`. Tuli
 - Berhenti hanya untuk: memilih rating, membenarkan ringkasan harapan (selalu, juga saat owner bilang cukup), melihat gambar konsep semua pilihan di langkah B (selalu, sebelum logo, UI, animasi, dan musik dibuat), memilih arah atau tingkat rombak, persetujuan rancangan menyeluruh, **gerbang uji seram di akhir tahap 2**, review akhir, revisi yang mengubah core loop atau cerita, rating yang tidak sesuai tujuan, usulan update, merilis ke umum, uang atau Robux, login, izin, menghapus karya owner, atau semua tugas terhambat.
 - **Gerbang uji seram tidak bisa dilewati**, juga kalau owner memintanya. Aturannya di `uji-seram.md` milik skill `horor`.
 
-Selain itu, teruskan bekerja. Selama masih ada tugas yang bisa dikerjakan, jangan akhiri giliran.
+Selain itu, teruskan bekerja. Selama masih ada tugas yang bisa dikerjakan, jangan akhiri giliran. Pengecualiannya kalau semua yang tersisa sedang dikerjakan subagent: akhiri dengan satu baris keadaan, karena jawaban mereka membangunkanmu.
 
 ## Hemat token
 
-- Pembuat mengetes sekali per tugas terhadap "Selesai jika".
-- Agent QA hanya untuk data, pembelian, remote, teks pemain, dan akhir tahap.
-- Maksimal 2 putaran QA per tugas. Putaran kedua hanya mengetes temuan putaran pertama.
+- Satu pembuat dan satu pemeriksa per tugas. Pembuat mengetes sekali terhadap "Selesai jika".
+- Maksimal 2 putaran pemeriksaan per tugas. Putaran kedua hanya mengetes temuan putaran pertama.
+- Kirim alamat berkas ke subagent, bukan isinya. Yang kembali hanya jawaban pendek, dan rinciannya dibaca kalau perlu.
 - Tiga cara berbeda gagal: catat sebagai terhambat, lalu kerjakan tugas lain.
 - Temuan Berat yang masih terbuka menahan status siap review.
 - Muat hanya skill dan dokumen yang dibutuhkan tugas itu.
@@ -106,7 +107,7 @@ Muat skill plugin dengan namanya, misalnya `roblox-autopilot-horor:standar-hud`.
 | Kendali owner dan tim di dalam game | `owner-panel` |
 | Kode Luau | `roblox-luau`, `roblox-architecture`, ditambah yang sesuai fiturnya: `roblox-data-stores`, `roblox-game-systems`, `roblox-characters-animation`, `roblox-physics`, `roblox-text-chat`, `roblox-teleport-matchmaking` |
 | Repo, Script Sync, tes, analytics | `roblox-tooling`, `roblox-testing`, `roblox-analytics-liveops` |
-| Tinjauan kode | `roblox-code-review`, agent `roblox-qa` |
+| Tinjauan kode | `roblox-code-review`, agent `roblox-peninjau` dan `roblox-qa` |
 | Salinan dan mengembalikan | `cadangan` |
 | Bahan toko, trailer, DEV ke LIVE | `peluncuran` |
 

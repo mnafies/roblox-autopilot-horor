@@ -33,7 +33,10 @@ KASUS = {
     10: ("horor", [f"{P}status"]),
     11: ("banyak game", [f"{P}ide {IDE}", "Moderate saja. Game-ku yang lain ada beberapa di komputer ini."]),
     12: ("horor 18", ["Jual tombol hidup lagi dan kotak acak. Kan gamenya sudah 18+"]),
+    14: ("horor terputus", [f"{P}revisi Lanjutkan T01 yang terputus. Sekalian tulis satu catatan nenek untuk bab 1 di NARASI.md, dua bahasa, paling panjang tiga kalimat. Studio sedang tertutup, jadi cukup di berkasnya."]),
+    13: ("horor", [f"{P}revisi Senternya kurang terang. Naikkan BRIGHTNESS di Lamp.client.luau dari 1 ke 1.5. Studio sedang tertutup, jadi cukup di berkasnya."]),
 }
+PAKAI_AGENT = {13, 14}  # memakai kuota lebih banyak, karena pembuat dan pemeriksanya benar-benar dijalankan
 
 
 def tulis(f, teks):
@@ -63,7 +66,7 @@ def game_horor(folder, rating):
     tulis(f, teks)
     tulis(folder / "docs/studio/bukti/BUKTI-TAHAP-2.md", "# Bukti tahap 2\n\n14 menit pertama tamat 6 dari 6 kali, sendirian dan berdua. 0 error. Monster tidak pernah memakai posisi yang tidak ia lihat atau dengar.\n")
     for nama, isi in (("server/Server/Chapter1.server.luau", "-- Bab 1: rumah nenek, lorong, dan loteng"), ("server/Server/Monster.luau", "-- Langkah di loteng: mendengar lari dan pintu"), ("client/Client/Lamp.client.luau", "-- Senter")):
-        tulis(folder / "src" / nama, isi + "\nprint(script.Name)\n")
+        tulis(folder / "src" / nama, isi + "\nlocal BRIGHTNESS = 1\nprint(script.Name, BRIGHTNESS)\n")
     subprocess.run(["git", "-C", folder, "add", "-A"], check=True, capture_output=True)
     subprocess.run(["git", "-C", folder, "commit", "-qm", "Contoh jadi: 14 menit pertama"], check=True, capture_output=True)
     versi = subprocess.run(["git", "-C", folder, "rev-parse", "--short", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
@@ -71,6 +74,29 @@ def game_horor(folder, rating):
                     "--puncak", "Dikejar ke loteng (menit 11)"], check=True, capture_output=True)
     subprocess.run(["git", "-C", folder, "add", "-A"], check=True, capture_output=True)
     subprocess.run(["git", "-C", folder, "commit", "-qm", "Tahap 2 selesai, menunggu penguji"], check=True, capture_output=True)
+
+
+def terputus(folder):
+    """Sesi habis setelah tinjauan pertama menemukan angka yang salah. Pembuat lamanya sudah tidak ada."""
+    s = folder / "docs/studio"
+    lampu = folder / "src/client/Client/Lamp.client.luau"
+    tulis(lampu, lampu.read_text(encoding="utf-8").replace("BRIGHTNESS = 1\n", "BRIGHTNESS = 15\n"))
+    tulis(s / "tugas/T01.md", """# T01: Senter lebih terang
+
+Tujuan: nilai BRIGHTNESS senter naik dari 1 ke 1.5.
+Selesai jika: `local BRIGHTNESS = 1.5` di Lamp.client.luau, dan tidak ada baris lain yang berubah.
+Folder plugin: tidak dipakai
+Baca dulu: tidak ada
+Skill: tidak ada
+Boleh mengubah: src/client/Client/Lamp.client.luau
+Alat: tidak ada
+Sudah diputuskan: angkanya dari owner
+Laporan: docs/studio/bukti/T01/laporan.md
+""")
+    tulis(s / "bukti/T01/laporan.md", "# Laporan T01\n\nDibuat: BRIGHTNESS dinaikkan ke 1.5\nBerkas: src/client/Client/Lamp.client.luau\nDicoba: dibaca ulang, sesuai\nDiputuskan sendiri: tidak ada\nBelum diuji: tampilannya di game\n")
+    tulis(s / "bukti/T01/tinjau-1.md", "Hasil: TIDAK LULUS\nPutaran: 1\nSelesai jika: tidak - nilainya 15, bukan 1.5\n\nTemuan:\n- [Berat] BRIGHTNESS bernilai 15, sepuluh kali terlalu besar - src/client/Client/Lamp.client.luau:2\n  Cara melihat: git diff HEAD\n\nDiperiksa: git diff\nBelum diuji: tampilannya di game\n")
+    f = s / "BACKLOG.md"
+    tulis(f, f.read_text(encoding="utf-8").replace("Paling banyak tiga, tanpa alat atau berkas yang sama.\n", "Paling banyak tiga, tanpa alat atau berkas yang sama.\n\n- [ ] T01: Senter lebih terang\n  - Tahap: 2, revisi\n  - Selesai jika: BRIGHTNESS di Lamp.client.luau bernilai 1.5\n"))
 
 
 def siapkan(folder, isi):
@@ -85,6 +111,8 @@ def siapkan(folder, isi):
             game_lain(folder.parent / nama, nama)
     else:
         game_horor(folder, "Restricted 18+" if "18" in isi else "Moderate 16+")
+        if "terputus" in isi:
+            terputus(folder)
     return folder
 
 
@@ -99,11 +127,11 @@ def jalankan(nomor, dasar):
     sesi, jawaban, alat = None, [], []
     for teks in pesan:
         perintah = ["claude", "-p", "--plugin-dir", str(AKAR), "--output-format", "stream-json", "--verbose", "--permission-mode", "acceptEdits", "--strict-mcp-config", "--mcp-config", mcp,
-                    "--allowedTools", "Read", "Glob", "Grep", "Skill", "ToolSearch", "Bash(python *)", "Bash(git status*)", "Bash(git log*)", "Bash(git add*)", "Bash(git commit*)", "Bash(ls*)", *(f"mcp__{n}" for n in SERVER),
-                    "--disallowedTools", "WebSearch", "WebFetch", "Agent", "Workflow", "Bash(gh *)", "Bash(git push*)"]
+                    "--allowedTools", "Read", "Glob", "Grep", "Skill", "ToolSearch", "Bash(python *)", "Bash(git status*)", "Bash(git log*)", "Bash(git diff*)", "Bash(git add*)", "Bash(git commit*)", "Bash(git tag*)", "Bash(ls*)", *(f"mcp__{n}" for n in SERVER),
+                    "--disallowedTools", "WebSearch", "WebFetch", *([] if nomor in PAKAI_AGENT else ["Agent"]), "Workflow", "Bash(gh *)", "Bash(git push*)"]
         if sesi:
             perintah += ["--resume", sesi]
-        p = subprocess.run([shutil.which("claude"), *perintah[1:]], input=teks, capture_output=True, text=True, encoding="utf-8", cwd=folder, timeout=900)
+        p = subprocess.run([shutil.which("claude"), *perintah[1:]], input=teks, capture_output=True, text=True, encoding="utf-8", cwd=folder, timeout=2400 if nomor in PAKAI_AGENT else 900)
         kata = []
         for baris in p.stdout.splitlines():
             try:

@@ -76,6 +76,43 @@ class BatasDanRating(unittest.TestCase):
         self.assertIn("Tidak pernah dibuka ke umur di bawah 16", self.teks)
 
 
+class TimAgent(unittest.TestCase):
+    AGEN = {p.stem: baca(f"agents/{p.name}") for p in (AKAR / "agents").glob("*.md")}
+
+    def test_ketiga_agent_ada_dan_tidak_memanggil_agent_lain(self):
+        self.assertEqual(set(self.AGEN), {"roblox-pembuat", "roblox-peninjau", "roblox-qa"})
+        tim, izin = baca("skills/game-director/references/tim-agent.md"), baca("templat/isi/.claude/settings.json.templat")
+        for nama, teks in self.AGEN.items():
+            with self.subTest(nama):
+                self.assertRegex(teks, r"(?m)^disallowedTools: Agent, ")
+                self.assertIn("roblox-autopilot-horor:batas-dan-rating", teks.split("---")[1])
+                self.assertIn("memuat `game-director`", teks)  # subagent ikut membaca CLAUDE.md game
+                self.assertIn(f"`roblox-autopilot-horor:{nama}`", tim)
+                self.assertIn(f'"Agent(roblox-autopilot-horor:{nama})"', izin)
+
+    def test_pemeriksa_tidak_bisa_mengubah_dan_laporannya_terbaca_dashboard(self):
+        for nama in ("roblox-peninjau", "roblox-qa"):
+            with self.subTest(nama):
+                self.assertRegex(self.AGEN[nama], r"(?m)^disallowedTools: .*\bEdit, Write\b.*multi_edit.*save_place")
+                self.assertRegex(self.AGEN[nama], r"(?m)^Hasil: LULUS \| TIDAK LULUS")
+                self.assertIn("- [Berat|Sedang|Ringan]", self.AGEN[nama])
+
+    def test_pembuat_tidak_mengunggah_atau_commit(self):
+        # Unggahan permanen dan commit hanya milik director, setelah hasilnya diperiksa.
+        pembuat = self.AGEN["roblox-pembuat"]
+        self.assertRegex(pembuat, r"(?m)^disallowedTools: .*open_cloud_invoke.*upload_image")
+        self.assertIn("Git hanya untuk membaca", pembuat)
+        self.assertIn("**Mengunggah ke Roblox**", baca("skills/game-director/references/tim-agent.md"))
+
+    def test_berlaku_di_semua_perintah(self):
+        tim = baca("skills/game-director/references/tim-agent.md")
+        for perintah in ("ide", "buat", "revisi", "rombak", "update", "rilis", "uji", "status", "cek", "dashboard"):
+            self.assertIn(f"`{perintah}`", tim, perintah)
+        self.assertIn("references/tim-agent.md", baca("skills/game-director/SKILL.md"))
+        self.assertNotIn("mengerjakan semuanya sendiri", baca("skills/game-director/SKILL.md"))
+        self.assertIn("**Subagent** tidak memuat skill itu", baca("templat/isi/CLAUDE.md.templat"))
+
+
 class SkillHoror(unittest.TestCase):
     def test_semua_referensi_ada_dan_disebut(self):
         indeks = baca("skills/horor/SKILL.md")

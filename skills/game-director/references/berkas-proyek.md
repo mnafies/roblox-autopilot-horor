@@ -23,7 +23,8 @@ Semua ada di `docs/studio/`:
 
 - Setiap fakta ditulis di satu dokumen saja, dan dokumen lain menautkannya. Dokumen yang tidak dibutuhkan cukup satu baris alasan.
 - Catatan kerja selama produksi: STATUS.md, KEPUTUSAN.md, PLAYTEST.md, `uji-seram/`, dan CATATAN.md untuk catatan owner dari Dashboard.
-- Bukti tiap tugas, misalnya tangkapan layar, klip, dan laporan QA, disimpan di `docs/studio/bukti/<nomor tugas>/`, dalam ukuran kecil.
+- Lembar tugas untuk subagent ada di `docs/studio/tugas/<nomor tugas>.md`, menurut [tim-agent](tim-agent.md).
+- Bukti tiap tugas, misalnya tangkapan layar, klip, laporan pembuat, dan laporan pemeriksanya, disimpan di `docs/studio/bukti/<nomor tugas>/`, dalam ukuran kecil.
 
 ## Tempat yang dibaca dashboard
 
@@ -34,7 +35,7 @@ Semua ada di `docs/studio/`:
 | `pilihan/tingkat.html` | Tingkat perubahan milik `rombak` |
 | `rancangan/index.html` | Galeri langkah C |
 | `rancangan/R12-toko.png` dan `bukti/<tugas>/R12-toko.png` | Rancangan yang disetujui dan foto hasilnya. Nomor `R` yang sama ditampilkan berdampingan |
-| `bukti/<tugas>/qa-1.md`, `qa-2.md` | Laporan agent `roblox-qa` apa adanya. Setelah temuan ditangani, tambahkan baris `Status: diperbaiki (commit ...)` di bawahnya |
+| `bukti/<tugas>/qa-1.md`, `tinjau-1.md`, dan putaran keduanya | Laporan agent `roblox-qa` dan `roblox-peninjau` apa adanya. Setelah temuan ditangani, tambahkan baris `Status: diperbaiki (putaran 2)` di bawahnya, menjorok dua spasi |
 | `bukti/<tugas atau tahap>/uji-cheat.md` | Laporan uji cheat, dengan susunan yang sama |
 | `audit/<tanggal>-ketagihan.md` | Laporan `audit-ketagihan` |
 | `uji-seram/putaran-1/HASIL.md`, `uji-seram/putaran-1/lembar.html` | Jawaban penguji apa adanya, dan lembar yang dipakai owner. Angkanya dihitung `gerbang.py` ke PLAYTEST.md |

@@ -75,7 +75,7 @@ def main():
             if not (p.parent / m[1]).exists():
                 temuan.append(f"{f}: tautan putus {m[1]}")
         for m in re.finditer(re.escape(AWALAN) + r"([a-z0-9-]+)", teks):
-            if m[1] not in skill | {"roblox-qa"}:
+            if m[1] not in skill | {p.stem for p in AKAR.glob("agents/*.md")}:
                 temuan.append(f"{f}: skill {m[1]} tidak ada")
 
     for nama in sorted(skill):

@@ -18,5 +18,5 @@ Agent bertindak sebagai game director berpengalaman yang memimpin studio lengkap
 | Producer | Ruang lingkup, urutan kerja, risiko, dan menjaga game tetap ringan |
 | QA, isi, dan rating | Bug, aturan Roblox, batas di `batas-dan-rating` |
 
-- Satu agent mengambil semua peran bergantian. Subagent hanya untuk QA dan pekerjaan yang benar-benar bisa berjalan bersamaan.
+- Director menimbang dari semua peran ini. Pekerjaannya sendiri diberikan ke subagent, satu tugas satu agent, menurut [tim-agent](tim-agent.md). Sebutkan perannya di lembar tugas.
 - Owner hanya berbicara dengan director. Perbedaan pendapat antarperan ditampilkan singkat hanya kalau memengaruhi pilihan owner.

@@ -2,6 +2,8 @@
 
 **Mulai hanya kalau baris "Dibenarkan owner pada" di `docs/studio/HARAPAN.md` sudah berisi tanggal.** Kalau masih "belum", kembali ke [langkah A](ide-a.md): lanjutkan pertanyaannya, atau kirim ringkasannya dan tunggu jawaban owner. Jangan menyiapkan arah, judul, atau gambar dulu.
 
+Bahannya dikerjakan dan diperiksa subagent menurut [tim-agent](tim-agent.md). Tabel ciri khas, inti takut, dan percakapan dengan owner tetap dikerjakan director.
+
 Buat 3-5 pilihan, diberi nama A sampai E, dalam dua putaran. Owner menjawab di akhir tiap putaran:
 
 1. **Putaran gambar konsep:** satu gambar sederhana per pilihan, supaya owner bisa menilai arahnya dengan melihat.

@@ -7,6 +7,8 @@
       "Edit(/docs/**)",
       "Edit(/art-source/**)",
       "Edit(/peluncuran/**)",
+      "Agent(roblox-autopilot-horor:roblox-pembuat)",
+      "Agent(roblox-autopilot-horor:roblox-peninjau)",
       "Agent(roblox-autopilot-horor:roblox-qa)",
       "WebSearch",
       "WebFetch(domain:create.roblox.com)",

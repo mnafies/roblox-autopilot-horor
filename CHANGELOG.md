@@ -2,6 +2,24 @@
 
 Versi terbaru di atas. Yang ditulis hanya yang terasa oleh pemakai plugin.
 
+## 0.4.0 (1 Januari 2027)
+
+**Semua pekerjaan dibagi ke tim agent**
+
+- Di `ide`, `buat`, `revisi`, `rombak`, `update`, `rilis`, dan `uji`, sesi utama menjadi director. Setiap tugas dikerjakan satu agent baru, lalu diperiksa agent lain.
+- Dua agent baru: `roblox-pembuat` dan `roblox-peninjau`, di samping `roblox-qa`.
+- Setiap tugas punya lembar tugas di `docs/studio/tugas/`, jadi pekerjaan yang terputus bisa dilanjutkan.
+- Paling banyak tiga pembuat bekerja bersamaan, dan hanya satu yang memakai Studio.
+- Pertanyaan, persetujuan, dan gerbang uji seram tetap langsung antara kamu dan director.
+- Kuota Claude yang terpakai lebih banyak dari sebelumnya.
+
+Game yang sudah ada: tambahkan dua baris ini ke daftar `allow` di `.claude/settings.json`, supaya agent tidak bertanya setiap kali membagi tugas:
+
+```text
+"Agent(roblox-autopilot-horor:roblox-pembuat)",
+"Agent(roblox-autopilot-horor:roblox-peninjau)",
+```
+
 ## 0.3.2 (1 Januari 2027)
 
 - Ucapan yang terlalu cepat untuk orang lemas ditandai sendiri. Batasnya dari suara yang sudah dinilai owner.

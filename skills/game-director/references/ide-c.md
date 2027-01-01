@@ -1,6 +1,6 @@
 # Langkah C: rancangan menyeluruh (persetujuan 2)
 
-Kembangkan pilihan owner menjadi dokumen lengkap dan satu galeri visual di `docs/studio/rancangan/index.html`, yang dibuka lewat dashboard. Beri tiap layar dan area nomor, misalnya `R12-toko.png`, supaya hasilnya nanti bisa dibandingkan berdampingan. Galeri ini melanjutkan berkas sumber dari langkah B dengan alat pemilik yang sama, sesuai rantai kerja di skill `alat-mcp`. Isinya:
+Kembangkan pilihan owner menjadi dokumen lengkap dan satu galeri visual di `docs/studio/rancangan/index.html`, yang dibuka lewat dashboard. Beri tiap layar dan area nomor, misalnya `R12-toko.png`, supaya hasilnya nanti bisa dibandingkan berdampingan. Galeri ini melanjutkan berkas sumber dari langkah B dengan alat pemilik yang sama, sesuai rantai kerja di skill `alat-mcp`. Tiap bagian dikerjakan dan diperiksa subagent menurut [tim-agent](tim-agent.md). Isinya:
 
 - **UI:** semua layar yang bisa diklik, termasuk keadaan kosong, terkunci, tidak cukup uang, dan selesai, dalam ukuran HP dan desktop. Termasuk layar pilih bahasa, layar pilihan nyaman, teks ucapan dengan arah suara, dan layar akhir bab. Sertakan warna, huruf, tombol, dan ikon. HUD ditampilkan untuk sentuhan, keyboard, dan gamepad, dalam gaya Simple, Normal, dan Detailed.
 - **Aset:** gambar konsep untuk setiap aset di daftar aset, dikelompokkan per jenis, dengan avatar R15 sebagai pembanding ukuran. Tandai mana yang gratis, didapat dengan bermain, dan berbayar.

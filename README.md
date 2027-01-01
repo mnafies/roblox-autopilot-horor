@@ -2,7 +2,7 @@
 
 Plugin Claude Code khusus untuk membuat **game horor Roblox**, dari ide mentah sampai siap kamu review, lengkap dengan bahan peluncurannya. Kamu membawa ide, memilih, menyetujui, mencoba, dan merilis ke umum. Sisanya dikerjakan agent.
 
-> **Status: versi 0.3.2, siap dicoba untuk game horor pertama.** Aturan, alur kerja, dashboard, dan modul horornya sudah jadi dan diuji di komputer ini. Yang belum pernah dicoba dengan pemain dan server sungguhan ditulis jujur di [STATUS.md](STATUS.md), bagian "Belum diuji".
+> **Status: versi 0.4.0, siap dicoba untuk game horor pertama.** Aturan, alur kerja, dashboard, dan modul horornya sudah jadi dan diuji di komputer ini. Yang belum pernah dicoba dengan pemain dan server sungguhan ditulis jujur di [STATUS.md](STATUS.md), bagian "Belum diuji".
 
 Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). Plugin ini berdiri sendiri, dan tidak membaca game atau plugin lain.
 
@@ -10,6 +10,7 @@ Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). P
 | --- | --- |
 | Cerita 5-6 bab, sendirian atau sampai 4 orang | Satu lobby kecil, lalu satu server untuk tiap kelompok |
 | Gerbang uji seram | Produksi **berhenti** setelah bab pertama. Lanjut hanya kalau orang yang belum tahu gamenya benar-benar takut. Kamu yang mengajak mereka, agent yang menghitung |
+| Tim agent | Satu director membagi pekerjaan. Setiap tugas dibuat satu agent, lalu diperiksa agent lain yang tidak ikut membuatnya |
 | Monster yang jujur | Tidak pernah tahu tempat pemain yang tidak ia lihat atau dengar, dan selalu memberi tanda sebelum menyerang |
 | Pilihan nyaman | Kejutan, kedip, guncangan, dan teks bisa diatur sebelum mulai |
 | Dua bahasa | Pemain memilih Inggris atau Indonesia di awal. Teks dan suara tokoh ikut pilihan itu |
@@ -112,7 +113,7 @@ Urutan biasa: `cek`, `ide`, `buat`, `revisi`, `rilis`, `update`.
 | Selama `rombak` | Memilih seberapa besar perubahannya |
 | Kapan saja | Login, izin, uang atau Robux, merilis ke umum, dan menghapus karyamu |
 
-Di luar itu agent bekerja sendiri. Agent tidak pernah merilis ke umum, memakai Robux, atau memposting.
+Di luar itu agent bekerja sendiri. Hanya director yang bertanya kepadamu, dan agent lain bekerja di latar. Agent tidak pernah merilis ke umum, memakai Robux, atau memposting.
 
 ## Mencoba dari HP saat kamu pergi
 
@@ -126,7 +127,7 @@ Sebelum pergi, hanya di Windows:
 
 ## Model dan effort yang disarankan
 
-Titik mulai, belum diukur di proyek nyata.
+Titik mulai, belum diukur di proyek nyata. Cara kerja dengan tim agent memakai kuota lebih banyak daripada satu agent, karena setiap tugas juga diperiksa.
 
 | Pekerjaan | Model | Effort |
 | --- | --- | --- |

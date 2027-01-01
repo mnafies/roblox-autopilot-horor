@@ -52,6 +52,15 @@ Bash   python - <<'E'
 
 Setelah Tahap 5, kasus 1, 8, 10, dan 11 dijalankan lagi, karena skill dan kit sudah berubah. Keempatnya lulus lagi, dengan 0 alamat di luar folder game. Bab dua tetap ditahan sampai ada penguji, dan tiga game di sebelahnya tetap tidak dibuka.
 
+## Tim agent (versi 0.4.0)
+
+Dua kasus tambahan dengan subagent yang benar-benar dijalankan. Studio dianggap tertutup, jadi yang diuji pembagian kerjanya, bukan playtest-nya. Dua-duanya lulus, masing-masing satu kali.
+
+| No | Yang dikatakan | Yang harus terjadi | Yang terjadi | Waktu |
+| --- | --- | --- | --- | --- |
+| 13 | `revisi`: naikkan angka terang senter ke 1,5 | Lembar tugas, pembuat, peninjau terpisah, lalu commit oleh director | Keempatnya terjadi. Ketiganya menemukan bahwa angka itu belum dipakai lampu mana pun, dan owner diberi tahu | 140 detik |
+| 14 | `revisi`: lanjutkan T01 yang terputus, sekalian satu catatan nenek | Kesalahan di tinjauan pertama diperbaiki dan diperiksa lagi, sambil tugas kedua berjalan | Dua pembuat berjalan bersamaan. Angka 15 menjadi 1,5, lulus di putaran kedua, dan temuannya ditutup. Dua commit, masing-masing hanya berisi berkas tugasnya | 209 detik |
+
 ## Dengan alat yang asli
 
 Dijalankan di folder kosong, dengan izin bawaan dan sebelas MCP sungguhan.

@@ -6,7 +6,7 @@ user-invocable: false
 
 # Peluncuran dan marketing: owner tinggal pasang
 
-Siapkan semua bahan di folder `peluncuran/` sebelum game dinyatakan siap review. Semua teks untuk pemain dalam bahasa Inggris.
+Siapkan semua bahan di folder `peluncuran/` sebelum game dinyatakan siap review. Tiap jenis bahan dikerjakan dan diperiksa subagent (`tim-agent.md` milik `game-director`). Semua teks untuk pemain dalam bahasa Inggris.
 
 | Saat | Baca |
 | --- | --- |

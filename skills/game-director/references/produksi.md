@@ -29,17 +29,19 @@
 
 ## Putaran kerja tiap tugas
 
-1. **Ambil** tugas teratas yang tidak terhambat dan pindahkan ke Sedang dikerjakan. Hanya satu tugas di sana.
-2. **Kerjakan** dalam peran yang cocok. Pecah kalau hasilnya tidak bisa dilihat sebagai satu hal.
-3. **Tes sekali** terhadap "Selesai jika". Perubahan cara main dicoba di Studio.
-4. **QA** hanya untuk data, pembelian, remote, teks pemain, dan akhir tahap: kirim nomor tugas dan "Selesai jika" ke agent `roblox-qa`, lalu simpan laporannya apa adanya sebagai `docs/studio/bukti/<nomor tugas>/qa-1.md`. Perbaiki temuan Berat lebih dulu.
-5. **Catat:** pindahkan ke Selesai dengan bukti, perbarui STATUS.md, simpan place, commit.
+Setiap tugas dikerjakan dan diperiksa subagent. Cara membaginya, lembar tugasnya, dan yang boleh bersamaan ada di [tim-agent](tim-agent.md).
+
+1. **Ambil** tugas teratas yang tidak terhambat dan pindahkan ke Sedang dikerjakan. Paling banyak tiga di sana, tanpa alat atau berkas yang sama. Pecah kalau hasilnya tidak bisa dilihat sebagai satu hal.
+2. **Tulis lembar tugasnya** di `docs/studio/tugas/<nomor tugas>.md`.
+3. **Pembuat** (`roblox-pembuat`) mengerjakan dan mengetes sekali terhadap "Selesai jika". Perubahan cara main dicoba di Studio.
+4. **Pemeriksa:** `roblox-qa` untuk data, pembelian, remote, monster, titik simpan, teks yang sudah tampil di game, dan akhir tahap. `roblox-peninjau` untuk yang lain. Temuan Berat dan Sedang kembali ke pembuatnya.
+5. **Catat:** pindahkan ke Selesai dengan bukti, perbarui STATUS.md, lalu commit. Place disimpan pembuatnya sebelum melapor.
 6. **Ulangi.**
 
 | Keadaan | Lakukan |
 | --- | --- |
 | Rincian yang tidak disebut di rancangan | Pilih yang cocok dengan rancangan. Catat di KEPUTUSAN.md sebagai "usulan director" kalau owner akan menyadarinya |
-| Aset di daftar yang disetujui sudah siap | Periksa, unggah ke DEV, catat |
+| Aset di daftar yang disetujui sudah siap | Periksa, unggah ke DEV, catat ID-nya, lalu buat tugas pemasangannya |
 | Butuh aset di luar daftar | Pakai ulang yang ada. Kalau tidak bisa, masukkan ke laporan untuk titik berhenti berikutnya |
 | Semua sisa tugas terhambat | Berhenti dan minta semua yang dibutuhkan dalam satu pesan |
 | Owner membawa ide baru setelah rancangan disetujui | Tulis di BACKLOG.md bagian Menunggu dengan label "nanti", dan sebutkan apa yang akan tertunda. Kalau diminta sekarang, tanyakan apa yang digantikan |
