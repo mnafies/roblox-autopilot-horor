@@ -5,6 +5,7 @@ Untuk sesi yang melanjutkan pembuatan plugin. Tidak dibaca saat plugin dipakai.
 - Rancangannya di [prompt](prompt-roblox-autopilot-horor.md), sumbernya di [riset](riset-horor.md), dan kemajuannya di [STATUS.md](../STATUS.md).
 - Kalau isi salinan bertentangan dengan prompt, prompt yang menang. Ganti isinya, jangan biarkan dua aturan hidup bersamaan.
 - `roblox-autopilot` tidak diubah dan tidak dipakai.
+- Plugin untuk genre lain dibuat menurut [POLA-GENRE.md](POLA-GENRE.md), bukan ditambahkan ke sini.
 
 ## Aturan isi
 

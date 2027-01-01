@@ -2,7 +2,17 @@
 
 Plugin Claude Code khusus untuk membuat **game horor Roblox**, dari ide mentah sampai siap kamu review, lengkap dengan bahan peluncurannya. Kamu membawa ide, memilih, menyetujui, mencoba, dan publish. Sisanya dikerjakan agent.
 
-> **Status: versi 0.1.0, belum siap dipakai.** Plugin ini berdiri sendiri. Isinya disalin dari `roblox-autopilot` 0.6.1 dan **masih memakai aturan game anak**. Aturan horornya dikerjakan menurut [promptnya](docs/prompt-roblox-autopilot-horor.md). Kemajuannya di [STATUS.md](STATUS.md).
+> **Status: versi 0.1.0, siap dicoba untuk game horor pertama.** Aturan, alur kerja, dashboard, dan modul horornya sudah jadi dan diuji di komputer ini. Yang belum pernah dicoba dengan pemain dan server sungguhan ditulis jujur di [STATUS.md](STATUS.md), bagian "Belum diuji".
+
+Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). Plugin ini berdiri sendiri, dan tidak membaca game atau plugin lain.
+
+| Yang membedakannya | Artinya untuk kamu |
+| --- | --- |
+| Cerita 5-6 bab, sendirian atau sampai 4 orang | Satu lobby kecil, lalu satu server untuk tiap kelompok |
+| Gerbang uji seram | Produksi **berhenti** setelah bab pertama. Lanjut hanya kalau orang yang belum tahu gamenya benar-benar takut. Kamu yang mengajak mereka, agent yang menghitung |
+| Monster yang jujur | Tidak pernah tahu tempat pemain yang tidak ia lihat atau dengar, dan selalu memberi tanda sebelum menyerang |
+| Pilihan nyaman | Kejutan, kedip, guncangan, dan teks bisa diatur sebelum mulai |
+| Batas belanja | Tidak ada shop di dalam cerita, tidak ada judi, dan tidak ada diskon palsu |
 
 ## Yang harus ada dulu
 
@@ -18,12 +28,20 @@ Plugin Claude Code khusus untuk membuat **game horor Roblox**, dari ide mentah s
 
 ## Pasang, perbarui, copot
 
-Pasang di semua folder:
+Buat satu folder kosong untuk game horormu, dan buka terminal di sana. Salin dua baris ini:
 
 ```text
-claude plugin marketplace add mnafies/roblox-autopilot-horor
-claude plugin install roblox-autopilot-horor@roblox-autopilot-horor
+claude plugin marketplace add mnafies/roblox-autopilot-horor --scope local
+claude plugin install roblox-autopilot-horor@roblox-autopilot-horor --scope local
 ```
+
+Plugin hanya aktif di folder itu. Lalu:
+
+1. Ketik `claude` di folder itu, dan setujui pertanyaan apakah foldernya kamu percaya. Sebelum disetujui, Claude Code mengabaikan daftar izinnya.
+2. Ketik `/roblox-autopilot-horor:cek`. Agent memeriksa alat yang kurang, dan menyebutkan cara memasangnya.
+3. Ketik `/roblox-autopilot-horor:ide`, lalu ceritakan idemu dengan bahasa biasa.
+
+Kalau `roblox-autopilot` juga aktif di folder yang sama, `cek` dan `ide` meminta salah satunya dimatikan. Satu folder hanya untuk satu game.
 
 **Sekali saja setelah memasang**, izinkan agent membaca berkas panduan plugin, supaya tidak bertanya terus. Di dalam Claude Code ketik `/permissions`, pilih Allow, lalu tambahkan aturan ini di setelan pengguna:
 
@@ -31,16 +49,7 @@ claude plugin install roblox-autopilot-horor@roblox-autopilot-horor
 Read(~/.claude/plugins/cache/roblox-autopilot-horor/**)
 ```
 
-Selama masih diuji, pasang hanya di satu folder. Buka terminal di folder itu, lalu jalankan:
-
-```text
-claude plugin marketplace add mnafies/roblox-autopilot-horor --scope local
-claude plugin install roblox-autopilot-horor@roblox-autopilot-horor --scope local
-```
-
 Jangan memakai `--scope project`. Cara itu membuat `.claude/settings.json` lebih dulu, sehingga daftar izin dari templat game tidak terpasang dan agent bertanya terus.
-
-Buka `claude` di folder itu dan setujui pertanyaan apakah foldernya kamu percaya. Sebelum disetujui, Claude Code mengabaikan daftar izinnya.
 
 Perbarui, lalu buka sesi baru:
 
@@ -49,20 +58,13 @@ claude plugin marketplace update roblox-autopilot-horor
 claude plugin update roblox-autopilot-horor@roblox-autopilot-horor
 ```
 
-Copot:
-
-```text
-claude plugin uninstall roblox-autopilot-horor@roblox-autopilot-horor
-claude plugin marketplace remove roblox-autopilot-horor
-```
-
-Kalau dipasang di satu folder saja, buka terminal di folder itu dan cukup jalankan ini:
+Copot, dari terminal di folder itu:
 
 ```text
 claude plugin uninstall roblox-autopilot-horor@roblox-autopilot-horor --scope local
 ```
 
-**Hati-hati:** `marketplace remove` mencopot plugin dari semua folder, walaupun diberi `--scope local`. Jalankan hanya kalau plugin tidak dipakai lagi di folder mana pun.
+**Hati-hati:** `claude plugin marketplace remove roblox-autopilot-horor` mencopot plugin dari semua folder, walaupun diberi `--scope local`. Jalankan hanya kalau plugin tidak dipakai lagi di folder mana pun.
 
 Daftar game dan dashboard ada di folder `.roblox-autopilot-horor` milik pengguna, dan tidak ikut tercopot. Matikan dashboard dulu kalau mau menghapusnya.
 
@@ -101,8 +103,9 @@ Urutan biasa: `cek`, `ide`, `buat`, `revisi`, `rilis`, `update`.
 | --- | --- |
 | Awal `ide` | Menjawab pertanyaan satu per satu, lalu membenarkan ringkasan harapanmu |
 | Setelah itu | Melihat satu gambar konsep per pilihan, lalu menyebut mana yang diteruskan atau diubah |
-| **Persetujuan 1** | Memilih satu pilihan game yang sudah lengkap dengan logo, UI, animasi, dan musik, serta alur bermainnya: langsung main, atau lewat lobby dan room |
+| **Persetujuan 1** | Memilih satu pilihan game yang sudah lengkap dengan logo, UI, animasi, dan musik, serta ringkasan bab dan alur bermainnya |
 | **Persetujuan 2** | Menyetujui rancangan menyeluruh, termasuk semua UI dan aset |
+| **Gerbang uji seram** | Mengajak beberapa orang yang belum tahu gamenya bermain bab pertama, lalu menyerahkan lembar isiannya. Di sini produksi berhenti dan menunggumu |
 | **Persetujuan 3** | Mencoba game jadi di HP dan PC |
 | Selama `rombak` | Memilih seberapa besar perubahannya |
 | Kapan saja | Login, izin, uang atau Robux, publish, dan menghapus karyamu |
@@ -170,6 +173,8 @@ FilmCraft hanya menjawab kalau aplikasinya terbuka dengan akses kontrol untuk ag
 ## Untuk yang mengembangkan plugin ini
 
 - Cara membangun: [docs/MEMBANGUN.md](docs/MEMBANGUN.md). Yang belum selesai: [STATUS.md](STATUS.md).
-- Rancangan dan risetnya: [prompt](docs/prompt-roblox-autopilot-horor.md) dan [riset](docs/riset-horor.md).
+- Rancangan dan risetnya: [prompt](docs/prompt-roblox-autopilot-horor.md) dan [riset](docs/riset-horor.md). Perubahannya: [CHANGELOG.md](CHANGELOG.md).
+- Kit dasar, modul horor, dan lobby: [kit/SPEK.md](kit/SPEK.md) dan [kit/LOBBY.md](kit/LOBBY.md).
+- Membuat plugin untuk genre lain: [docs/POLA-GENRE.md](docs/POLA-GENRE.md).
 - Bahan dari luar dan lisensinya: [THIRD_PARTY.md](THIRD_PARTY.md).
 - Sebelum push: `python tests/cek_isi.py`, `python -m unittest discover tests`, dan `claude plugin validate --strict .`. Setelah mengubah dashboard, jalankan juga `tests/peramban.cjs`.

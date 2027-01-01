@@ -1,0 +1,30 @@
+# Perubahan
+
+Versi terbaru di atas. Yang ditulis hanya yang terasa oleh pemakai plugin.
+
+## 0.1.0 (1 Januari 2027)
+
+Versi pertama. Isinya disalin sekali dari `roblox-autopilot` 0.6.1, lalu aturan game anaknya diganti dengan aturan horor. Sejak itu keduanya tidak tersambung.
+
+**Cara kerja**
+
+- Hanya untuk horor dengan umur 16+ atau 18+. Permintaan game anak, atau membuka game ke umur di bawah 16, ditolak dengan penjelasan satu kalimat.
+- Skill baru `horor` berisi cerita dan bab, ritme takut, monster, kejar dan mati, teka-teki, main bersama, suara, cahaya, kamera, dan pilihan nyaman.
+- **Gerbang uji seram.** Setelah bab pertama, produksi berhenti sampai orang sungguhan mencobanya. Lembar isiannya bisa dicetak, batas lulusnya dikunci sebelum uji, dan agent tidak boleh mengisi atau menebak jawaban.
+- `batas-dan-rating` menggantikan aturan umur anak. Semua batas belanja lama tetap berlaku, termasuk untuk 18+.
+- Rubrik audit memakai ukuran game cerita: lanjut ke bab berikutnya, tamat, dan alasan kembali.
+
+**Kit 1.4.0**
+
+- Modul horor: bab dan titik simpan, monster dengan penglihatan dan pendengaran, sutradara tekanan, sembunyi, senter, umpan, jatuh dan ditolong, kejutan, kamera dari mata tokoh, teks suara, dan layar pilihan nyaman.
+- Lobby untuk kelompok 1-4 orang, pindah ke server cerita, dan layar akhir bab. Lihat `kit/LOBBY.md`.
+- Gerakan R15 dari Blender, dengan skrip yang terbukti sama di Studio.
+- Tema gelap sebagai awal, dan tombol sentuh yang tidak saling menutupi di HP kecil.
+- Ruang uji kecil di `kit/uji/horor`, dengan pemain tiruan.
+
+**Dashboard**
+
+- Berjalan di alamatnya sendiri, `http://localhost:7980`.
+- Menampilkan rating, bab, dan tiap putaran uji seram.
+
+Yang belum terbukti dengan pemain, server, atau HP sungguhan ada di [STATUS.md](STATUS.md), bagian "Belum diuji".
