@@ -2,6 +2,12 @@
 
 Versi terbaru di atas. Yang ditulis hanya yang terasa oleh pemakai plugin.
 
+## 0.7.0 (cabang pengembangan)
+
+- [Gunakan game yang sama di Claude Code dan Codex lokal](docs/LINTAS.md). Periksa perubahan, pindahkan kepemilikan sesi dan lanjutkan dari bukti tugas.
+- Dashboard menampilkan host, checkpoint, alat dan token per platform. Estimasi API memakai tarif per host.
+- Script Sync menolak target di luar DEV yang tercatat atau berbenturan dengan LIVE.
+
 ## 0.6.0 (cabang pengembangan)
 
 - Penghitung pemakaian lokal, konteks kit per bidang dan ringkasan batch suara.

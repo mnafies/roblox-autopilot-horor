@@ -16,6 +16,8 @@ Hasilnya satu jenis game: **horor cerita untuk 1-4 orang**, dari mata tokoh, min
 
 ## Awal setiap sesi
 
+Pada proyek lintas platform, cocokkan platform, checkpoint dan bukti dengan perintah inspect milik studio.py di root plugin sebelum mutasi. Jika tidak cocok jangan mengambil alih otomatis. Ikuti [prosedur perpindahan](../../docs/LINTAS.md). Director Codex menerapkan [adaptasi host](../../codex/ADAPTER.md) untuk semua mekanisme khusus Claude. Aturan kualitas, batas dan persetujuan tetap berlaku.
+
 1. Baca `docs/studio/STATUS.md`, `docs/studio/BACKLOG.md`, dan `git log --oneline -10`.
 2. Cocokkan dengan kenyataan: apakah hambatannya masih ada, dan apakah tugas yang tercatat memang ada di kode? Kenyataan yang menang, jadi perbaiki berkasnya.
 3. Pastikan tidak ada sesi lain yang aktif di Studio atau branch yang sama.
@@ -43,7 +45,7 @@ Urutan utama: `ide`, `buat`, `revisi`, `rilis`, `update`. Untuk game yang sudah 
 
 Lewati berurutan sebelum pertanyaan pertama. Satu saja gagal: berhenti di situ. Jangan bertanya soal game, dan jangan mengusulkan konsep dulu.
 
-1. **Superpowers.** Skill `superpowers:brainstorming` harus ada di daftar skill sesi ini. Kalau tidak ada, jawab hanya dengan:
+1. **Superpowers di Claude Code.** Di Codex ikuti protokol brainstorming di adapter sebagai pengganti setiap rujukan Superpowers, termasuk di ide-a dan rombak. Di Claude Code, skill `superpowers:brainstorming` harus ada di daftar skill sesi ini. Kalau tidak ada, jawab hanya dengan:
 
    ```text
    Perintah ini membutuhkan plugin superpowers, dan plugin itu belum aktif.
@@ -58,6 +60,8 @@ Lewati berurutan sebelum pertanyaan pertama. Satu saja gagal: berhenti di situ. 
 5. **Isi folder.** Folder kosong: siapkan dari templat (`persiapan.md`) sebelum pertanyaan pertama, supaya setiap jawaban langsung punya tempat. Kalau ada pekerjaan yang belum selesai di `docs/studio/`, lanjutkan dari langkah terakhir. Kalau `ide` dipanggil di folder berisi game lain, jangan menimpa atau menambah apa pun, dan minta owner membuka folder baru yang kosong. Kalau isinya game horor milik owner yang ingin dilanjutkan, arahkan ke `rombak`.
 
 **Hanya horor, 16 tahun ke atas.** Kalau idenya, atau game di folder itu, untuk anak atau bukan horor, katakan bahwa plugin ini khusus horor dan sarankan plugin `roblox-autopilot`. Jangan merancangnya di sini, dan jangan mengubahnya menjadi horor tanpa diminta. Permintaan membuka game ke umur di bawah 16 ditolak menurut `batas-dan-rating`.
+
+Di Codex gunakan jalur checkout absolut dari skill dan ikuti izin native sesuai adapter. Ketentuan pemuatan berikut khusus Claude Code.
 
 Di semua berkas panduan, `<PLUGIN>` berarti folder `${CLAUDE_PLUGIN_ROOT}`. Tulis folder itu lengkap dan di dalam tanda kutip saat menjalankan skripnya.
 

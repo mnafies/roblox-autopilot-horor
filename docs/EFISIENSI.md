@@ -1,4 +1,6 @@
-# Mengatur pemakaian produksi 0.6.0
+# Mengatur pemakaian produksi 0.7.0
+
+Untuk konfigurasi khusus Codex dan alur dua platform lihat [panduan perpindahan](LINTAS.md).
 
 Kit 1.6.0, gerbang uji seram, persetujuan owner, dua bahasa dan pemeriksaan agent terpisah tetap berlaku. Fitur ini memakai pustaka standar Python 3.11. Tidak menghubungi penyedia, mengganti akun, membeli kuota, membuka Studio atau memberi izin alat.
 

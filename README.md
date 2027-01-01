@@ -1,8 +1,8 @@
 # roblox-autopilot-horor
 
-Plugin Claude Code khusus untuk membuat **game horor Roblox**, dari ide mentah sampai siap kamu review, lengkap dengan bahan peluncurannya. Kamu membawa ide, memilih, menyetujui, mencoba, dan merilis ke umum. Sisanya dikerjakan agent.
+Plugin Claude Code dan Codex lokal khusus untuk membuat **game horor Roblox**, dari ide mentah sampai siap kamu review, lengkap dengan bahan peluncurannya. Kamu membawa ide, memilih, menyetujui, mencoba, dan merilis ke umum. Sisanya dikerjakan agent.
 
-> **Status versi 0.6.0** di cabang pengembangan. Kit 1.6.0 dan produksi dialog masih perlu uji playback di DEV, HP fisik dan beberapa pemain. Baca [hasil dan batas uji](docs/SINEMA.md) sebelum memakai versi ini.
+> **Status versi 0.7.0** di cabang pengembangan. Kit 1.6.0 dan produksi dialog masih perlu uji playback di DEV, HP fisik dan beberapa pemain. Baca [hasil dan batas uji](docs/SINEMA.md) sebelum memakai versi ini.
 
 Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). Plugin ini berdiri sendiri, dan tidak membaca game atau plugin lain.
 
@@ -17,7 +17,11 @@ Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). P
 | Akting suara | Produksi lokal dua bahasa, beberapa take per kalimat, uji dengar dan ekspor ke kit |
 | Batas belanja | Tidak ada shop di dalam cerita, tidak ada judi, dan tidak ada diskon palsu |
 
-## Yang harus ada dulu
+## Memakai dua platform
+
+Mulai dari [panduan Windows Claude Code dan Codex](docs/LINTAS.md) untuk memasang cabang pengembangan, membuka game 0.6.0, dan berpindah sesi dengan aman. Langkah marketplace dan perintah slash berikut berlaku untuk Claude Code.
+
+## Yang harus ada dulu di Claude Code
 
 1. **Claude Code**, Git, dan `gh` yang sudah login ke akun yang punya akses ke repo ini (`gh auth login`, lalu `gh auth setup-git`).
 2. **Superpowers.** Wajib. Di dalam Claude Code, ketik:
