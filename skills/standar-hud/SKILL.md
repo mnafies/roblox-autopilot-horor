@@ -52,7 +52,7 @@ Tata letak boleh diuji di emulator Studio. Kenyamanan jempol dan keterbacaan har
 
 ## Bahasa
 
-- **Dua bahasa penuh: Inggris dan Indonesia.** Pemain memilih sekali di layar paling awal, dan teks beserta suara tokoh ikut pilihan itu. Bisa diganti kapan saja di tab Comfort. Kit yang mengerjakannya (`kit/SPEK.md`, bagian "Bahasa dan narasi").
+- **Dua bahasa penuh: Inggris dan Indonesia.** Pemain memilih sekali di layar paling awal, dan teks beserta suara tokoh ikut pilihan itu. Di tab Comfort bahasa suara dan takarir bisa diganti terpisah dari menu. Kit yang mengerjakannya (`kit/SPEK.md`, bagian "Bahasa dan narasi").
 - Di kode, teks ditulis dalam bahasa Inggris sederhana. Bahasa lain memakai terjemahan otomatis Roblox, dan setelan yang harus owner klik di Creator Dashboard disebutkan.
 - **Bahasa Indonesianya ditulis, bukan diterjemahkan.** Tulis apa yang akan dikatakan orang Indonesia di keadaan itu, lalu baca keras-keras. Tiap tokoh punya cara bicara sendiri di kedua bahasa. Kalimat yang terdengar seperti terjemahan ditulis ulang, juga kalau artinya sudah benar.
 - **Semua teks cerita masuk tabel terjemahan sejak awal**, jangan menunggu tertangkap saat dimainkan. Satu berkas `art-source/teks/cerita.csv` dengan kolom `Key`, `Source`, `Context`, `Example`, dan `id` (bahasa Indonesia). Catatan untuk penerjemah ditulis di `Example`: siapa yang bicara, kepada siapa, dan nadanya. `Context` dibiarkan kosong, karena Roblox memakainya untuk alamat objek di game. Setiap kali berkasnya berubah, jalankan `pasang.py . --teks`.

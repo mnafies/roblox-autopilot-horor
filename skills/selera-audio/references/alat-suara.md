@@ -6,6 +6,8 @@ Kamu tidak bisa mendengar. Angka dari alat ini hanya menyaring yang jelas rusak.
 
 ## Ucapan tokoh
 
+Untuk produksi gunakan [sinema](sinema.md). Bagian ini khusus audisi lemas lewat MCP lama. Untuk contoh wajib sertakan izin_sintetis true setelah memastikan acuan sintetis disetujui dan berizin.
+
 1. **Rancang suaranya sekali.** `ucapan` dengan `tokoh` dalam bahasa Inggris (umur, jenis kelamin, ciri suara), `bahasa: id`, dan `jumlah: 3`. Kalimatnya ucapan tokoh itu yang sebenarnya, bukan kalimat uji. Jangan meniru orang sungguhan.
 2. **Owner memilih dengan mendengar.** Buang dulu yang `cocok`-nya di bawah 0,85 atau nadanya tidak sesuai orangnya (pria biasanya 90-170 Hz, perempuan 170-270 Hz). Beri tahu letak berkasnya, dan sebutkan kalau belum pernah didengar manusia.
 3. **Kunci suaranya.** Berkas pilihan owner menjadi `contoh` untuk semua ucapan tokoh itu, di kedua bahasa. Jangan merancang ulang dengan `tokoh`, karena orangnya akan berubah.
@@ -43,4 +45,4 @@ Terukur di GTX 1060 6 GB: satu ucapan sekitar 1 menit, satu efek 3-5 menit. Bisa
 
 ## Setelah jadi
 
-Simpan di `art-source/suara/`. Alat ini menulis `SUMBER.jsonl` di sebelahnya: model, kalimat, arahan, benih, dan lisensi, sehingga setiap suara bisa dibuat ulang. Ukur LUFS dan samakan di SoundCraft, catat di AUDIO.md dan `ASSETS.md`, lalu unggah. Statusnya baru `didengar owner` setelah owner mendengarnya.
+Simpan di `art-source/suara/`. Alat ini menulis `SUMBER.jsonl` di sebelahnya: model, kalimat, arahan, benih, dan lisensi, sehingga setiap suara bisa dibuat ulang. Ukur LUFS dan samakan di SoundCraft, catat di AUDIO.md dan `ASSETS.md`, lalu minta izin sebelum unggah. Statusnya baru `didengar owner` setelah owner mendengarnya.

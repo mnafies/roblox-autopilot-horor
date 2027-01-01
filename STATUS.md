@@ -1,5 +1,8 @@
 # Status plugin roblox-autopilot-horor
 
+> Cabang 0.5.0 mengubah kebijakan satu nada dan satu bahasa pada keputusan historis di bawah. Lihat [hasil baru](docs/SINEMA.md). Bukti Studio lama tidak berlaku otomatis untuk kit 1.6.0.
+
+
 **Tahap 1, 2, 3, dan 5 selesai (1 Januari 2027). Tinggal tahap 4, yang membutuhkan owner: ikuti [docs/TAHAP-4.md](docs/TAHAP-4.md).** Tahapnya ada di bagian 12 `docs/prompt-roblox-autopilot-horor.md`.
 
 Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 (commit `7981cea`), dan tidak tersambung lagi ke sana.

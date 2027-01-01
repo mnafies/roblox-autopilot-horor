@@ -51,7 +51,7 @@ Dicek 30 Desember 2026. Dokumentasi Roblox yang menang. Semua baris ini sudah di
 
 ## 3. Mesin dan model suara
 
-Tidak ikut di repo ini. `suara/suara.py pasang` mengunduhnya ke komputer owner setelah ia setuju, dari versi yang dikunci, lalu mencocokkan SHA-256-nya. Yang tidak cocok dibuang. Semuanya Apache-2.0, jadi hasilnya boleh dipakai komersial. Diperiksa 1 Januari 2027.
+Tidak ikut di repo ini. `suara/suara.py pasang` mengunduhnya ke komputer owner setelah ia setuju, dari versi yang dikunci, lalu mencocokkan SHA-256-nya. Yang tidak cocok dibuang. Periksa lisensi per komponen dan hak acuan secara terpisah. Label Apache-2.0 model sumber bukan bukti izin suara atau hak distribusi hasil. Diperiksa 1 Januari 2027.
 
 | Bagian | Sumber | Dipakai untuk |
 | --- | --- | --- |

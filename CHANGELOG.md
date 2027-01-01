@@ -2,6 +2,12 @@
 
 Versi terbaru di atas. Yang ditulis hanya yang terasa oleh pemakai plugin.
 
+## 0.5.0 (cabang pengembangan)
+
+- Director memilih satu arah, merencanakan seluruh bab dan membagi tugas dari BACKLOG dengan pemeriksaan konflik.
+- Kit 1.6.0 memisahkan bahasa menu, suara dan takarir. Pemeriksaan DEV juga membandingkan PlaceId dari Script Sync.
+- Sinema memproduksi dialog lokal dari naskah dua bahasa. Lihat docs/SINEMA.md untuk batas pengujian dan migrasi. MCP ucapan lama kini meminta izin_sintetis untuk acuan.
+
 ## 0.4.0 (1 Januari 2027)
 
 **Semua pekerjaan dibagi ke tim agent**

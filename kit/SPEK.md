@@ -78,17 +78,17 @@ Kalau game butuh hal yang tidak bisa dilakukan dari berkas milik game, ubah kit 
 
 ## Bahasa dan narasi
 
-Satu pilihan, `Language`, mengatur teks dan suara sekaligus. Pemain ditanya sekali di layar paling awal, sebelum pilihan grafis, dan bisa menggantinya di tab Comfort. Yang tidak memilih dalam 15 detik memakai bahasa Roblox-nya, dan ditanya lagi lain kali.
+Kit 1.6.0 memakai Language untuk menu. VoiceLanguage dan SubtitleLanguage kosong mengikuti menu, atau pilih English atau Indonesian secara terpisah untuk baris berikutnya. Reset mengembalikan kedua pilihan ke bahasa menu. Pemain ditanya sekali di layar paling awal, sebelum pilihan grafis, dan bisa menggantinya di tab Comfort. Yang tidak memilih dalam 15 detik memakai bahasa Roblox-nya, dan ditanya lagi lain kali.
 
 **Teks.** Tulis teks di kode dalam bahasa Inggris seperti biasa. `Language` mengikuti semua label, tombol, dan prompt di layar dan di dunia, lalu menggantinya. Kalimat Indonesia milik kit ada di `Shared/Kit/KitWords`, dan milik game di kolom `id` pada `cerita.csv`, yang menang kalau keduanya ada.
 
 - `Source` di `cerita.csv` sama persis dengan teks di kode. Bagian yang berubah ditulis dalam kurung: `Find {count} fuses` cocok dengan "Find 3 fuses". Isinya ikut dicari terjemahannya.
-- Selama `cerita.csv` kosong, game hanya berbahasa Inggris dan tidak ada pertanyaan bahasa.
+- Selama `cerita.csv` dan modul Dialogue kosong, game hanya berbahasa Inggris dan tidak ada pertanyaan bahasa.
 - `Language.missing` berisi kalimat yang tampil tanpa terjemahan. Harus kosong sebelum siap review, selain nama.
 - Teks yang tidak boleh berubah diberi attribute `KitKeep`. Owner Panel tetap bahasa Inggris.
 - Bahasa selain keduanya tetap memakai terjemahan otomatis Roblox, dari teks Inggris.
 
-**Suara tokoh.** Tiap ucapan ditulis di `GameConfig.lines`:
+**Suara tokoh.** Gunakan [sinema](../skills/selera-audio/references/sinema.md) untuk mengisi Dialogue dan GameConfig.lines. Format lama tetap terbaca seperti berikut.
 
 ```luau
 lines = {

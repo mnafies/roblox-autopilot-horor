@@ -2,7 +2,7 @@
 
 Plugin Claude Code khusus untuk membuat **game horor Roblox**, dari ide mentah sampai siap kamu review, lengkap dengan bahan peluncurannya. Kamu membawa ide, memilih, menyetujui, mencoba, dan merilis ke umum. Sisanya dikerjakan agent.
 
-> **Status: versi 0.4.0, siap dicoba untuk game horor pertama.** Aturan, alur kerja, dashboard, dan modul horornya sudah jadi dan diuji di komputer ini. Yang belum pernah dicoba dengan pemain dan server sungguhan ditulis jujur di [STATUS.md](STATUS.md), bagian "Belum diuji".
+> **Status versi 0.5.0** di cabang pengembangan. Kit 1.6.0 dan produksi dialog masih perlu uji playback di DEV, HP fisik dan beberapa pemain. Baca [hasil dan batas uji](docs/SINEMA.md) sebelum memakai versi ini.
 
 Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). Plugin ini berdiri sendiri, dan tidak membaca game atau plugin lain.
 
@@ -13,8 +13,8 @@ Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). P
 | Tim agent | Satu director membagi pekerjaan. Setiap tugas dibuat satu agent, lalu diperiksa agent lain yang tidak ikut membuatnya |
 | Monster yang jujur | Tidak pernah tahu tempat pemain yang tidak ia lihat atau dengar, dan selalu memberi tanda sebelum menyerang |
 | Pilihan nyaman | Kejutan, kedip, guncangan, dan teks bisa diatur sebelum mulai |
-| Dua bahasa | Pemain memilih Inggris atau Indonesia di awal. Teks dan suara tokoh ikut pilihan itu |
-| Suara gratis | Ucapan tokoh yang lemas dan ketakutan, serta bunyi seperti pintu berkarat, dibuat di komputermu sendiri. Kamu yang memilih suaranya |
+| Dua bahasa | Pemain memilih Inggris atau Indonesia di awal. Suara dan takarir dapat diganti terpisah |
+| Akting suara | Produksi lokal dua bahasa, beberapa take per kalimat, uji dengar dan ekspor ke kit |
 | Batas belanja | Tidak ada shop di dalam cerita, tidak ada judi, dan tidak ada diskon palsu |
 
 ## Yang harus ada dulu
@@ -30,6 +30,8 @@ Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). P
 4. **Sebelas MCP** di bagian bawah halaman ini. Yang kedua belas, `suara`, ikut terpasang bersama plugin.
 
 ## Pasang, perbarui, copot
+
+Untuk mencoba cabang pengembangan gunakan [cara lokal](docs/SINEMA.md). Perintah berikut memasang versi marketplace.
 
 Buat satu folder kosong untuk game horormu, dan buka terminal di sana. Salin dua baris ini:
 
@@ -105,9 +107,9 @@ Urutan biasa: `cek`, `ide`, `buat`, `revisi`, `rilis`, `update`.
 | Saat | Yang diminta |
 | --- | --- |
 | Awal `ide` | Menjawab pertanyaan satu per satu, lalu membenarkan ringkasan harapanmu |
-| Setelah itu | Melihat satu gambar konsep per pilihan, lalu menyebut mana yang diteruskan atau diubah |
+| Setelah itu | Menilai gambar konsep terbaik dan memberi koreksi |
 | **Persetujuan 1** | Memilih satu pilihan game yang sudah lengkap dengan logo, UI, animasi, dan musik, serta ringkasan bab dan alur bermainnya |
-| **Persetujuan 2** | Menyetujui rancangan menyeluruh, termasuk semua UI dan aset, dan memilih siapa yang mengisi suara tokoh |
+| **Persetujuan 2** | Menyetujui rancangan menyeluruh, termasuk semua UI dan aset, dan arah akting suara |
 | **Gerbang uji seram** | Mengajak beberapa orang yang belum tahu gamenya bermain bab pertama, lalu menyerahkan lembar isiannya. Di sini produksi berhenti dan menunggumu |
 | **Persetujuan 3** | Mencoba game jadi di HP dan PC |
 | Selama `rombak` | Memilih seberapa besar perubahannya |
@@ -181,7 +183,7 @@ claude mcp add --scope user solidcraft -- "C:\Program Files\SolidCraft\solidcraf
 claude mcp add --scope user filmcraft -- "C:\Program Files\ArtCraft\FilmCraft\filmcraft-cli.exe" --bridge 127.0.0.1:47610 mcp
 ```
 
-**Suara (`suara`).** Tidak perlu didaftarkan. Saat pertama dibutuhkan, agent meminta izin mengunduh mesin dan modelnya sekali saja, sekitar 8,4 GB. Semuanya gratis, berlisensi Apache 2.0, dan berjalan di komputermu tanpa internet. Butuh Windows 64-bit dan kartu grafis dengan memori sekitar 6 GB. Di GTX 1060, satu ucapan sekitar 1 menit dan satu efek 3-5 menit.
+**Suara (`suara`).** Tidak perlu didaftarkan. Saat pertama dibutuhkan, agent meminta izin mengunduh mesin dan modelnya sekali saja, sekitar 8,4 GB. Mesin lokal berjalan di komputermu tanpa internet. Butuh Windows 64-bit dan kartu grafis dengan memori sekitar 6 GB. Di GTX 1060, satu ucapan sekitar 1 menit dan satu efek 3-5 menit.
 
 FilmCraft hanya menjawab kalau aplikasinya terbuka dengan akses kontrol untuk agent menyala. Baru dibutuhkan saat membuat trailer.
 

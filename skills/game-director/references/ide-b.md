@@ -6,7 +6,7 @@ Bahannya dikerjakan dan diperiksa subagent menurut [tim-agent](tim-agent.md). Ta
 
 Bandingkan 3-5 pilihan A sampai E secara internal. Tampilkan hanya satu rekomendasi terkuat dalam dua putaran. Tampilkan alternatif hanya jika diminta.
 
-1. **Putaran gambar konsep:** satu gambar sederhana per pilihan, supaya owner bisa menilai arahnya dengan melihat.
+1. **Putaran gambar konsep:** bandingkan gambar sederhana secara internal dan tunjukkan pemenangnya.
 2. **Putaran lengkap:** logo, UI, animasi, musik, dan isi lainnya, hanya untuk rekomendasi yang disetujui.
 
 ## Putaran 1: gambar konsep
@@ -25,7 +25,7 @@ Bandingkan 3-5 pilihan A sampai E secara internal. Tampilkan hanya satu rekomend
 6. Tunjukkan gambar terpilih saja di docs/studio/pilihan/index.html. Jelaskan rasa takut, aksi pemain, alasan menang, dan kecocokan dengan HARAPAN. Tandai gambar sementara dan setiap penyimpangan. Minta koreksi atau persetujuan arah.
 7. **Akhiri giliran dan tunggu jawabannya.** Catat di STATUS.md: "gambar konsep ditunjukkan, menunggu owner". Judul, logo, UI, animasi, dan musik belum dibuat. Tabel atau teks tidak bisa menggantikan gambarnya. Kalau tidak ada alat yang bisa menggambar, itu hambatan: katakan ke owner.
 
-Kalau owner meminta perubahan, perbarui tabel, pencocokan, dan gambarnya, lalu tunjukkan lagi. Kalau tidak ada yang cocok, tanyakan apa yang kurang, lalu buat arah baru. Setelah owner menjawab mana yang diteruskan, catat di STATUS.md dan KEPUTUSAN.md, lalu kerjakan putaran 2. Ini belum persetujuan 1.
+Kalau owner meminta perubahan, perbarui tabel, pencocokan, dan gambarnya, lalu tunjukkan lagi. Kalau tidak ada yang cocok, tanyakan apa yang kurang, lalu buat arah baru. Setelah owner menyetujui gambar terpilih, catat di STATUS.md dan KEPUTUSAN.md, lalu kerjakan putaran 2. Ini belum persetujuan 1.
 
 ## Pencocokan harapan
 
@@ -85,7 +85,7 @@ Lengkapi halaman yang sama untuk rekomendasi yang disetujui. Bagian atas tetap b
 
 Aturannya:
 
-- Kedua aturan di atas, ciri khas dan pencocokan harapan, tetap berlaku untuk isi yang baru ditambahkan. Daftar "Sama di semua pilihan" juga tetap ada di halaman.
+- Kedua aturan di atas, ciri khas dan pencocokan harapan, tetap berlaku untuk isi yang baru ditambahkan. Tampilkan ringkasan kecocokan rekomendasi dengan HARAPAN di halaman.
 - Pilihan harus benar-benar berbeda dalam cara main, cerita, atau suasana, bukan hanya beda warna.
 - Semua pilihan harus lolos batas di `batas-dan-rating` dan bisa diselesaikan. Semuanya harus sesuai HARAPAN.md, dibuktikan dengan pencocokan harapan. Jangan masukkan pilihan pengisi.
 - Tidak ada pilihan yang meniru tokoh, cerita, atau monster milik game atau film lain.
