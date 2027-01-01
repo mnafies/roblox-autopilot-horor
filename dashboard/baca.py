@@ -51,6 +51,9 @@ def nama_rahasia(nama):
 
 def bagian_boleh(bagian):
     """Aturan nama untuk tiap potongan jalur. Dipakai pada jalur yang diminta dan pada jalur aslinya."""
+    parts = tuple(b.lower() for b in bagian)
+    if parts[:2] == ("art-source", "suara") and len(parts) > 2 and parts[2] in ("private", "blind"):
+        return False
     return (any(tuple(b.lower() for b in bagian[:len(a)]) == a for a in AKAR_BOLEH)
             and not any(b in ("", ".", "..") or b.startswith(".") or b != b.rstrip(". ") or nama_rahasia(b) for b in bagian))
 
@@ -183,6 +186,9 @@ class Proyek:
         hasil = []
         for dari, sub, isi in os.walk(awal) if awal else ():
             d = pathlib.Path(dari).relative_to(self.folder.resolve()).as_posix()
+            if d.lower() == "art-source/suara":
+                # Keep private auditions and thousands of intermediate takes out of dashboard scans.
+                sub[:] = [s for s in sub if s.lower() not in ("blind", "private", "takes")]
             sub[:] = sorted(s for s in sub if s not in LEWATI and not s.startswith(".") and not tertaut(os.path.join(dari, s)))
             for f in sorted(isi):
                 if not f.startswith(".") and not nama_rahasia(f):

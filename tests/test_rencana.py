@@ -6,13 +6,18 @@ from unittest.mock import Mock, patch
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "dashboard"), str(ROOT / "kit")]
-import rencana
 import terbitkan
 del sys.path[:2]
 
 
 class Plan(unittest.TestCase):
     def setUp(self):
+        global rencana
+        sys.path.insert(0, str(ROOT / "dashboard"))
+        try:
+            import rencana
+        finally:
+            sys.path.pop(0)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = pathlib.Path(tmp.name)
@@ -34,6 +39,15 @@ class Plan(unittest.TestCase):
 """
         (self.docs / "BACKLOG.md").write_text(data)
         return rencana.plan(self.project.tugas(), 1)
+
+    def test_private_auditions(self):
+        for folder in ("blind", "Private", "takes"):
+            path = self.root / "art-source/suara" / folder / "file.wav"
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"test")
+            if folder != "takes":
+                self.assertIsNone(self.project.aman(path.relative_to(self.root).as_posix()))
+        self.assertFalse(self.project.daftar("art-source"))
 
     def test_parallel(self):
         result = self.run_plan(("T01","-","SRC"), ("T02","-","src/client"), ("T03","T01","studio"), ("T04","-","audio"))
