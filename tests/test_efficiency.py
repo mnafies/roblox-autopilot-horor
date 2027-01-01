@@ -161,10 +161,13 @@ class Efficiency(unittest.TestCase):
         path = self.docs / "bukti/T02"
         path.mkdir(parents=True)
         (path / "laporan.md").write_text("Dibuat: x\nBerkas: y\nDicoba: z\nBelum diuji: playback")
-        plan = rencana.calculate(self.game, 1, self.db)
-        self.assertEqual(plan["actions"]["T02"]["agent"], "roblox-qa")
-        self.assertEqual(plan["actions"]["T01"]["step"], "paused")
-        self.assertEqual(plan["tunda"]["T01"], "Studio: T02")
+        # Capacity is checked first. Exercise both reasons independently of host load.
+        for mb, reason in ((4096, "Studio: T02"), (1024, "capacity")):
+            with self.subTest(free_mb=mb), patch.object(production, "available_mb", return_value=mb):
+                plan = rencana.calculate(self.game, 1, self.db)
+                self.assertEqual(plan["actions"]["T02"]["agent"], "roblox-qa")
+                self.assertEqual(plan["actions"]["T01"]["step"], "paused")
+                self.assertEqual(plan["tunda"]["T01"], reason)
         file.write_text(file.read_text().replace("art-source/map", "src/client"))
         with self.assertRaisesRegex(ValueError, "konflik"):
             rencana.calculate(self.game, 1, self.db)
