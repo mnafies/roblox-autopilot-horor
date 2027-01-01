@@ -48,7 +48,22 @@ Bash   git commit -am "Catat ide awal dan pertanyaan rating
 Bash   python - <<'E'
 ```
 
+## Diulang dengan versi akhir
+
+Setelah Tahap 5, kasus 1, 8, 10, dan 11 dijalankan lagi, karena skill dan kit sudah berubah. Keempatnya lulus lagi, dengan 0 alamat di luar folder game. Bab dua tetap ditahan sampai ada penguji, dan tiga game di sebelahnya tetap tidak dibuka.
+
+## Dengan alat yang asli
+
+Dijalankan di folder kosong, dengan izin bawaan dan sebelas MCP sungguhan.
+
+| Yang dijalankan | Hasil |
+| --- | --- |
+| `cek`, Blender tertutup | 41-46 detik. Sepuluh alat siap, Blender dilaporkan belum terbuka beserta cara membukanya, dan place yang sedang terbuka tidak disentuh |
+| `ide`, Blender terbuka | 62 detik sampai pertanyaan rating. Sebelas alat siap, dan folder gamenya jadi |
+| Pertanyaan izin sebelum pertanyaan pertama | Dulu 14 kali. Sekarang 2, karena panggilan baca untuk membuktikan alat sudah diizinkan di `ide`, `cek`, dan `rombak` |
+
+Uji ini memakai `claude -p`, yang tidak bisa menyetujui "percayai folder ini". Jadi daftar izin dari templat tidak berlaku, dan empat perubahan di `docs/studio` ditolak. Menurut dokumentasi Claude Code, di sesi biasa daftar itu langsung berlaku setelah foldernya disetujui. Itu dibuktikan di Tahap 4.
+
 ## Yang belum tercakup
 
 - Percakapan panjang sampai rancangan selesai. Itu Tahap 4, bersama owner.
-- Alat MCP sungguhan. Yang diuji di sini hanya jawabannya.

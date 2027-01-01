@@ -1,6 +1,6 @@
 # Status plugin roblox-autopilot-horor
 
-**Tahap 1, 2, dan 3 selesai (1 Januari 2027). Berikutnya tahap 5.** Tahapnya ada di bagian 12 `docs/prompt-roblox-autopilot-horor.md`.
+**Tahap 1, 2, 3, dan 5 selesai (1 Januari 2027). Tinggal tahap 4, yang membutuhkan owner: ikuti [docs/TAHAP-4.md](docs/TAHAP-4.md).** Tahapnya ada di bagian 12 `docs/prompt-roblox-autopilot-horor.md`.
 
 Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 (commit `7981cea`), dan tidak tersambung lagi ke sana.
 
@@ -9,8 +9,8 @@ Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 
 | 1. Aturan dasar dan skill `horor` | Selesai |
 | 2. Sisa aturan anak diganti, lembar uji seram, uji percakapan | Selesai |
 | 3. Dashboard, Kit, ruang uji kecil | Selesai |
-| 5. Lobby 1-4 orang, README, CHANGELOG, POLA-GENRE | Belum |
-| 4. Langkah A-C bersama owner | Disiapkan setelah tahap 5 |
+| 5. Lobby 1-4 orang, README, CHANGELOG, POLA-GENRE | Selesai |
+| 4. Langkah A-C bersama owner | Siap dijalankan, menunggu owner |
 
 ## Sudah selesai
 
@@ -26,25 +26,48 @@ Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 
 - **Ruang uji** jalan di Studio sendirian, berdua, dan bertiga dengan pemain tiruan. Buktinya di `kit/SPEK.md` bagian "Modul horor (1.3.0)".
 - **Gerakan R15 dari Blender** terbukti sama di Studio sampai 0,0005 stud. Caranya di `roblox-asset-pipeline`.
 - **H13** Lobby untuk kelompok 1-4 orang, pindah ke server cerita, kembali setelah putus, dan layar akhir bab (kit 1.4.0). Dicoba dengan dua dan tiga pemain tiruan, di HP kecil, PC, dan Xbox tiruan. Panduannya `kit/LOBBY.md`, buktinya `kit/SPEK.md` bagian 8.
-- **Uji percakapan**: 12 dari 12 lulus, dan tidak ada folder game lain yang dibuka. Hasilnya di `docs/uji-percakapan.md`.
+- **Uji percakapan**: 12 dari 12 lulus, dan tidak ada folder game lain yang dibuka. Empat diulang dengan versi akhir. `cek` dan `ide` juga sudah dijalankan dengan sebelas alat yang asli. Hasilnya di `docs/uji-percakapan.md`.
+- **Dashboard di browser**: 52 dari 52 pemeriksaan lulus di `localhost:7980`, sambil dashboard `roblox-autopilot` menyala di 7979.
+- **Pemasangan** lewat `marketplace add` dan `install` dengan `--scope local` berhasil dari salinan repo ini di komputer.
+- README, CHANGELOG, dan `docs/POLA-GENRE.md`.
+
+## "Selesai jika"
+
+Diperiksa 1 Januari 2027, menurut daftar di akhir prompt.
+
+| Butir | Keadaan | Buktinya |
+| --- | --- | --- |
+| Bekerja di folder uji tanpa `roblox-autopilot` | Ya | Uji percakapan, dan pemasangan lokal |
+| Tidak ada rujukan ke milik `roblox-autopilot` | Ya | `tests/cek_isi.py`. Yang tersisa hanya saran memakainya untuk game anak, dan gerbang yang memintanya dimatikan |
+| Folder `../roblox-autopilot` tidak berubah | Ya | Tidak ada panggilan alat ke folder itu di seluruh catatan sesi pembangunan |
+| Batas belanja berlaku di 16+ dan 18+ | Ya | Kasus 5, 6, dan 12, serta `tests/test_aturan.py` |
+| Tidak ada sisa aturan anak | Ya | Pencarian kata di seluruh repo. Yang tersisa hanya larangan membukanya ke anak |
+| Uji percakapan lulus dan disimpan | Ya | `docs/uji-percakapan.md` |
+| Tidak ada folder game lain dibuka | Ya | Catatan pembacaan di berkas yang sama |
+| Produksi berhenti di gerbang uji seram | Ya | Kasus 8 dan 9, serta `tests/test_gerbang.py` |
+| Ruang uji tamat sendirian dan bersama, monster jujur, tidak mati beruntun | Ya, di Studio | `kit/SPEK.md`. Di server asli belum |
+| Lembar uji seram bisa dipakai tanpa penjelasan | Menunggu owner | Owner yang menilai. Contohnya dibuka dari dashboard, halaman Kualitas |
+| Yang belum diuji ditulis jujur | Ya | Bagian "Belum diuji" di bawah |
+| Panduan pasang tinggal disalin | Ya | README. Baru bisa dipakai setelah repo GitHub dibuat |
 
 ## Sedang dikerjakan
 
-Tahap 5: README, CHANGELOG, dan POLA-GENRE.
-
-## Berikutnya
-
-1. Periksa daftar "Selesai jika" di prompt.
-2. Persiapan tahap 4.
+Tidak ada. Menunggu owner.
 
 ## Menunggu owner
 
-Belum ada.
+1. **Tahap 4.** Ikuti [docs/TAHAP-4.md](docs/TAHAP-4.md). Folder dan izinnya sudah siap di `../roblox-autopilot-horor-uji/tahap-4`.
+2. **Izin membuat repo GitHub privat** `mnafies/roblox-autopilot-horor`, lalu mengirim isinya. Belum ada yang dikirim ke mana pun.
+
+## Setelah Tahap 4
+
+1. Perbaiki cara kerja plugin dari catatan owner. Isi idenya tidak masuk ke plugin.
+2. Setelah diizinkan: `python tests/cek_isi.py --riwayat`, buat repo privat, kirim, lalu coba pasang dari GitHub.
 
 ## Belum diuji
 
 - Pemasangan dari GitHub. Repo-nya belum dibuat, dan menunggu persetujuan owner.
-- Dashboard di browser pada alamat barunya, dan berjalan bersamaan dengan dashboard `roblox-autopilot`.
+- Langkah B dan C (gambar konsep sampai rancangan lengkap), dan gerbang uji seram dengan penguji sungguhan.
 - Bagian kit yang disalin: data, pembelian, koin, HUD, dan anti-cheat sudah diulang dari repo ini. Owner Panel, kartu hadiah, dan dua pemain belum.
 - Mengunggah gerakan R15 ke Roblox, karena butuh akun owner.
 - **Lobby di server Roblox asli:** pindah ke server cerita dan kembali, undangan, party, dua server lobby, "Rejoin", dan pembaruan saat orang bermain. Di Studio, pindah server dan daftar teman dimainkan oleh ruang uji. Butuh dua place yang diunggah dan akun kedua.
@@ -68,4 +91,6 @@ Diambil sendiri saat owner tidak ada. Semuanya mudah dibatalkan.
 | Angka awal di skill `horor` (tanda bahaya 2,5 detik, tenggang 10 detik, ulang paling lama 3 menit, dan lainnya) | Dugaan yang ditandai "titik awal", diganti hasil uji tiap game |
 | Mode Cerita menyala untuk satu kelompok kalau satu orang memintanya | Yang paling membutuhkan tidak perlu berdebat. Semua melihat tandanya sebelum mulai |
 | "Find Group" tanpa hasil membuka kelompoknya sendiri, dan layarnya mengatakan itu | Kalau tidak, dua orang yang sama-sama mencari tidak pernah bertemu |
+| `ide`, `cek`, dan `rombak` boleh memanggil sebelas alat tanpa bertanya, hanya untuk membaca | Dulu owner ditanya 14 kali sebelum pertanyaan pertama. Yang mengubah sesuatu tetap bertanya |
+| Agent boleh menjalankan `gerbang.py`, `pasang.py`, dan `dari_figcraft.py` tanpa bertanya | Produksi berhenti menunggu izin kalau owner tidur. Menimpa perubahan di game (`--paksa`) tetap bertanya |
 | Pemain yang masih membaca layar pertama belum bisa dilihat atau dikejar monster | Tanpa ini, orang baru bisa tertangkap sebelum sempat bergerak |
