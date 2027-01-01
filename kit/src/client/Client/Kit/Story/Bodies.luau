@@ -69,7 +69,7 @@ local function pose(dt: number)
 		end
 		local pitch = if body.player == Players.LocalPlayer and camera and camera.CameraType == Enum.CameraType.Custom
 			then math.deg(math.asin(math.clamp(camera.CFrame.LookVector.Y, -1, 1))) else (character:GetAttribute("LookPitch") :: number?) or 0
-		local arm: Layer = { RightArm = { 78 + pitch * 0.9, 0, -4 }, RightElbow = { 10, 0, 0 }, RightHand = { 0, 0, 0 } }
+		local arm: Layer = { RightArm = { 38 + pitch * 0.9, 0, -8 }, RightElbow = { 48, 0, 0 }, RightHand = { 0, 0, 0 } }
 		for _, joint in body.joints do
 			layer(joint, LOW, body.low, 0, false)
 			layer(joint, DOWN, body.down, -0.7, true)

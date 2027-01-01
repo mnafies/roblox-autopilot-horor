@@ -236,22 +236,22 @@ local function look(monster: Monster, now: number): (MonsterRules.Senses, { [str
 	local best: any, proof: { [string]: number }?, sure = nil, nil, 0
 	for _, player in Players:GetPlayers() do
 		local root, character = rootOf(player), player.Character
-		if not root or not character or not Downed.isUp(player) or Safe.at(root.Position) then
+		if not root or not character or not Downed.inPlay(player) or Safe.at(root.Position) then
 			continue
 		end
-		local away = (root.Position - from).Magnitude
+		local away, at = (root.Position - from).Magnitude, root.Position
 		local found, angle, clear = 0, 0, 0
 		if player:GetAttribute("Hidden") then
 			-- It looks into a hiding place only when it has a reason to, and it takes a moment: time to get out.
 			if Hiding.isKnown(player) and away < LOOK_IN and monster.brain.mood ~= "Far" then
-				found, clear = 0.5, 1
+				found, clear, at = 0.5, 1, Hiding.front(player) or at
 			end
 		elseif away < eyes.range * 1.4 then
 			local flat = (root.Position - from) * Vector3.new(1, 0, 1)
 			angle = if flat.Magnitude < 0.5 then 0 else math.deg(ahead:Angle(flat))
 			local head = character:FindFirstChild("Head") :: BasePart?
-			for _, at in { if head then head.Position else root.Position, root.Position, root.Position - Vector3.new(0, 1.8, 0) } do
-				if sight(from, at) then
+			for _, part in { if head then head.Position else root.Position, root.Position, root.Position - Vector3.new(0, 1.8, 0) } do
+				if sight(from, part) then
 					clear += 1 / 3
 				end
 			end
@@ -261,7 +261,7 @@ local function look(monster: Monster, now: number): (MonsterRules.Senses, { [str
 			monster.saw[player] = now
 		end
 		if found > sure then
-			best, sure, proof = { who = player, at = root.Position, sure = found }, found, { away = away, angle = angle, clear = clear }
+			best, sure, proof = { who = player, at = at, sure = found }, found, { away = away, angle = angle, clear = clear }
 		end
 	end
 	local heard = monster.heard
@@ -270,7 +270,7 @@ local function look(monster: Monster, now: number): (MonsterRules.Senses, { [str
 end
 
 local function hear(monster: Monster, sound: Noise.Sound)
-	if sound.who and (not Downed.isUp(sound.who) and sound.kind ~= "Help") then
+	if sound.who and (not Downed.inPlay(sound.who) and sound.kind ~= "Help") then
 		return
 	end
 	local ears = eyesOf(monster)
@@ -344,7 +344,8 @@ local function think(monster: Monster, dt: number)
 
 	local strike = decision.strike :: Player?
 	local body = strike and rootOf(strike)
-	if strike and body and (body.Position - root.Position).Magnitude <= (monster.def.reach or 5) and sight(eyesOf(monster), body.Position) then
+	local front = strike and Hiding.front(strike) -- it opens the door, so what is in between does not count
+	if strike and body and ((front or body.Position) - root.Position).Magnitude <= (monster.def.reach or 5) and (front or sight(eyesOf(monster), body.Position)) then
 		note(monster, `caught somebody`, { away = (body.Position - root.Position).Magnitude, waited = now - monster.tellAt })
 		if strike:GetAttribute("Hidden") then
 			Hiding.leave(strike)

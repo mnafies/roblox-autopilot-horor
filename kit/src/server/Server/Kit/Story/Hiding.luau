@@ -42,6 +42,11 @@ function Hiding.isKnown(player: Player): boolean
 	return stays[player] ~= nil and stays[player].known
 end
 
+-- Where they stood when they got in: a monster that knows goes there, because nobody can walk into a closet.
+function Hiding.front(player: Player): Vector3?
+	return stays[player] and stays[player].back.Position
+end
+
 local function placeOf(spot: Instance): CFrame
 	local inside = spot:FindFirstChild("Inside")
 	if inside and inside:IsA("Attachment") then
@@ -116,6 +121,23 @@ function Hiding.start()
 	end
 	Players.PlayerRemoving:Connect(function(player)
 		stays[player] = nil
+	end)
+	-- Whoever is somewhere else by now, because of a new start, a gate or a new body, does not hide any more.
+	task.spawn(function()
+		while true do
+			task.wait(0.25)
+			for player, stay in table.clone(stays) do
+				local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+				if not root or not stay.spot:IsDescendantOf(workspace) or (root.Position - placeOf(stay.spot).Position).Magnitude > 6 then
+					stays[player] = nil
+					player:SetAttribute("Hidden", nil)
+					if root and player:GetAttribute("Life") ~= "Out" then
+						root.Anchored = false
+					end
+					Hiding.changed:Fire(player, nil)
+				end
+			end
+		end
 	end)
 end
 

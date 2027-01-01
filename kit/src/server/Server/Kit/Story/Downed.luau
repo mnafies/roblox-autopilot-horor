@@ -38,6 +38,11 @@ function Downed.isUp(player: Player): boolean
 	return life == "Up" or life == "Hurt"
 end
 
+-- And whether a monster may notice them: somebody who still reads the first screen is not there yet.
+function Downed.inPlay(player: Player): boolean
+	return player:GetAttribute("Here") == true and Downed.isUp(player)
+end
+
 local function rootOf(player: Player): BasePart?
 	return player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
 end

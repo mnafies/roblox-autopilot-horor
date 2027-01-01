@@ -69,7 +69,7 @@ end
 
 local function placeOf(player: Player): Vector3?
 	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
-	return if root and Downed.isUp(player) and not Safe.at(root.Position) then root.Position else nil
+	return if root and Downed.inPlay(player) and not Safe.at(root.Position) then root.Position else nil
 end
 
 -- The area of whoever is furthest from the others. For somebody alone, simply theirs.
@@ -105,8 +105,15 @@ local function step(dt: number)
 		pressure[player] = less
 		most = math.max(most, less)
 	end
-	if held then
+	local here = false
+	for _, player in Players:GetPlayers() do
+		here = here or player:GetAttribute("Here") == true
+	end
+	if held or not here then
 		order = { kind = "Leave" }
+		if not here then -- the first quiet time begins when somebody looks at the world
+			state.since = now
+		end
 		return
 	end
 	for _, player in Players:GetPlayers() do

@@ -11,7 +11,8 @@ local Settings = require("../Settings")
 
 local BOB = Vector2.new(0.06, 0.1) -- studs, sideways and up. Bigger ones make people sick.
 local LOWER = { Down = -1.3, Out = -2 } -- studs the eye sinks, on top of what the body does
-local ARMS = { "RightUpperArm", "RightLowerArm", "RightHand", "LeftUpperArm", "LeftLowerArm", "LeftHand" }
+local ARMS = { "RightLowerArm", "RightHand", "LeftLowerArm", "LeftHand" }
+local UPPER = { "RightUpperArm", "LeftUpperArm" } -- only while the arm is raised: a hanging one is a block next to your eyes
 local TELL = 0.2 -- seconds between two messages about where this player looks
 
 local player = Players.LocalPlayer
@@ -85,6 +86,12 @@ local function step(dt: number)
 		for _, name in ARMS do
 			local arm = character:FindFirstChild(name)
 			if arm and arm:IsA("BasePart") then
+				arm.LocalTransparencyModifier = 0
+			end
+		end
+		for _, name in UPPER do
+			local arm = character:FindFirstChild(name)
+			if arm and arm:IsA("BasePart") and arm.CFrame.UpVector.Y < 0.6 then
 				arm.LocalTransparencyModifier = 0
 			end
 		end

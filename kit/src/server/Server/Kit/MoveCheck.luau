@@ -19,6 +19,7 @@ local VEHICLE_SPEED = 120 -- studs per second, for players in a seat, unless the
 local LEAP_TIME = 2.5 -- seconds a leap is remembered; the longest one allowed takes about this long to walk
 local TRAIL_TIME = 1.5 -- seconds the way of a player is remembered, for touches that arrive after it
 local STRIDE = 2 -- studs of each piece of that way
+local FRESH = 12 -- seconds a device has to load a new character that the game moved to its place
 local FALL_FREE = 12 -- studs a player may go up without ground: a jump and a ledge
 
 type State = {
@@ -37,6 +38,7 @@ type State = {
 	airSince: number?,
 	airFrom: number,
 	settling: number, -- until this moment, the device may not have heard yet that it was put back
+	fresh: number, -- until this moment, or until it agrees, the device of a new character may still show where it was made
 	boost: number,
 	boostUntil: number,
 	checking: boolean,
@@ -77,7 +79,7 @@ local function begin(player: Player, character: Model)
 		root = root, humanoid = humanoid, good = root.CFrame, sure = root.CFrame, sureAt = now, ground = root.CFrame,
 		walked = root.Position, walkedAt = now, from = root.Position, trail = {},
 		flat = MoveRules.new(now), up = MoveRules.new(now), airFrom = root.Position.Y,
-		settling = now + 1.5, boost = 0, boostUntil = 0, checking = false, leaped = false, offences = 0, -- a new character still drops onto its spawn
+		settling = now + 1.5, fresh = now + FRESH, boost = 0, boostUntil = 0, checking = false, leaped = false, offences = 0, -- a new character still drops onto its spawn
 	}
 end
 
@@ -208,6 +210,15 @@ local function look(player: Player, state: State): boolean
 			return true
 		end
 		return false
+	elseif now < state.fresh then
+		if step.Magnitude > 8 then -- it still loads. Not an offence: it is told again.
+			local character = root.Parent :: Model
+			root.AssemblyLinearVelocity = Vector3.zero
+			character:PivotTo(state.good * root.CFrame:ToObjectSpace(character:GetPivot()))
+			state.settling = now + 0.4 + ping * 3
+			return false
+		end
+		state.fresh = 0
 	end
 
 	local flat = Vector3.new(step.X, 0, step.Z).Magnitude

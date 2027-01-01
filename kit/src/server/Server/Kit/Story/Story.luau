@@ -22,6 +22,7 @@ local Stance = require(script.Parent.Stance)
 local Supplies = require(script.Parent.Supplies)
 
 local WAIT = 25 -- seconds for the rest of a group that is on its way here
+local AWAY = 14 -- studs from the start after which somebody plays, whatever their device says
 
 local Story = {}
 
@@ -51,6 +52,22 @@ function Story.start()
 	mode()
 	Players.PlayerRemoving:Connect(function()
 		task.defer(mode)
+	end)
+	-- Whoever still reads the first screen is not in the story yet: nothing sees, hears or hunts them. Walking off ends that too,
+	-- so it is no way to stay hidden.
+	Remotes.on("Here", { rate = 1, burst = 2, args = {} }, function(player)
+		player:SetAttribute("Here", true)
+	end)
+	task.spawn(function()
+		while true do
+			task.wait(1)
+			for index, player in Players:GetPlayers() do
+				local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+				if root and player:GetAttribute("Ready") and not player:GetAttribute("Here") and (root.Position - Chapters.spot(index).Position).Magnitude > AWAY then
+					player:SetAttribute("Here", true)
+				end
+			end
+		end
 	end)
 	Safe.start()
 	Supplies.start()

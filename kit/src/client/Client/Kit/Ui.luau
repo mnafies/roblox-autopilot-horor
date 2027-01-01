@@ -86,7 +86,9 @@ function Ui.key(action: InputAction, size: number, parent: Instance): Frame
 	local words = Ui.new("TextLabel", { AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(size, size), TextSize = math.round(size * 0.55), FontFace = Theme.font.title, TextColor3 = Theme.color.panel }, frame)
 	Ui.pad(words, 6, 0)
 	local function show()
-		local item = action.PreferredBinding :: InputBinding?
+		local kind = UserInputService.PreferredInput
+		local item = (action.PreferredBinding or -- nothing in it yet while the game starts
+			action:FindFirstChild(if kind == Enum.PreferredInput.KeyboardAndMouse then "Keyboard" elseif kind == Enum.PreferredInput.Gamepad then "Gamepad" else "Touch")) :: InputBinding?
 		local code = item and item.KeyCode
 		local known = code ~= nil and code ~= Enum.KeyCode.None
 		local picture = if known then UserInputService:GetImageForKeyCode(code :: any) else ""
@@ -100,7 +102,9 @@ function Ui.key(action: InputAction, size: number, parent: Instance): Frame
 	end) }
 	for _, item in action:GetChildren() do
 		if item:IsA("InputBinding") then
-			table.insert(connections, item:GetPropertyChangedSignal("KeyCode"):Connect(show))
+			table.insert(connections, item:GetPropertyChangedSignal("KeyCode"):Connect(function()
+				task.defer(show)
+			end))
 		end
 	end
 	frame.Destroying:Connect(function()

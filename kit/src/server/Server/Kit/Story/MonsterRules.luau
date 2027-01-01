@@ -87,7 +87,9 @@ end
 function MonsterRules.step(brain: Brain, senses: Senses, order: Order, here: Vector3, now: number, dt: number, tune: Tune): Decision
 	local change: string? = nil
 	local blind = now < brain.blindUntil
-	local seen, heard = if blind then nil else senses.seen, if blind then nil else senses.heard
+	-- On its way out it does not turn around for every sound. Only somebody right in front of it still counts.
+	local going = order.kind == "Leave"
+	local seen, heard = if blind then nil else senses.seen, if blind or going then nil else senses.heard
 
 	if seen then
 		brain.sure = math.min(1.2, brain.sure + seen.sure * dt)
@@ -108,7 +110,7 @@ function MonsterRules.step(brain: Brain, senses: Senses, order: Order, here: Vec
 	elseif seen and brain.sure >= 1 then
 		brain.target, brain.who, brain.strikeAt = seen.at, seen.who, now + tune.tell
 		change = become(brain, "Chase", now, "sure of what it sees")
-	elseif seen and brain.sure >= 0.3 and brain.mood ~= "Suspicious" then
+	elseif seen and brain.sure >= 0.3 and brain.mood ~= "Suspicious" and not going then
 		brain.target = seen.at
 		change = become(brain, "Suspicious", now, "saw something")
 	elseif seen and brain.mood == "Suspicious" then

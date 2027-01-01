@@ -8,6 +8,7 @@ local MemoryStoreService = game:GetService("MemoryStoreService")
 local MessagingService = game:GetService("MessagingService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local PanelRules = require(script.Parent.Parent.PanelRules)
 local Signal = require(ReplicatedStorage.Shared.Kit.Signal)
@@ -59,7 +60,39 @@ function Store.try(what: string, call: () -> any): (boolean, any)
 	return false, nil
 end
 
+-- A place file that was never published has no data stores. In Studio this remembers until Play stops, so everything else runs.
+local function forgetful(): DataStore
+	local values: { [string]: any } = {}
+	local stand = {}
+	function stand.GetAsync(_: any, key: string): any
+		return values[key]
+	end
+	function stand.UpdateAsync(_: any, key: string, change: (any) -> any): any
+		local new = change(values[key])
+		if new ~= nil then
+			values[key] = new
+		end
+		return new
+	end
+	function stand.RemoveAsync(_: any, key: string)
+		values[key] = nil
+	end
+	function stand.ListKeysAsync(_: any, prefix: string?): any
+		local keys = {}
+		for key in values do
+			if string.sub(key, 1, #(prefix or "")) == (prefix or "") then
+				table.insert(keys, { KeyName = key })
+			end
+		end
+		return { IsFinished = true, GetCurrentPage = function() return keys end }
+	end
+	return stand :: any
+end
+
 function Store.open(name: string): DataStore
+	if RunService:IsStudio() and game.GameId == 0 then
+		return forgetful()
+	end
 	return DataStoreService:GetDataStore(name)
 end
 

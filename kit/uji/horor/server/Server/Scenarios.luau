@@ -1,6 +1,7 @@
 --!strict
--- Whole visits played by bots, for StudioTestService:ExecuteMultiplayerTestAsync(people, { scenario = "solo" }) from Studio. The
--- bots do what a device can do and nothing more. Each scenario answers a list of checks, and Studio gets them as text.
+-- Whole visits played by bots, for StudioTestService:ExecuteMultiplayerTestAsync(people, { scenario = "hide retry" }) from Studio.
+-- The bots do what a device can do and nothing more. Each scenario answers a list of checks, and Studio gets them as text.
+-- Every player is a whole Studio window: run one session at a time, and wait until the windows of the last one are gone.
 
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
@@ -18,6 +19,7 @@ local Noise = require(story.Noise)
 local PlayerData = require(script.Parent.Kit.PlayerData)
 local Safe = require(story.Safe)
 local Supplies = require(story.Supplies)
+local Suspicion = require(script.Parent.Kit.Suspicion)
 local World = require(script.Parent.World)
 
 local Scenarios = {}
@@ -37,9 +39,10 @@ function Scenarios.args(): any
 	return mine
 end
 
+local current = "start"
 local checks: { { name: string, ok: boolean, detail: string } } = {}
 local function check(name: string, ok: boolean?, detail: any?)
-	table.insert(checks, { name = name, ok = ok == true, detail = if detail == nil then "" else tostring(detail) })
+	table.insert(checks, { name = `{current}: {name}`, ok = ok == true, detail = if detail == nil then "" else tostring(detail) })
 end
 
 local function bot(player: Player, name: string, value: any?): any
@@ -153,8 +156,18 @@ local function finished(): boolean
 	return workspace:GetAttribute("Finished") == true
 end
 
--- One player plays until the room is done. leave: this one goes away as soon as they hold the key.
-local function play(player: Player, index: number, leave: boolean?)
+-- What a curious person looks at before they do what the story asks, on this side of the door and behind it.
+local SIGHTS: { { Vector3 } } = {
+	{ Vector3.new(20, 3, 0), Vector3.new(12, 3, -24), Vector3.new(24, 3, -40), Vector3.new(24, 3, -54), Vector3.new(24, 3, -20), Vector3.new(52, 3, 26) },
+	{ Vector3.new(82, 3, 20), Vector3.new(96, 3, 22), Vector3.new(108, 3, 8), Vector3.new(84, 3, -22), Vector3.new(104, 3, -20), Vector3.new(120, 3, 20) },
+}
+
+-- One player plays until the room is done. leave: this one goes away as soon as they hold the key. curious: looks around first.
+local function play(player: Player, index: number, leave: boolean?, curious: boolean?)
+	local sights: { { Vector3 } } = if curious then { table.clone(SIGHTS[1]), table.clone(SIGHTS[2]) } else { {}, {} }
+	if curious then
+		bot(player, "send", { "Lamp" })
+	end
 	local aside = Vector3.new(0, 0, (index - 1) % 2 * 3 - 1.5)
 	while player.Parent == Players and not finished() do
 		if not Downed.isUp(player) then
@@ -180,6 +193,16 @@ local function play(player: Player, index: number, leave: boolean?)
 			continue
 		end
 		local key = World.folder:FindFirstChild("DoorKey") :: BasePart?
+		local toSee = sights[if World.door.Parent then 1 else 2]
+		if #toSee > 0 and (World.door.Parent or Chapters.place.point ~= "Start") then
+			local sight = if index % 2 == 1 then 1 else #toSee
+			if bot(player, "go", { at = toSee[sight] + aside, limit = 3 }) == "there" then
+				table.remove(toSee, sight)
+				bot(player, "look", at(player) + Vector3.new(math.random(-9, 9), 1, math.random(-9, 9)))
+				task.wait(2)
+			end
+			continue
+		end
 		if World.door.Parent then
 			if key then
 				if bot(player, "go", { at = Vector3.new(37, 3, 28) + aside, limit = 3 }) == "there" then
@@ -208,10 +231,10 @@ local function play(player: Player, index: number, leave: boolean?)
 	end
 end
 
-local function room(people: { Player }, limit: number, leaver: number?)
+local function room(people: { Player }, limit: number, leaver: number?, curious: boolean?)
 	local since = os.clock()
 	for i, player in people do
-		task.spawn(play, player, i, i == leaver)
+		task.spawn(play, player, i, i == leaver, curious)
 	end
 	local done = waitFor(limit, finished)
 	check("the room was finished", done, `{math.round(os.clock() - since)} s, {Chapters.tries} tries since the last point, {#caught} catches, {#restarts} new starts`)
@@ -220,21 +243,27 @@ local function room(people: { Player }, limit: number, leaver: number?)
 		local data = PlayerData.get(player)
 		check(`{player.Name} keeps the next chapter and the ending`, (data ~= nil and data.story.open["2"] and data.story.endings.Out and data.story.at.chapter == 2) == true)
 	end
-	check("honest players were never put back", MoveCheck.putBack == 0, MoveCheck.putBack)
+	local signs = {}
+	for _, player in Players:GetPlayers() do
+		for _, sign in Suspicion.signs(player) do
+			table.insert(signs, `{sign.kind} {sign.detail}`)
+		end
+	end
+	check("honest players were never put back", MoveCheck.putBack == 0, `{MoveCheck.putBack} {table.concat(signs, ", ")}`)
 end
 
 ---------------------------------------------------------------- the scenarios
 
 local list: { [string]: ({ Player }, any) -> () } = {}
 
-function list.solo(people)
-	room(people, 420)
+function list.solo(people, args)
+	room(people, args.limit or 420, nil, args.curious)
 	fairness()
 end
 
 function list.group(people, args)
 	local before = #people
-	room(people, 420, args.leaver)
+	room(people, args.limit or 420, args.leaver, args.curious)
 	if args.leaver then
 		check("somebody left with the key, and the rest went on", #Players:GetPlayers() == before - 1, `{#Players:GetPlayers()} of {before} are still here`)
 	end
@@ -270,7 +299,7 @@ function list.fair(people)
 		end
 	end
 	check("the director sent it to look", came, table.concat(Director.log, " | "))
-	check("it never knew where a quiet, unseen player was", knew == 0, `{samples} looks, {knew} times`)
+	check("it never knew where a quiet, unseen player was", knew == 0 and samples > 100, `{samples} looks, {knew} times`)
 	fairness()
 end
 
@@ -288,6 +317,7 @@ function list.hide(people)
 	local state = bot(player, "state")
 	check("the world is quieter inside", state and state.volumes.Ambience < 0.25, state and state.volumes.Ambience)
 	Director.hold(nil)
+	task.wait(1.2) -- the director thinks once a second
 	walker.model:PivotTo(CFrame.new(44, 4, 10))
 	walker.brain.blindUntil, walker.brain.awayUntil = 0, 0
 	Noise.make(Vector3.new(50, 3, 22), "Fall")
@@ -308,7 +338,10 @@ function list.hide(people)
 	end))
 
 	-- Now it sees everything.
+	Director.hold(nil)
+	task.wait(1.2)
 	walker.brain.blindUntil, walker.brain.awayUntil = 0, 0
+	walker.brain.mood, walker.brain.since, walker.brain.target = "Search", os.clock(), Vector3.new(50, 3, 22)
 	MoveCheck.teleport(player, CFrame.new(55, 3, 26))
 	task.wait(1.2)
 	walker.model:PivotTo(CFrame.lookAt(Vector3.new(44, 4, 16), Vector3.new(55, 4, 26)))
@@ -322,6 +355,15 @@ function list.hide(people)
 		return Downed.life(player) == "Hurt"
 	end), `after {math.round((os.clock() - hid) * 10) / 10} s`)
 	check("the player stands outside again", Hiding.spotOf(player) == nil)
+
+	-- A new start takes everybody out of their hiding place.
+	task.wait(1)
+	use(player, closet:FindFirstChildWhichIsA("ProximityPrompt", true))
+	check("back in the closet", Hiding.spotOf(player) == closet)
+	Chapters.retry("the test wants it")
+	check("a new start takes them out of it", waitFor(6, function()
+		return Hiding.spotOf(player) == nil and player:GetAttribute("Hidden") == nil and flat(at(player), Vector3.new(-18, 0, 0)) < 8 and not (rootOf(player) :: BasePart).Anchored
+	end), at(player))
 	fairness()
 end
 
@@ -478,10 +520,10 @@ function Scenarios.run(args: any)
 	task.spawn(function()
 		watch()
 		local want = args.people or 1
-		local all = waitFor(80, function()
+		local all = waitFor(150, function() -- a busy computer needs a while for several windows
 			local ready = 0
 			for _, player in Players:GetPlayers() do
-				if player:GetAttribute("Ready") and rootOf(player) then
+				if player:GetAttribute("Here") and rootOf(player) then
 					ready += 1
 				end
 			end
@@ -494,8 +536,24 @@ function Scenarios.run(args: any)
 			table.sort(people, function(a: Player, b: Player)
 				return a.Name < b.Name
 			end)
-			local worked, problem = (xpcall :: any)(list[args.scenario], debug.traceback, people, args)
-			check("the scenario ran to its end", worked, if worked then "" else problem)
+			for index, name in string.split(args.scenario, " ") do
+				if index > 1 then -- everybody well, and the monster somewhere else
+					table.clear(caught)
+					table.clear(restarts)
+					table.clear(Monster.log)
+					Chapters.tries = 0
+					Chapters.reached:Fire(Chapters.place)
+					Director.hold(nil)
+					for _, monster in Monster.list do
+						Monster.leave(monster, 0)
+						table.clear(monster.saw)
+					end
+					task.wait(1)
+				end
+				current = name
+				local worked, problem = (xpcall :: any)(list[name], debug.traceback, people, args)
+				check("the scenario ran to its end", worked, if worked then "" else problem)
+			end
 		end
 		local failed = 0
 		for _, item in checks do

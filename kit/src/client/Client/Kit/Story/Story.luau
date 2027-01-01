@@ -335,6 +335,7 @@ end
 -- After Kit.ready(): the first screen, once.
 function Story.readyAsync()
 	Comfort.showAsync()
+	Net.send("Here")
 end
 
 return Story

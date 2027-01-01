@@ -95,6 +95,17 @@ function ask.use(options)
 	if not thing then
 		return false
 	end
+	local shown = false
+	local waiting = thing.PromptShown:Connect(function()
+		shown = true
+	end)
+	local since = os.clock()
+	while not shown and os.clock() - since < 1.5 do -- it only shows for somebody who looks at it
+		local place = thing.Parent :: any
+		ask.look(if place:IsA("Attachment") then place.WorldPosition else place:GetPivot().Position)
+		task.wait()
+	end
+	waiting:Disconnect()
 	thing:InputHoldBegin()
 	task.wait(thing.HoldDuration + 0.15)
 	thing:InputHoldEnd()

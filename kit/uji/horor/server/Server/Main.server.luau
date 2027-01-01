@@ -19,6 +19,7 @@ local Safe = require(server.Kit.Story.Safe)
 local Scares = require(server.Kit.Story.Scares)
 local Scenarios = require(server.Scenarios)
 local Story = require(server.Kit.Story.Story)
+local Suspicion = require(server.Kit.Suspicion)
 local Supplies = require(server.Kit.Story.Supplies)
 local World = require(server.World)
 
@@ -92,7 +93,7 @@ function ask.state(player)
 	return {
 		at = root and root.Position, life = Downed.life(player), stance = player.Character and player.Character:GetAttribute("Stance"), speed = humanoid and humanoid.WalkSpeed, hip = humanoid and humanoid.HipHeight,
 		breath = player:GetAttribute("Breath"), hidden = player:GetAttribute("Hidden"), known = Hiding.isKnown(player), battery = Supplies.count(player, "Battery"), decoy = Supplies.count(player, "Decoy"), key = Supplies.has(player, "Door"),
-		safe = root ~= nil and Safe.at(root.Position) ~= nil, place = Chapters.place, tries = Chapters.tries, story = data and data.story, phase = Director.phase(), pressure = Director.pressure(player), putBack = MoveCheck.putBack,
+		safe = root ~= nil and Safe.at(root.Position) ~= nil, place = Chapters.place, tries = Chapters.tries, story = data and data.story, signs = Suspicion.signs(player), phase = Director.phase(), pressure = Director.pressure(player), putBack = MoveCheck.putBack,
 		monster = walker and { mood = walker.brain.mood, at = walker.root.Position, sure = walker.brain.sure, source = walker.brain.source }, storyMode = workspace:GetAttribute("KitStoryMode"), finished = workspace:GetAttribute("Finished"),
 	}
 end

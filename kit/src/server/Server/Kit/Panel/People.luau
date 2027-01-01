@@ -202,7 +202,9 @@ end
 function People.start()
 	store = Store.open("PanelPeople")
 	for _, name in People.LISTS do
-		lists[name] = DataStoreService:GetOrderedDataStore(name)
+		pcall(function() -- a place file that was never published has none
+			lists[name] = DataStoreService:GetOrderedDataStore(name)
+		end)
 	end
 	TextChatService.DescendantAdded:Connect(function(item)
 		if item:IsA("TextSource") then

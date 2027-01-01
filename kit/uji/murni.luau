@@ -455,6 +455,17 @@ return function(load: (string) -> any): { { name: string, run: () -> () } }
 		end
 	end)
 
+	test("sent away, it does not turn around for every sound", function()
+		local _, did = play(12, function(now)
+			return { heard = { at = v(20, 0), part = 0.9, kind = "Run" }, seen = if now > 4 and now < 5 then { who = "A", at = v(30, 0), sure = 0.4 } else nil }
+		end, function()
+			return { kind = "Leave" }
+		end)
+		for _, moment in did do
+			same(moment.mood, "Far", `mood after {moment.now} seconds`)
+		end
+	end)
+
 	test("it only ever gets gentler: alone, in Story Mode, and after three failed tries", function()
 		local usual = MonsterRules.TUNE
 		for name, value in usual do
