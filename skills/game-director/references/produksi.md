@@ -14,12 +14,12 @@
 - Mutu dibuktikan di tahap 2, lalu menjadi patokan untuk sisanya. Tahap yang belum lulus tidak dilewati. Ini pemeriksaan agent sendiri, bukan tempat menunggu owner, kecuali gerbang uji seram.
 - **Gerbang uji seram** dikerjakan menurut `uji-seram.md` milik skill `horor`: siapkan bahannya, lalu akhiri giliran dengan satu langkah pertama untuk owner. Sambil menunggu hanya boleh memperbaiki bug di 10-15 menit itu dan bahan ujinya. `buat` yang dipanggil lagi sebelum lulus menampilkan keadaan ujinya dan membantu mencari penguji.
 - Setelah 10-15 menit pertama jadi, lihat halaman Preview kuesioner rating bersama owner (`rating.md` milik `batas-dan-rating`). Hasil yang tidak sesuai tujuan berarti berhenti dan memberi pilihan.
-- **Mencoba di HP butuh satu klik dari owner.** Game di HP memakai versi yang sudah di-publish, sedangkan agent hanya menyimpan. Minta owner memilih File > Publish to Roblox untuk DEV, dengan DEV tetap privat, lalu jelaskan cara membukanya di HP.
+- **Owner bisa mencoba di HP kapan saja.** HP memakai versi yang sudah di-publish, bukan yang hanya disimpan. Jalankan `terbitkan.py` (bagian "Mengirim versi uji" di [persiapan](persiapan.md)) setelah tugas yang terlihat pemain lulus tes, sebelum memberi tahu owner bahwa ada yang bisa dicoba, dan di akhir tiap tahap. Versi yang belum lulus tes tidak dikirim. Tulis nomor versi dan tautannya di STATUS.md.
 - `buat` juga dipakai untuk melanjutkan pekerjaan setelah kuota habis atau sesi ditutup. Kalau rancangan belum disetujui, `buat` menolak dan menyebutkan apa yang kurang.
 
 ## Kit dasar
 
-- **Pasang di awal tahap Prototipe**, sebelum menulis kode apa pun: baca `<PLUGIN>/kit/SPEK.md`, lalu jalankan `python "<PLUGIN>/kit/pasang.py" .` dari folder game. Versinya tercatat sendiri di STATUS.md. Lalu sambungkan ke Studio menurut "Menyambungkan Script Sync" di [persiapan](persiapan.md).
+- **Pasang di awal tahap Prototipe**, sebelum menulis kode apa pun: baca `<PLUGIN>/kit/SPEK.md`, lalu jalankan `python "<PLUGIN>/kit/pasang.py" .` dari folder game. Versinya tercatat sendiri di STATUS.md. Lalu buat game DEV dan sambungkan ke Studio menurut "Membuat game DEV" dan "Menyambungkan Script Sync" di [persiapan](persiapan.md).
 - **Alur bermain:** ikuti [alur-bermain](alur-bermain.md). Tahap 1 dan 2 dimainkan langsung di server uji place cerita. Lobby menyusul di tahap 3, lengkap dengan keadaan khususnya.
 - **Bab, titik simpan, monster, senter, sembunyi, jatuh, kejutan, dan kamera** memakai modul horor di kit. Isi ceritanya di berkas milik game.
 - Data, pembelian, remote, prompt, sentuhan, teleport, HUD, tombol, suara, dan efek memakai modul kit. Jangan membuat versi kedua di game.

@@ -14,7 +14,7 @@ Kembangkan pilihan owner menjadi dokumen lengkap dan satu galeri visual di `docs
 
 Owner menyetujui semuanya sekaligus atau menyebut nomor yang perlu diubah. Ubah hanya nomor itu, lalu tampilkan lagi. Yang disetujui menjadi patokan: hasil akhir dibandingkan dengannya, dan perbedaan yang terlihat dilaporkan beserta alasannya.
 
-Persetujuan ini juga mencakup unggah aset yang ada di daftar ke game DEV, jadi agent tidak perlu bertanya lagi untuk itu.
+Persetujuan ini juga mencakup membuat game DEV yang privat di akun owner, mengirim versi uji ke sana, dan mengunggah aset yang ada di daftar. Sebutkan ketiganya saat meminta persetujuan, supaya agent tidak perlu bertanya lagi.
 
 ## Dokumen
 

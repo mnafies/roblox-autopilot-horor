@@ -78,8 +78,8 @@ Access to API Services**. Unsaved places can't get an HTTP allow list yet: save 
    timing) → `start_stop_play` (stop). Always stop play when done. Found a bug mid-playtest? Fix it in `Edit`
    without stopping, then check the fix in the same session. `start_stop_play` also starts, stops, and joins
    **Team Tests** (listed by `get_studio_state`).
-6. **Save** with `save_place` and a short note after every finished task, never publish (a place
-   that was never saved needs one manual save first; saving waits until the playtest has stopped).
+6. **Save** with `save_place` and a short note after every finished task. Never publish from here: test
+   builds go to the private DEV game only through the plugin's `terbitkan.py` (a place that was never saved needs that first; saving waits until the playtest has stopped).
 7. **Report** what changed and what was verified (and what wasn't).
 
 ```luau

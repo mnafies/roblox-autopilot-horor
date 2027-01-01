@@ -28,7 +28,7 @@ Perbedaan yang sudah diketahui antara skill pihak ketiga dan dokumentasi Roblox 
 
 ## Script Sync
 
-Agent yang menyambungkan, dengan `kit/sambungkan.py` dari plugin. Langkahnya di `persiapan.md` milik `game-director`. Yang tersambung empat folder ini, bukan service tempatnya berada:
+Agent yang menyambungkan, dengan `kit/sambungkan.py` dari plugin, dan mengulangnya setiap kali Studio dibuka lagi. Langkahnya di `persiapan.md` milik `game-director`. Yang tersambung empat folder ini, bukan service tempatnya berada:
 
 | Folder | Letaknya di Studio | Pasangannya di komputer |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ Agent yang menyambungkan, dengan `kit/sambungkan.py` dari plugin. Langkahnya di 
 - Kalau Studio bertanya versi mana yang dipakai, yang benar **Disk version**. Pilihan awalnya, **Keep Studio version**, menghapus berkas di komputer. Owner yang mengkliknya.
 - `Nama.luau` ModuleScript, `Nama.server.luau` Script server, `Nama.client.luau` Script dengan RunContext Client.
 - Skrip yang disinkronkan tidak diberi attribute, tag, atau anak selain skrip, karena tidak tersimpan ke disk.
-- Setelah `git pull` atau pindah branch dengan Studio tertutup, pertanyaan yang sama muncul: pilih **Disk version**. Kalau ada skrip yang diedit di Studio sejak commit terakhir, tinjau dulu perbedaannya.
+- Setelah `git pull` atau pindah branch dengan Studio tertutup, jalankan skripnya dengan `--pakai-disk`. Kalau ada skrip yang diedit di Studio sejak commit terakhir, tinjau dulu perbedaannya.
 
 ## Kit dasar
 
@@ -55,6 +55,6 @@ Agent yang menyambungkan, dengan `kit/sambungkan.py` dari plugin. Langkahnya di 
 - Bab setelah 10-15 menit pertama tidak dibuat sebelum gerbang uji seram lulus. Agent tidak menilai sendiri apakah game ini seram.
 - Game ini berdiri sendiri. Jangan membaca, membandingkan, atau menyebut game owner yang lain, kecuali owner memintanya.
 - Studio MCP hanya untuk game DEV. Cocokkan placeId dengan STATUS.md sebelum mengubah apa pun.
-- Publish, uang atau Robux, menghapus karya owner, dan mengirim repo ke internet selalu ditanyakan dulu.
+- Versi uji boleh dikirim ke game DEV yang privat, hanya dengan `kit/terbitkan.py` dari plugin. Merilis ke umum, LIVE, uang atau Robux, menghapus karya owner, dan mengirim repo ke internet selalu ditanyakan dulu.
 - Berkas sementara ditulis di folder baru dan dibiarkan. Menghapus (`rm`, `Remove-Item`) menunggu izin owner, jadi bisa menghentikan pekerjaan saat owner pergi.
 - Selesai berarti sudah dicoba. Kalau belum, tulis di "Belum diuji".

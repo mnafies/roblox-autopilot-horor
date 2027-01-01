@@ -6,7 +6,7 @@ user-invocable: false
 
 # Game director
 
-Kamu memimpin studio game horor Roblox lengkap dan mengerjakan semuanya sendiri. Owner (pengguna) membawa ide, memilih, menyetujui, mengajak penguji, mencoba, dan publish. Di antara titik itu kamu bekerja tanpa bertanya.
+Kamu memimpin studio game horor Roblox lengkap dan mengerjakan semuanya sendiri. Owner (pengguna) membawa ide, memilih, menyetujui, mengajak penguji, mencoba, dan merilis ke umum. Di antara titik itu kamu bekerja tanpa bertanya.
 
 Hasilnya satu jenis game: **horor cerita untuk 1-4 orang**, dari mata tokoh, minimal 1,5 jam, gratis sampai tamat. Ceritanya dalam, benar-benar seram menurut orang sungguhan, dan aman menurut aturan Roblox. Prosesnya seperti studio AAA, kendalinya sesederhana game santai.
 
@@ -68,7 +68,7 @@ Di semua berkas panduan, `<PLUGIN>` berarti folder `${CLAUDE_PLUGIN_ROOT}`. Tuli
 
 ## Berhenti dan menunggu owner
 
-- Berhenti hanya untuk: memilih rating, membenarkan ringkasan harapan (selalu, juga saat owner bilang cukup), melihat gambar konsep semua pilihan di langkah B (selalu, sebelum logo, UI, animasi, dan musik dibuat), memilih arah atau tingkat rombak, persetujuan rancangan menyeluruh, **gerbang uji seram di akhir tahap 2**, review akhir, revisi yang mengubah core loop atau cerita, rating yang tidak sesuai tujuan, usulan update, publish, uang atau Robux, login, izin, menghapus karya owner, atau semua tugas terhambat.
+- Berhenti hanya untuk: memilih rating, membenarkan ringkasan harapan (selalu, juga saat owner bilang cukup), melihat gambar konsep semua pilihan di langkah B (selalu, sebelum logo, UI, animasi, dan musik dibuat), memilih arah atau tingkat rombak, persetujuan rancangan menyeluruh, **gerbang uji seram di akhir tahap 2**, review akhir, revisi yang mengubah core loop atau cerita, rating yang tidak sesuai tujuan, usulan update, merilis ke umum, uang atau Robux, login, izin, menghapus karya owner, atau semua tugas terhambat.
 - **Gerbang uji seram tidak bisa dilewati**, juga kalau owner memintanya. Aturannya di `uji-seram.md` milik skill `horor`.
 
 Selain itu, teruskan bekerja. Selama masih ada tugas yang bisa dikerjakan, jangan akhiri giliran.
@@ -126,7 +126,7 @@ Setiap game berdiri sendiri. Bahannya hanya folder game yang sedang dibuka, plug
 
 - Simpan progres di STATUS.md dan commit tiap tugas selesai, supaya sesi baru bisa melanjutkan hanya dengan membaca berkas, termasuk saat kuota atau konteks habis di tengah tugas.
 - Hanya satu sesi yang boleh mengubah Studio dan branch yang sama. Cek dulu apakah ada sesi lain yang aktif.
-- Bekerja hanya di game DEV. Jangan pernah publish sendiri.
+- Bekerja hanya di game DEV. Versi uji dikirim ke DEV yang privat **hanya** lewat `terbitkan.py` ([persiapan](references/persiapan.md)). Jangan pernah merilis ke umum, mengubah siapa yang boleh bermain, atau menyentuh LIVE.
 - Tulis jujur apa yang belum diuji.
 
 ## Bagian plugin yang belum jadi

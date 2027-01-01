@@ -1,6 +1,6 @@
 # roblox-autopilot-horor
 
-Plugin Claude Code khusus untuk membuat **game horor Roblox**, dari ide mentah sampai siap kamu review, lengkap dengan bahan peluncurannya. Kamu membawa ide, memilih, menyetujui, mencoba, dan publish. Sisanya dikerjakan agent.
+Plugin Claude Code khusus untuk membuat **game horor Roblox**, dari ide mentah sampai siap kamu review, lengkap dengan bahan peluncurannya. Kamu membawa ide, memilih, menyetujui, mencoba, dan merilis ke umum. Sisanya dikerjakan agent.
 
 > **Status: versi 0.1.0, siap dicoba untuk game horor pertama.** Aturan, alur kerja, dashboard, dan modul horornya sudah jadi dan diuji di komputer ini. Yang belum pernah dicoba dengan pemain dan server sungguhan ditulis jujur di [STATUS.md](STATUS.md), bagian "Belum diuji".
 
@@ -108,9 +108,19 @@ Urutan biasa: `cek`, `ide`, `buat`, `revisi`, `rilis`, `update`.
 | **Gerbang uji seram** | Mengajak beberapa orang yang belum tahu gamenya bermain bab pertama, lalu menyerahkan lembar isiannya. Di sini produksi berhenti dan menunggumu |
 | **Persetujuan 3** | Mencoba game jadi di HP dan PC |
 | Selama `rombak` | Memilih seberapa besar perubahannya |
-| Kapan saja | Login, izin, uang atau Robux, publish, dan menghapus karyamu |
+| Kapan saja | Login, izin, uang atau Robux, merilis ke umum, dan menghapus karyamu |
 
-Di luar itu agent bekerja sendiri. Agent tidak pernah publish, memakai Robux, atau memposting.
+Di luar itu agent bekerja sendiri. Agent tidak pernah merilis ke umum, memakai Robux, atau memposting.
+
+## Mencoba dari HP saat kamu pergi
+
+Setelah rancangan kamu setujui, agent membuka Studio, membuat game uji yang **privat** di akunmu, menyambungkan kodenya, dan mengirim versi baru setiap ada yang bisa dicoba. Kamu membukanya di HP lewat tautan yang ia tulis, dengan akun Roblox yang sama. Orang lain tidak bisa masuk.
+
+Sebelum pergi, hanya di Windows:
+
+1. Login di Roblox Studio.
+2. Matikan mode tidur dan kunci layar otomatis. Jangan mengunci layar, dan biarkan monitornya menyala (boleh diredupkan).
+3. Biarkan mouse dan keyboard. Agent memakai mouse sungguhan, dan menunggu kalau komputernya sedang kamu pakai.
 
 ## Model dan effort yang disarankan
 

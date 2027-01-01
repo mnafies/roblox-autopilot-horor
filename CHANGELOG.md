@@ -13,6 +13,7 @@ Versi pertama. Isinya disalin sekali dari `roblox-autopilot` 0.6.1, lalu aturan 
 - **Gerbang uji seram.** Setelah bab pertama, produksi berhenti sampai orang sungguhan mencobanya. Lembar isiannya bisa dicetak, batas lulusnya dikunci sebelum uji, dan agent tidak boleh mengisi atau menebak jawaban.
 - `batas-dan-rating` menggantikan aturan umur anak. Semua batas belanja lama tetap berlaku, termasuk untuk 18+.
 - **Script Sync disambungkan sendiri.** Agent menjalankan `kit/sambungkan.py`, jadi owner tidak perlu mengklik folder satu per satu. Layar tidak boleh terkunci, dan skripnya menunggu sampai mouse tidak dipakai.
+- **Dari nol sampai HP tanpa owner.** `kit/terbitkan.py` membuka Studio, membuat game DEV yang privat, mencatat ID-nya, dan mengirim versi uji. Menolak game yang tidak privat dan kode yang belum sama dengan `src/`. Merilis ke umum tetap keputusan owner.
 - Rubrik audit memakai ukuran game cerita: lanjut ke bab berikutnya, tamat, dan alasan kembali.
 
 **Kit 1.4.0**

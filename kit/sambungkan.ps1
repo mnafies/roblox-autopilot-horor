@@ -1,103 +1,9 @@
 # Tangan untuk sambungkan.py: klik menu Script Sync di satu jendela Studio. Jangan dijalankan langsung.
 # Tiap folder: tulis "PILIH <nama>", tunggu "ok" dari sambungkan.py, lalu klik. Hasilnya "JADI <nama>" atau "GAGAL <nama> <sebab>".
 param([int]$ProsesId, [string]$Daftar, [int]$Diam = 20, [int]$Tunggu = 900, [string]$Gambar = "")
-$ErrorActionPreference = 'Stop'
-[Console]::OutputEncoding = New-Object Text.UTF8Encoding($false)
-Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing, System.Windows.Forms
-Add-Type @'
-using System; using System.Runtime.InteropServices; using System.Threading;
-public static class Tangan {
-  public struct Titik { public int X; public int Y; }
-  struct Akhir { public uint c; public uint t; }
-  [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
-  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
-  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
-  [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
-  [DllImport("user32.dll")] public static extern bool IsZoomed(IntPtr h);
-  [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h);
-  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
-  [DllImport("user32.dll")] public static extern bool GetCursorPos(out Titik p);
-  [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint p);
-  [DllImport("user32.dll")] static extern void mouse_event(uint f, uint x, uint y, uint d, UIntPtr e);
-  [DllImport("user32.dll")] static extern void keybd_event(byte v, byte s, uint f, UIntPtr e);
-  [DllImport("user32.dll")] static extern bool GetLastInputInfo(ref Akhir l);
-  [DllImport("kernel32.dll")] static extern uint GetTickCount();
-  [DllImport("user32.dll")] public static extern IntPtr GetDlgItem(IntPtr h, int n);
-  [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr SendMessage(IntPtr h, uint m, IntPtr w, string l);
-  [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr SendMessage(IntPtr h, uint m, IntPtr w, System.Text.StringBuilder l);
-  [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
-  public static double Diam() { Akhir l = new Akhir(); l.c = 8; GetLastInputInfo(ref l); return unchecked(GetTickCount() - l.t) / 1000.0; }
-  public static uint Pemilik(IntPtr h) { uint p; GetWindowThreadProcessId(h, out p); return p; }
-  public static void Tombol(byte v) { keybd_event(v, 0, 0, UIntPtr.Zero); keybd_event(v, 0, 2, UIntPtr.Zero); }
-  public static void Klik(bool kanan) { uint f = kanan ? 8u : 2u; mouse_event(f, 0, 0, 0, UIntPtr.Zero); Thread.Sleep(40); mouse_event(f * 2, 0, 0, 0, UIntPtr.Zero); }
-}
-'@
-[void][Tangan]::SetProcessDPIAware()
-$AE = [Windows.Automation.AutomationElement]; $Cakup = [Windows.Automation.TreeScope]
-$Jenis = [Windows.Automation.ControlType]; $Semua = [Windows.Automation.Condition]::TrueCondition
-$studio = (Get-Process -Id $ProsesId).MainWindowHandle
-$script:titik = $null
+. "$PSScriptRoot\tangan.ps1"
 
-function Syarat($sifat, $nilai) { New-Object Windows.Automation.PropertyCondition($sifat, $nilai) }
-function DiDepan { [Tangan]::Pemilik([Tangan]::GetForegroundWindow()) -eq $ProsesId }
-function Terkunci { [bool](Get-Process LogonUI -ErrorAction SilentlyContinue) }
-
-function TungguSepi {
-  $jam = [Diagnostics.Stopwatch]::StartNew()
-  while ($true) {
-    if (Terkunci) { throw 'TERKUNCI layar komputer terkunci' }
-    if ([Tangan]::Diam() -ge $Diam) { return }
-    if ($jam.Elapsed.TotalSeconds -gt $Tunggu) { throw 'DIPAKAI mouse atau keyboard terus dipakai' }
-    Start-Sleep -Milliseconds 500
-  }
-}
-
-function Maju {
-  if ([Tangan]::IsIconic($studio)) { [void][Tangan]::ShowWindow($studio, 9); Start-Sleep -Milliseconds 800 }
-  # Windows hanya memberi layar depan ke program yang baru saja mengirim masukan.
-  foreach ($kunci in 0xE8, 0x12) {
-    if (DiDepan) { break }
-    [Tangan]::Tombol($kunci); [void][Tangan]::SetForegroundWindow($studio); Start-Sleep -Milliseconds 500
-  }
-  if (-not (DiDepan)) { throw 'DEPAN Studio tidak bisa dibawa ke depan' }
-}
-
-function Aman {
-  if (-not (DiDepan)) { throw 'DISELA jendela lain maju ke depan' }
-  if ($script:titik) {
-    $p = New-Object Tangan+Titik; [void][Tangan]::GetCursorPos([ref]$p)
-    if ([Math]::Abs($p.X - $script:titik[0]) + [Math]::Abs($p.Y - $script:titik[1]) -gt 6) { throw 'DISELA mouse digerakkan' }
-  }
-}
-
-function KlikDi($x, $y, [bool]$kanan = $false) {
-  Aman
-  [void][Tangan]::SetCursorPos([int]$x, [int]$y); $script:titik = @([int]$x, [int]$y)
-  Start-Sleep -Milliseconds 150; Aman
-  [Tangan]::Klik($kanan)
-}
-
-function KlikTengah($e) { $k = $e.Current.BoundingRectangle; KlikDi ($k.X + $k.Width / 2) ($k.Y + $k.Height / 2) }
-
-function Cari($detik, $sebab, [scriptblock]$cara) {
-  $jam = [Diagnostics.Stopwatch]::StartNew()
-  do {
-    Aman
-    $e = try { & $cara | Select-Object -First 1 } catch [Windows.Automation.ElementNotAvailableException] { $null }
-    if ($e) { return $e }
-    Start-Sleep -Milliseconds 200
-  } while ($jam.Elapsed.TotalSeconds -lt $detik)
-  throw "TIDAKADA $sebab"
-}
-
-function Jendela { $AE::RootElement.FindAll($Cakup::Children, (Syarat $AE::ProcessIdProperty $ProsesId)) }
-function Menu($pola) {
-  Jendela | Where-Object { $_.Current.NativeWindowHandle -ne [int]$studio } |
-    ForEach-Object { $_.FindAll($Cakup::Descendants, (Syarat $AE::ControlTypeProperty $Jenis::MenuItem)) } |
-    Where-Object { $_.Current.Name -match $pola -and $_.Current.BoundingRectangle.Width -gt 0 }
-}
 # Studio tidak selalu menyebut nama isi submenu. Kalau tingginya hanya satu baris, isinya pasti "Sync to...".
-# Folder yang sudah tersambung punya beberapa pilihan, jadi tidak pernah diklik di sini.
 function SatuPilihan($m) {
   Jendela | Where-Object {
     $k = $_.Current.BoundingRectangle
@@ -105,19 +11,16 @@ function SatuPilihan($m) {
     [Math]::Abs($k.Y - $m.Y) -lt $m.Height -and ($k.Right -le $m.X + 12 -or $k.X -ge $m.Right - 12)
   }
 }
-function Dialog {
-  $d = $AE::FromHandle([Tangan]::GetForegroundWindow())
-  if ($d.Current.NativeWindowHandle -ne [int]$studio -and $d.Current.ProcessId -eq $ProsesId) { $d }
+# Kalau kode berubah saat Studio tertutup, Studio mengingat foldernya sebagai dijeda. Isinya Stop Sync, Resume Sync, Show in Disk.
+# Yang dipakai Stop Sync, karena hanya melepas sambungan. Resume Sync bertanya versi mana yang menang.
+function HentikanLama($m) {
+  $sub = Jendela | Where-Object {
+    $k = $_.Current.BoundingRectangle
+    $_.Current.NativeWindowHandle -ne [int]$studio -and $k.Height -ge $m.Height * 1.6 -and $k.Height -lt $m.Height * 7 -and
+    [Math]::Abs($k.Y - $m.Y) -lt $m.Height -and ($k.Right -le $m.X + 12 -or $k.X -ge $m.Right - 12)
+  } | Select-Object -First 1
+  if ($sub) { Baca $sub.Current.BoundingRectangle | Where-Object { $_.Teks -match '^Stop Sync' } }
 }
-
-# Jendela "Instances in Studio don't match files on disk". Pilihan bawaannya menghapus berkas di disk dan tombolnya tidak bisa
-# dibaca, jadi skrip ini tidak pernah mengkliknya.
-function Pertanyaan {
-  $jalan = [Windows.Automation.TreeWalker]::ControlViewWalker
-  $e = $jalan.GetFirstChild($AE::FromHandle($studio))
-  while ($e) { if ($e.Current.ControlType -eq $Jenis::Window) { return $e }; $e = $jalan.GetNextSibling($e) }
-}
-
 function Explorer {
   $AE::FromHandle($studio).FindAll($Cakup::Descendants, $Semua) |
     Where-Object { $_.Current.AutomationId -like '*ExplorerPlugin' -and $_.Current.BoundingRectangle.Width -gt 60 } |
@@ -138,26 +41,33 @@ function BarisTerpilih($k) {
   if ($kena.Count -ge 8 -and $kena[-1] - $kena[0] -lt 60) { $k.Y + ($kena[0] + $kena[-1]) / 2 }
 }
 
-function Potret($nama) {
-  if (-not $Gambar -or -not (DiDepan)) { return }  # jangan memotret aplikasi lain
-  $l = [Windows.Forms.Screen]::FromHandle($studio).Bounds
-  $b = New-Object Drawing.Bitmap $l.Width, $l.Height; $g = [Drawing.Graphics]::FromImage($b)
-  $g.CopyFromScreen($l.X, $l.Y, 0, 0, $b.Size); $g.Dispose(); $b.Save((Join-Path $Gambar "$nama.png")); $b.Dispose()
-}
-
-function Tutup { 1..4 | ForEach-Object { if (DiDepan) { [Tangan]::Tombol(0x1B); Start-Sleep -Milliseconds 150 } } }
-
 function Sambung($nama, $folder) {
   $kotak = (Cari 5 'panel Explorer tidak terbuka di Studio' { Explorer }).Current.BoundingRectangle
   [Console]::Out.WriteLine("PILIH $nama"); [Console]::Out.Flush()
   if ([Console]::In.ReadLine() -ne 'ok') { throw 'BATAL folder tidak bisa dipilih' }
   $y = Cari 5 'baris folder tidak terlihat di Explorer' { BarisTerpilih $kotak }
   # Dekat tepi kanan: bagian tengah baris berisi tombol + yang tidak punya menu.
-  KlikDi ($kotak.X + $kotak.Width * 0.85) $y $true
-  $menu = Cari 5 'menu Script Sync tidak ada' { Menu '^Script Sync' }
-  $m = $menu.Current.BoundingRectangle
-  KlikTengah $menu
-  KlikTengah (Cari 5 'pilihan Sync to tidak ada, mungkin sudah tersambung' { @(Menu '^Sync (to|with)') + @(SatuPilihan $m) })
+  for ($putaran = 1; $true; $putaran++) {
+    KlikDi ($kotak.X + $kotak.Width * 0.85) $y $true
+    $menu = Cari 5 'menu Script Sync tidak ada' { Menu '^Script Sync' }
+    $m = $menu.Current.BoundingRectangle
+    KlikTengah $menu
+    $pilih = Cari 6 'pilihan Sync to tidak ada' { @(Menu '^Sync (to|with)') + @(SatuPilihan $m) + @(HentikanLama $m) | Where-Object { $_ } }
+    if (-not $pilih.Teks) { break }
+    if ($putaran -gt 1) { throw 'TIDAKADA sambungan lama tidak mau dihentikan' }
+    KlikTeks $pilih
+    Start-Sleep -Milliseconds 1500
+    # Jendela "Script Sync Disabled" punya tombol Delete Folder(s) yang menghapus kode di disk. Yang boleh ditekan hanya Done.
+    if ($j = Pertanyaan) {
+      $kenal = $j.Current.Name -eq 'Script Sync Disabled'
+      $done = @(if ($kenal) { Baca $j.Current.BoundingRectangle | Where-Object { $_.Teks -match '^Done' } })
+      if ($done.Count -ne 1) { Potret "$nama-hentikan"; throw "BENTROK muncul jendela yang tidak dikenal: $($j.Current.Name)" }
+      KlikDi ($done[0].X + 12) ($done[0].Y + $done[0].Tinggi / 2)
+      Start-Sleep -Milliseconds 1000
+      if (Pertanyaan) { Potret "$nama-hentikan"; throw 'BENTROK jendela Script Sync Disabled tidak mau tertutup' }
+    }
+  }
+  KlikTengah $pilih
   $script:titik = $null
   $d = Cari 10 'jendela pemilih folder tidak terbuka' { Dialog }
   # Kotak "Folder:" bernomor 1152 dan tombol utamanya 1, sama di semua bahasa Windows.

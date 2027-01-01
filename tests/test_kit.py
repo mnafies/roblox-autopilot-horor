@@ -165,13 +165,46 @@ class Sambungkan(unittest.TestCase):
             (akar / "Main.server.luau").write_bytes(b"a\r\nb")
             (akar / "Kit/Hud.client.luau").write_bytes(b"c")
             (akar / "Kit/Data.luau").write_bytes("é".encode())
-            self.assertEqual(sambungkan.ringkas(sambungkan.di_disk(akar)), {"Main": "S3", "Kit/Hud": "C1", "Kit/Data": "M2"})
+            self.assertEqual(sambungkan.ringkas(sambungkan.di_disk(akar)), {"Main": "S3-93625", "Kit/Hud": "C1-99", "Kit/Data": f"M2-{195 * 31 + 169}"})
+
+    def test_isi_berbeda_dengan_panjang_sama_ketahuan(self):
+        sys.path.insert(0, str(AKAR / "kit"))
+        self.addCleanup(sys.path.remove, str(AKAR / "kit"))
+        import sambungkan
+        self.assertNotEqual(sambungkan.ringkas({"A": ("M", "x = 1")}), sambungkan.ringkas({"A": ("M", "x = 2")}))
 
     def test_tanpa_kit_berhenti_sebelum_membuka_studio(self):
         with tempfile.TemporaryDirectory() as t:
             r = subprocess.run([sys.executable, str(AKAR / "kit/sambungkan.py"), t, "--place", "1"], capture_output=True, text=True, encoding="utf-8")
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("pasang.py" if sys.platform == "win32" else "Windows", r.stdout)
+
+
+class Terbitkan(unittest.TestCase):
+    """Publish hanya untuk DEV yang privat. Kliknya dicoba sendiri di Studio."""
+
+    def test_id_dibaca_dari_status(self):
+        sys.path.insert(0, str(AKAR / "kit"))
+        self.addCleanup(sys.path.remove, str(AKAR / "kit"))
+        import terbitkan
+        with tempfile.TemporaryDirectory() as t:
+            f = pathlib.Path(t) / "STATUS.md"
+            f.write_text("- DEV: belum. LIVE: belum\n", encoding="utf-8")
+            self.assertEqual((terbitkan.baca_id(f, "DEV"), terbitkan.baca_id(f, "LIVE")), (None, None))
+            f.write_text("- DEV: 11, 22. LIVE: 33, 44\n", encoding="utf-8")
+            self.assertEqual((terbitkan.baca_id(f, "DEV"), terbitkan.baca_id(f, "LIVE")), ((11, 22), (33, 44)))
+
+    def test_bukan_folder_game_ditolak(self):
+        with tempfile.TemporaryDirectory() as t:
+            r = subprocess.run([sys.executable, str(AKAR / "kit/terbitkan.py"), t], capture_output=True, text=True, encoding="utf-8")
+        self.assertNotEqual(r.returncode, 0)
+
+    def test_tidak_pernah_mengklik_rilis_ke_umum(self):
+        ps = "\n".join(b for b in (AKAR / "kit/terbitkan.ps1").read_text(encoding="utf-8").splitlines() if not b.lstrip().startswith("#"))
+        self.assertNotRegex(ps, r"Release|Continue|Audience Settings|Publish As")
+        py = (AKAR / "kit/terbitkan.py").read_text(encoding="utf-8")
+        self.assertEqual(py.count("pastikan_privat(s, dev[1])"), 2, "diperiksa sebelum dan sesudah mengirim")
+        self.assertNotRegex(py, r'method="(POST|PATCH|PUT|DELETE)"')
 
 
 if __name__ == "__main__":

@@ -2,6 +2,9 @@
 
 python sambungkan.py <folder game> --place <placeId>          sambungkan yang belum, lalu periksa
 python sambungkan.py <folder game> --place <placeId> --cek    hanya periksa, tanpa mengklik
+python sambungkan.py ... --pakai-disk                         kalau isinya berbeda, src/ yang dipakai. Versi Studio disalin dulu
+
+Sambungannya putus setiap kali place ditutup, jadi jalankan lagi setelah Studio dibuka.
 
 Studio tidak punya perintah untuk ini, jadi skrip memakai mouse sungguhan. Ia menunggu sampai mouse dan keyboard diam, berhenti
 kalau owner menyelanya, lalu mengembalikan letak jendela. Layar tidak boleh terkunci. placeId 0 untuk place yang belum diunggah.
@@ -96,8 +99,14 @@ def di_disk(akar):
 
 
 def ringkas(skrip):
-    """Cukup untuk membandingkan: jenis dan panjang isinya."""
-    return {n: f"{j}{len(t.encode())}" for n, (j, t) in skrip.items()}
+    """Untuk membandingkan: jenis, panjang, dan sidik isinya. Hitungannya sama dengan yang di ISI."""
+    hasil = {}
+    for n, (j, t) in skrip.items():
+        h, isi = 0, t.encode()
+        for b in isi:
+            h = (h * 31 + b) % 4294967296
+        hasil[n] = f"{j}{len(isi)}-{h}"
+    return hasil
 
 
 def sidik(src):
@@ -107,6 +116,11 @@ def sidik(src):
 ISI = """
 local H = game:GetService("HttpService")
 local out = { place = game.PlaceId, folder = {} }
+local function sidik(t)
+	local h = 0
+	for i = 1, #t do h = (h * 31 + t:byte(i)) %% 4294967296 end
+	return string.format("%%d-%%d", #t, h)
+end
 for _, p in H:JSONDecode([==[%s]==]) do
 	local f = game:GetService(p[2]):FindFirstChild(p[1])
 	if not f and %s then f = Instance.new("Folder"); f.Name = p[1]; f.Parent = game:GetService(p[2]) end
@@ -116,7 +130,7 @@ for _, p in H:JSONDecode([==[%s]==]) do
 			local n, a = d.Name, d.Parent
 			while a ~= f do n = a.Name .. "/" .. n; a = a.Parent end
 			local jenis = if d:IsA("ModuleScript") then "M" elseif d.RunContext == Enum.RunContext.Client then "C" else "S"
-			isi[n] = jenis .. #(d.Source:gsub("\\r\\n", "\\n"))
+			isi[n] = jenis .. sidik((d.Source:gsub("\\r\\n", "\\n")))
 		end
 	end end
 	out.folder[p[1]] = { ada = f ~= nil, kelas = f and f.ClassName, isi = H:JSONEncode(isi) }
@@ -141,6 +155,11 @@ for _, x in H:JSONDecode([========[@DATA]========]) do
 	s.Parent = tempat
 end
 return "<<true>>"
+"""
+SUMBER = """
+local d = game:GetService("%s"):FindFirstChild("%s")
+for _, n in game:GetService("HttpService"):JSONDecode([==[%s]==]) do d = d:FindFirstChild(n) end
+return "<<" .. game:GetService("HttpService"):JSONEncode(d.Source) .. ">>"
 """
 KOSONGKAN = """
 game:GetService("%s"):FindFirstChild("%s"):ClearAllChildren()
@@ -209,6 +228,19 @@ def keadaan(s, game, buat=False):
     return r["place"], hasil
 
 
+def simpan_studio(s, game, n, layanan, d, tujuan):
+    """Salin skrip Studio yang isinya tidak sama dengan disk, supaya tidak ada yang hilang saat disk yang dipakai."""
+    disk = ringkas(di_disk(game / "src" / d / n))
+    isi = dict(json.loads(s.luau(ISI % (json.dumps(FOLDER), "false"))["folder"][n]["isi"]) or {})
+    for nama in sorted(k for k in isi if isi[k] != disk.get(k)):
+        teks = s.luau(SUMBER % (layanan, n, json.dumps(nama.split("/")))).replace("\r\n", "\n")
+        if ringkas({nama: (isi[nama][0], teks)})[nama] != isi[nama]:
+            keluar(1, f"{n}/{nama} di Studio tidak bisa disalin utuh, jadi tidak ada yang diganti.")
+        f = tujuan / n / f"{nama}{ {'S': '.server', 'C': '.client'}.get(isi[nama][0], '')}.luau"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(teks, encoding="utf-8", newline="\n")
+
+
 def isikan(s, game, n, layanan, d):
     """Buat skrip yang sama di folder Studio yang masih kosong, dikirim sedikit demi sedikit."""
     kiriman, besar = [], 0
@@ -221,15 +253,18 @@ def isikan(s, game, n, layanan, d):
             kiriman, besar = [], 0
 
 
-def jendela(nama):
-    """Nomor proses Studio yang judulnya cocok. Harus tepat satu."""
-    kode = "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Process RobloxStudioBeta | Select-Object Id,MainWindowTitle | ConvertTo-Json -Compress"
+def jendela(s, nama):
+    """Nomor proses Studio yang dipakai s.id. Judul jendelanya bisa nama place, bukan nama experience."""
+    kode = "[Console]::OutputEncoding=[Text.Encoding]::UTF8; ConvertTo-Json -Compress @(Get-Process RobloxStudioBeta | Select-Object Id,MainWindowTitle)"
     t = subprocess.run(["powershell", "-NoProfile", "-Command", kode], capture_output=True, encoding="utf-8").stdout.strip()
     d = json.loads(t or "[]")
-    d = [d] if isinstance(d, dict) else d
-    cocok = [x["Id"] for x in d if re.sub(r"^\W*|\W*- Roblox Studio$", "", x["MainWindowTitle"]) == re.sub(r"^\W*", "", nama)]
+    if len(d) == 1 and len(json.loads(s.alat("list_roblox_studios"))["studios"]) == 1:
+        return d[0]["Id"]
+    polos = lambda x: re.sub(r"^\W+|\W+$", "", x)
+    boleh = {polos(re.sub(r" \(placeId: \d+\)$", "", nama)), polos(s.luau('return "<<" .. game:GetService("HttpService"):JSONEncode(game.Name) .. ">>"'))}
+    cocok = [x["Id"] for x in d if polos(x["MainWindowTitle"].removesuffix(" - Roblox Studio")) in boleh]
     if len(cocok) != 1:
-        keluar(2, f"ada {len(cocok)} jendela Studio berjudul \"{nama}\". Buka tepat satu.")
+        keluar(2, f"ada {len(cocok)} jendela Studio yang cocok dengan \"{nama}\" dari {len(d)} yang terbuka. Tutup Studio yang lain.")
     return cocok[0]
 
 
@@ -250,7 +285,12 @@ def klik(s, pid, game, perlu, kini, a):
         kata = baris.strip().split(" ", 2)
         if kata[0] == "PILIH":
             n = kata[1]
-            if kini[n] == "kosong" and n not in diisi:
+            if kini[n] in ("kosong", "ganti") and n not in diisi:
+                if kini[n] == "ganti":
+                    if n in tersambung(s, game, n):  # folder yang tersambung tidak boleh dikosongkan
+                        jawab(False)
+                        continue
+                    s.luau(KOSONGKAN % (letak[n][0], n))
                 diisi.add(n)
                 isikan(s, game, n, *letak[n])
             jawab(s.luau(PILIH % (letak[n][0], n)))
@@ -276,6 +316,7 @@ def main():
     p.add_argument("folder", type=pathlib.Path)
     p.add_argument("--place", type=int, required=True, help="placeId DEV yang tercatat di STATUS.md")
     p.add_argument("--cek", action="store_true")
+    p.add_argument("--pakai-disk", action="store_true", help="isi Studio yang berbeda diganti dengan src/, setelah disalin ke .versi-studio/")
     p.add_argument("--diam", type=int, default=20, help="detik tanpa mouse dan keyboard sebelum mulai")
     p.add_argument("--tunggu", type=int, default=480, help="paling lama menunggu diam, dalam detik")
     p.add_argument("--gambar", type=pathlib.Path, help="folder untuk tangkapan layar, kalau perlu mencari sebab gagal")
@@ -301,11 +342,22 @@ def main():
         _, kini = keadaan(s, game, buat=not a.cek)
         sudah = tersambung(s, game)
         bentrok = {n: k for n, k in kini.items() if k not in ("sama", "kosong") and n not in sudah}
+        if bentrok and not (a.pakai_disk and not a.cek and all(k.startswith("isi Studio") for k in bentrok.values())):
+            keluar(2, "; ".join(f"{n}: {k}" for n, k in bentrok.items()) + ". Tidak ada yang diubah, supaya tidak ada kode yang tertimpa. "
+                      "Kalau src/ yang benar, jalankan lagi dengan --pakai-disk.")
         if bentrok:
-            keluar(2, "; ".join(f"{n}: {k}" for n, k in bentrok.items()) + ". Tidak ada yang diubah, supaya tidak ada kode yang tertimpa.")
+            simpanan = game / ".versi-studio"
+            tujuan = simpanan / time.strftime("%Y%m%d-%H%M%S")
+            for n, l, d in FOLDER:
+                if n in bentrok:
+                    simpan_studio(s, game, n, l, d, tujuan)
+                    kini[n] = "ganti"
+            if tujuan.exists():
+                (simpanan / ".gitignore").write_text("*\n", encoding="utf-8")
+                print(f"Versi Studio yang berbeda disalin ke {tujuan.relative_to(game).as_posix()}.", flush=True)
         perlu, sebab = [n for n, _, _ in FOLDER if n not in sudah], None
         if perlu and not a.cek:
-            pid, src = jendela(cocok[0]["name"]), game / "src"
+            pid, src = jendela(s, cocok[0]["name"]), game / "src"
             print(f"Menyambungkan {', '.join(perlu)}. Menunggu mouse dan keyboard diam {a.diam} detik.", flush=True)
             sebelum = sidik(src)
             with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
