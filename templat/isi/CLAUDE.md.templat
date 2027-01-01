@@ -28,9 +28,9 @@ Perbedaan yang sudah diketahui antara skill pihak ketiga dan dokumentasi Roblox 
 
 ## Script Sync
 
-Yang disambungkan empat folder ini, bukan service tempatnya berada. Buat dulu foldernya di Studio, lalu sambungkan **satu per satu**: klik kanan foldernya, pilih **Script Sync > Sync with Directory…**, lalu pilih pasangannya di komputer.
+Agent yang menyambungkan, dengan `kit/sambungkan.py` dari plugin. Langkahnya di `persiapan.md` milik `game-director`. Yang tersambung empat folder ini, bukan service tempatnya berada:
 
-| Klik kanan folder | Letaknya di Studio | Pilih di komputer |
+| Folder | Letaknya di Studio | Pasangannya di komputer |
 | --- | --- | --- |
 | `Server` | `ServerScriptService` | `src/server` |
 | `Shared` | `ReplicatedStorage` | `src/shared` |
@@ -38,10 +38,10 @@ Yang disambungkan empat folder ini, bukan service tempatnya berada. Buat dulu fo
 | `First` | `ReplicatedFirst` | `src/first` |
 
 - Studio memakai subfolder dengan nama yang sama, jadi `Server` tersimpan di `src/server/Server`. Jangan memilih subfolder itu.
-- Saat pertama menyambungkan, pilih **Keep Disk**.
+- Kalau Studio bertanya versi mana yang dipakai, yang benar **Disk version**. Pilihan awalnya, **Keep Studio version**, menghapus berkas di komputer. Owner yang mengkliknya.
 - `Nama.luau` ModuleScript, `Nama.server.luau` Script server, `Nama.client.luau` Script dengan RunContext Client.
 - Skrip yang disinkronkan tidak diberi attribute, tag, atau anak selain skrip, karena tidak tersimpan ke disk.
-- Setelah `git pull` atau pindah branch dengan Studio tertutup, pilih **Keep Disk**. Kalau ada skrip yang diedit di Studio sejak commit terakhir, tinjau dulu perbedaannya.
+- Setelah `git pull` atau pindah branch dengan Studio tertutup, pertanyaan yang sama muncul: pilih **Disk version**. Kalau ada skrip yang diedit di Studio sejak commit terakhir, tinjau dulu perbedaannya.
 
 ## Kit dasar
 
@@ -56,4 +56,5 @@ Yang disambungkan empat folder ini, bukan service tempatnya berada. Buat dulu fo
 - Game ini berdiri sendiri. Jangan membaca, membandingkan, atau menyebut game owner yang lain, kecuali owner memintanya.
 - Studio MCP hanya untuk game DEV. Cocokkan placeId dengan STATUS.md sebelum mengubah apa pun.
 - Publish, uang atau Robux, menghapus karya owner, dan mengirim repo ke internet selalu ditanyakan dulu.
+- Berkas sementara ditulis di folder baru dan dibiarkan. Menghapus (`rm`, `Remove-Item`) menunggu izin owner, jadi bisa menghentikan pekerjaan saat owner pergi.
 - Selesai berarti sudah dicoba. Kalau belum, tulis di "Belum diuji".

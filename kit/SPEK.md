@@ -18,7 +18,7 @@ python "<PLUGIN>/kit/pasang.py" "<folder game>"
 
 Hanya untuk folder dari templat plugin. Game lama yang masuk lewat `rombak` memindahkan bagian kit satu per satu, dan `pasang.py` menolaknya.
 
-Pemasangan berhenti tanpa mengubah apa pun kalau ada berkas kit yang diubah di game. Versinya dicatat di STATUS.md (`Versi kit`) dan `docs/studio/kit.json`. Setelah memasang, buat folder `Server`, `Shared`, `Client`, dan `First` di Studio, lalu sambungkan satu per satu dengan Script Sync. Langkahnya di `skills/game-director/references/persiapan.md`.
+Pemasangan berhenti tanpa mengubah apa pun kalau ada berkas kit yang diubah di game. Versinya dicatat di STATUS.md (`Versi kit`) dan `docs/studio/kit.json`. Setelah memasang, buat folder `Server`, `Shared`, `Client`, dan `First` di Studio, lalu sambungkan satu per satu dengan Script Sync. Keduanya dikerjakan `kit/sambungkan.py`. Langkahnya di `skills/game-director/references/persiapan.md`.
 
 ## Siapa memiliki berkas mana
 
@@ -174,7 +174,7 @@ python kit/uji/rakit.py --game horor --place <berkas>.rbxlx    merakit ruang uji
 
 Folder alat berisi tiga unduhan resmi yang tidak ikut plugin: `luau` dari github.com/luau-lang/luau (0.751), `luau-lsp` dari github.com/JohnnyMorganz/luau-lsp (1.71.0), dan `globalTypes.d.luau` dari luau-lsp.pages.dev.
 
-Studio menolak mengambil kode dari alamat lokal, jadi folder uji disambungkan ke place uji dengan Script Sync: buat dulu folder Server, Shared, Client, dan First di Studio, pilih keempatnya sekaligus, lalu Keep Disk. Sekaligus hanya bisa di sini, karena keempatnya ada di satu folder uji. Di folder game, sambungkan satu per satu.
+Studio menolak mengambil kode dari alamat lokal, jadi folder uji disambungkan ke place uji dengan Script Sync: buat dulu folder Server, Shared, Client, dan First di Studio, pilih keempatnya sekaligus, lalu Disk version. Sekaligus hanya bisa di sini, karena keempatnya ada di satu folder uji. Di folder game, sambungkan satu per satu.
 
 `kit/uji/game` adalah game uji: dunia kecil, koin, peti di balik tembok, dan 3.000 semak supaya loading punya pekerjaan. Semuanya dibuat saat game berjalan. Agent bertanya lewat `ServerStorage.KitTest` dan `ReplicatedStorage.KitTestClient`. Hanya dipakai di place uji, tidak pernah di game sungguhan.
 

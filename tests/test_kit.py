@@ -151,5 +151,28 @@ class Pasang(unittest.TestCase):
                 self.assertNotIn("__mode", f.read_text(encoding="utf-8"), f)
 
 
+
+class Sambungkan(unittest.TestCase):
+    """Bagian yang bisa diperiksa tanpa Studio. Kliknya dicoba sendiri di Studio."""
+
+    def test_jenis_skrip_dan_baris(self):
+        sys.path.insert(0, str(AKAR / "kit"))
+        self.addCleanup(sys.path.remove, str(AKAR / "kit"))
+        import sambungkan
+        with tempfile.TemporaryDirectory() as t:
+            akar = pathlib.Path(t)
+            (akar / "Kit").mkdir()
+            (akar / "Main.server.luau").write_bytes(b"a\r\nb")
+            (akar / "Kit/Hud.client.luau").write_bytes(b"c")
+            (akar / "Kit/Data.luau").write_bytes("é".encode())
+            self.assertEqual(sambungkan.ringkas(sambungkan.di_disk(akar)), {"Main": "S3", "Kit/Hud": "C1", "Kit/Data": "M2"})
+
+    def test_tanpa_kit_berhenti_sebelum_membuka_studio(self):
+        with tempfile.TemporaryDirectory() as t:
+            r = subprocess.run([sys.executable, str(AKAR / "kit/sambungkan.py"), t, "--place", "1"], capture_output=True, text=True, encoding="utf-8")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("pasang.py" if sys.platform == "win32" else "Windows", r.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

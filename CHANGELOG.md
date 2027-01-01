@@ -12,6 +12,7 @@ Versi pertama. Isinya disalin sekali dari `roblox-autopilot` 0.6.1, lalu aturan 
 - Skill baru `horor` berisi cerita dan bab, ritme takut, monster, kejar dan mati, teka-teki, main bersama, suara, cahaya, kamera, dan pilihan nyaman.
 - **Gerbang uji seram.** Setelah bab pertama, produksi berhenti sampai orang sungguhan mencobanya. Lembar isiannya bisa dicetak, batas lulusnya dikunci sebelum uji, dan agent tidak boleh mengisi atau menebak jawaban.
 - `batas-dan-rating` menggantikan aturan umur anak. Semua batas belanja lama tetap berlaku, termasuk untuk 18+.
+- **Script Sync disambungkan sendiri.** Agent menjalankan `kit/sambungkan.py`, jadi owner tidak perlu mengklik folder satu per satu. Layar tidak boleh terkunci, dan skripnya menunggu sampai mouse tidak dipakai.
 - Rubrik audit memakai ukuran game cerita: lanjut ke bab berikutnya, tamat, dan alasan kembali.
 
 **Kit 1.4.0**

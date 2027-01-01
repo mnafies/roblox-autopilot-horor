@@ -30,6 +30,7 @@ Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 
 - **Dashboard di browser**: 52 dari 52 pemeriksaan lulus di `localhost:7980`, sambil dashboard `roblox-autopilot` menyala di 7979.
 - **Pemasangan** lewat `marketplace add` dan `install` dengan `--scope local` berhasil dari salinan repo ini di komputer.
 - README, CHANGELOG, dan `docs/POLA-GENRE.md`.
+- **Script Sync tanpa owner** (`kit/sambungkan.py`, permintaan owner). Dicoba di Studio dengan place kosong: kit lengkap 116 berkas tersambung dalam 74 detik dan semua berkas tetap sama. Dijalankan ulang selesai dalam 4 detik tanpa mengklik, dan placeId yang salah ditolak.
 
 ## "Selesai jika"
 
@@ -73,7 +74,11 @@ Tidak ada. Menunggu owner.
 - **Lobby di server Roblox asli:** pindah ke server cerita dan kembali, undangan, party, dua server lobby, "Rejoin", dan pembaruan saat orang bermain. Di Studio, pindah server dan daftar teman dimainkan oleh ruang uji. Butuh dua place yang diunggah dan akun kedua.
 - Modul horor dengan empat pemain sekaligus, di server Roblox asli, dan di HP asli. Empat jendela pemain membuat memori komputer ini habis, jadi dihentikan di tiga.
 
+- **`sambungkan.py`:** layar terkunci, monitor dimatikan, beberapa jendela Studio, place yang sudah diunggah, tema gelap Studio, dan Windows berbahasa lain.
+
 ## Keputusan
+
+- `sambungkan.py` tidak pernah mengklik pertanyaan "Instances in Studio don't match files on disk", dan tidak mengosongkan folder Studio setelah tombolnya ditekan. Saat dicoba, keduanya bisa menghapus kode di disk. Catatan sync di registry tidak dipakai sebagai bukti, karena Studio terlambat menulisnya.
 
 - Plugin baru yang berdiri sendiri, bukan tambahan untuk `roblox-autopilot` (owner, 1 Januari 2027). Jangan menulis `dependencies` ke sana.
 - `roblox-autopilot` tidak diubah dari repo ini. Tidak ada penyamaan otomatis di antara keduanya.

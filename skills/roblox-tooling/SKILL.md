@@ -13,7 +13,7 @@ or CI must build places. Folder layout: `CLAUDE.md` of the game.
 
 | Need | Use |
 | --- | --- |
-| Edit scripts in an external editor / git for code only; keep Studio as source of truth; Team Create | **Studio Script Sync** (built in: right-click a folder → **Script Sync > Sync with Directory…**; games made with this plugin follow `persiapan.md` of `game-director`) |
+| Edit scripts in an external editor / git for code only; keep Studio as source of truth; Team Create | **Studio Script Sync** (built in: right-click a folder → **Script Sync > Sync to...**; games made with this plugin run `kit/sambungkan.py`, see `persiapan.md` of `game-director`) |
 | Whole project as files, file system is the source of truth, CI builds, packages | **Rojo** (`rojo serve` + Studio plugin) |
 
 Script Sync syncs only `Script`/`LocalScript`/`ModuleScript`/`Folder` (≤ 10,000 scripts per synced

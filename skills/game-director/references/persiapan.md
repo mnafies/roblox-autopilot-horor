@@ -14,24 +14,33 @@
 - **Restricted 18+:** sebelum unggahan pertama, pastikan owner dan semua yang ikut membuat sudah terverifikasi 18+ di Roblox.
 - **Pemilik game diputuskan sebelum unggahan pertama:** akun pribadi atau grup Roblox. Aset, pass, dan data menempel pada pemiliknya, jadi mengubahnya belakangan merepotkan. Jelaskan bedanya singkat, lalu DEV dan LIVE memakai pemilik yang sama.
 - **Cadangan di luar komputer:** semua karya ada di satu komputer. Tanyakan sekali apakah owner mau menyimpan repo game ke tempat pribadi, misalnya GitHub privat. Jangan mengirim ke mana pun tanpa persetujuan owner. `cek` juga melaporkan sisa ruang disk.
-- Sebelum `buat`: cek ulang MCP yang dipakai, izin, dan setelan yang harus owner klik sendiri, termasuk place DEV yang sudah tersimpan, Script Sync, avatar **R15 Only**, dan izin unggah aset. Minta yang kurang dalam satu pesan, dengan langkah kliknya.
+- Sebelum `buat`: cek ulang MCP yang dipakai, izin, dan setelan yang harus owner klik sendiri, termasuk place DEV yang sudah tersimpan, avatar **R15 Only**, dan izin unggah aset. Minta yang kurang dalam satu pesan, dengan langkah kliknya.
 - Jalankan juga cadangan sesuai jadwal di skill `cadangan`.
 
 ## Menyambungkan Script Sync
 
-Dikerjakan sekali, setelah kit terpasang di disk dan sebelum kode pertama dicoba. Yang disambungkan **foldernya**, bukan service tempat folder itu berada.
+Dikerjakan sekali per place, setelah kit terpasang di disk dan sebelum kode pertama dicoba. **Agent yang menyambungkan, bukan owner:**
 
-1. Agent membuat empat folder kosong di place DEV lewat `execute_luau` (mode Edit), kalau belum ada: `Server` di `ServerScriptService`, `Shared` dan `Client` di `ReplicatedStorage`, `First` di `ReplicatedFirst`. Periksa bahwa keempatnya sudah ada sebelum menghubungi owner.
-2. Minta owner menyambungkannya **satu per satu**: buka tanda panah di Explorer sampai foldernya terlihat, klik kanan folder itu, pilih **Script Sync > Sync with Directory…**, lalu pilih pasangannya. Tulis alamat lengkapnya di pesan:
+```text
+python "<PLUGIN>/kit/sambungkan.py" . --place <placeId DEV>
+```
 
-   | Klik kanan folder | Letaknya di Studio | Pilih di komputer |
-   | --- | --- | --- |
-   | `Server` | `ServerScriptService` | `src/server` |
-   | `Shared` | `ReplicatedStorage` | `src/shared` |
-   | `Client` | `ReplicatedStorage` | `src/client` |
-   | `First` | `ReplicatedFirst` | `src/first` |
+- Skripnya membuat keempat folder, mengisinya, mengklik menu Studio, lalu membuktikan sambungannya dengan berkas kecil. Ia memakai mouse sungguhan, jadi menunggu mouse dan keyboard diam 20 detik. Jalankan dengan batas waktu 10 menit.
+- **Syaratnya:** Windows, Studio terbuka dalam mode Edit, panel Explorer terlihat, dan layar tidak terkunci. Beri tahu owner sebelum ia pergi: matikan monitornya saja, jangan mengunci layar.
+- **Kode keluar 0:** lanjutkan. `--cek` memeriksa ulang tanpa mengklik, misalnya di awal sesi.
+- **Kode keluar 2:** layar terkunci, sedang dipakai, atau isi Studio dan disk berbeda. Tulis di "Menunggu owner", kerjakan tugas lain yang tidak butuh Studio, lalu coba lagi setelah satu tugas selesai.
+- **Kode keluar 1:** baca sebabnya, perbaiki, lalu coba sekali lagi dengan `--gambar <folder sementara>` untuk melihat layarnya. Gagal lagi: minta owner memakai cara di bawah.
+- Jangan mengklik sendiri jendela "Instances in Studio don't match files on disk", dan jangan menghapus folder yang tersambung. Keduanya bisa menghapus kode di disk.
 
-3. Berhenti di `src/server`, jangan masuk ke `src/server/Server`, karena Studio mencari subfolder dengan nama yang sama sendiri. Kalau ditanya, pilih **Keep Disk**, karena folder di Studio masih kosong.
-4. Setelah owner menjawab, periksa bahwa keempat folder berisi skrip dari disk, dan tidak ada folder baru di `src/`. Folder seperti `src/server/ServerScriptService` berarti yang disambungkan service-nya: minta owner menghentikan sambungan itu dulu, lalu ulangi langkah 2.
+**Dengan tangan, hanya kalau skripnya tidak bisa.** Yang disambungkan foldernya, bukan service tempat folder itu berada. Minta owner mengerjakannya **satu per satu**: klik kanan folder di Explorer, pilih **Script Sync > Sync to...**, lalu pilih pasangannya. Tulis alamat lengkapnya di pesan:
 
-Kalau CLAUDE.md game masih berisi petunjuk lama ("klik kanan tiap folder" tanpa menyebut foldernya), pakai langkah di sini dan ganti bagian itu dengan tabel di atas.
+| Klik kanan folder | Letaknya di Studio | Pilih di komputer |
+| --- | --- | --- |
+| `Server` | `ServerScriptService` | `src/server` |
+| `Shared` | `ReplicatedStorage` | `src/shared` |
+| `Client` | `ReplicatedStorage` | `src/client` |
+| `First` | `ReplicatedFirst` | `src/first` |
+
+Berhenti di `src/server`, jangan masuk ke `src/server/Server`. Kalau Studio bertanya versi mana yang dipakai, pilih tab **Disk version** dulu. Pilihan awalnya, **Keep Studio version**, menghapus berkas di komputer. Sesudahnya jalankan skrip tadi dengan `--cek`.
+
+Kalau CLAUDE.md game masih berisi petunjuk lama (meminta owner mengklik, atau menyebut "Sync with Directory"), pakai langkah di sini dan perbarui bagian itu.
