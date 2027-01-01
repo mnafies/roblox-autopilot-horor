@@ -15,5 +15,8 @@ RobloxBackup/
 *.rbxlx
 *.blend1
 
+art-source/suara/blind/
+art-source/suara/private/
+art-source/suara/takes/**/*.wav
 __pycache__/
 node_modules/

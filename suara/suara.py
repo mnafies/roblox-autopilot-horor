@@ -164,6 +164,8 @@ def tanpa_dengung(a, r, batas=70):
 
 def rapikan(a, r, ucapan):
     """Sunyi di ujung dipotong, desis di jeda diturunkan (hanya ucapan), lalu kerasnya disamakan."""
+    if r < 12000 or len(a) < r // 5:
+        raise Salah("WAV harus minimal 12 kHz dan 0,2 detik")
     a, n = tanpa_dengung(a, r), r // 100
     db = keras(a, n)
     if len(db) < 20 or max(db) < -65:
@@ -186,6 +188,8 @@ def rapikan(a, r, ucapan):
 
 
 def ukur(a, r):
+    if r < 12000 or len(a) < r // 10:
+        raise Salah("WAV harus minimal 12 kHz dan 0,1 detik")
     n = r // 50
     db = keras(a, n)
     acuan = persen(db, .9)
@@ -322,7 +326,7 @@ def tujuan(keluaran, jumlah, benih):
 def catat(p, **isi):
     p.parent.mkdir(parents=True, exist_ok=True)
     with open(p.parent / "SUMBER.jsonl", "a", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps({"berkas": p.name, **isi, "lisensi": "Apache-2.0", "tanggal": datetime.date.today().isoformat()}, ensure_ascii=False) + "\n")
+        f.write(json.dumps({"berkas": p.name, **isi, "lisensi": "Apache-2.0", "cakupan": "model sumber saja, periksa hak hasil dan acuan", "tanggal": datetime.date.today().isoformat()}, ensure_ascii=False) + "\n")
 
 
 def tiap(daftar, buat):
@@ -339,7 +343,7 @@ def tiap(daftar, buat):
     return hasil
 
 
-def ucapan(teks, bahasa, keluaran, tokoh="", contoh="", lemah="", rasa="", jumlah=1, benih=7):
+def ucapan(teks, bahasa, keluaran, tokoh="", contoh="", lemah="", rasa="", jumlah=1, benih=7, *, sinema=False):
     teks = " ".join(teks.split())
     if bahasa not in ASAL:
         raise Salah("bahasa: id atau en")
@@ -351,11 +355,13 @@ def ucapan(teks, bahasa, keluaran, tokoh="", contoh="", lemah="", rasa="", jumla
     if lemah not in LEMAH:
         raise Salah("lemah: sedang atau parah")
     m = CERIA.search(f"{tokoh} {rasa}")
-    if m:
+    if m and not sinema:
         raise Salah(f"'{m[0]}' tidak dipakai di game horor ini. Semua tokoh lemas dan ketakutan, jadi tulis arahannya tanpa kata itu.")
-    if BISIK.search(f"{tokoh} {rasa}"):
+    if not sinema and BISIK.search(f"{tokoh} {rasa}"):
         raise Salah("Jangan minta berbisik: suaranya terlalu pelan, dan desisnya ikut naik saat dikeraskan. Pakai lemah: parah.")
     arahan = ", ".join(x.strip(" ().") for x in ([tokoh, ASAL[bahasa]] if tokoh else []) + [LEMAH[lemah], rasa] if x.strip(" ()."))
+    if sinema:
+        arahan = ", ".join(filter(None, (tokoh, rasa)))
     acuan = berkas(contoh, False) if contoh else None
     nada = ukur(*baca(acuan))["nada_Hz"] if acuan else None
     daftar = tujuan(keluaran, jumlah, benih)
@@ -374,7 +380,7 @@ def ucapan(teks, bahasa, keluaran, tokoh="", contoh="", lemah="", rasa="", jumla
         u = ukur(*baca(p))
         u["kata_per_detik"] = round(len(re.findall(r"[^\W\d_]{2,}", teks)) / u["detik"], 1)
         ingat = (["ada kata yang mungkin salah atau hilang"] if cocok < .85 else []) + (["lebih dari 6 detik, bagi dua"] if u["detik"] > 6.5 else []) + \
-                (["terlalu cepat untuk orang yang lemas. Tambah jeda ... di kalimatnya, atau pakai lemah: parah"] if u["kata_per_detik"] > CEPAT else []) + \
+                (["terlalu cepat untuk orang yang lemas. Tambah jeda ... di kalimatnya, atau pakai lemah: parah"] if not sinema and u["kata_per_detik"] > CEPAT else []) + \
                 (["desisnya masih terdengar"] if u["jarak_ke_desis_dB"] < 40 else []) + \
                 ([f"nadanya jauh dari contoh ({nada} Hz), bisa terdengar seperti orang lain"] if nada and u["nada_Hz"] and not .8 < u["nada_Hz"] / nada < 1.25 else [])
         return {**u, "terdengar": terdengar, "cocok": cocok, **({"periksa": ingat} if ingat else {})}
@@ -433,7 +439,8 @@ ALAT = {
                "Pertama rancang suaranya dengan `tokoh`, biarkan owner memilih, lalu pakai berkas pilihan itu sebagai `contoh` untuk semua ucapan berikutnya di kedua bahasa.",
                {"teks": {**S, "description": "Kalimatnya saja. Indonesia: bahasa sehari-hari (denger, matiin), bukan baku. Pakai ... untuk jeda"}, "bahasa": {**S, "enum": ["id", "en"]},
                 "keluaran": KELUARAN, "tokoh": {**S, "description": "Suara baru, dalam bahasa Inggris: umur, jenis kelamin, ciri suara. Misalnya: a man in his thirties, hoarse low voice. Jangan meniru orang sungguhan"},
-                "contoh": {**S, "description": "WAV suara tokoh yang sudah dipilih owner"}, "lemah": {**S, "enum": ["sedang", "parah"], "description": "Bawaan: sedang untuk tokoh, parah untuk contoh"},
+                "izin_sintetis": {"type": "boolean", "description": "Hanya true setelah memeriksa izin komersial acuan sintetis"},
+                "contoh": {**S, "description": "WAV sintetis yang disetujui, wajib izin_sintetis"}, "lemah": {**S, "enum": ["sedang", "parah"], "description": "Bawaan: sedang untuk tokoh, parah untuk contoh"},
                 "rasa": {**S, "description": "Arahan tambahan dalam bahasa Inggris, misalnya: on the verge of tears"}, **JUMLAH}, ["teks", "bahasa", "keluaran"], False),
     "efek": (efek, "Buat efek suara alami dari penjelasan rinci, misalnya pintu tua dengan engsel berkarat. Bukan untuk musik atau kata-kata.",
              {"teks": {**S, "description": "Bahasa Inggris, rinci: benda, bahan, gerak, urutan kejadian, jarak, dan ruangannya"}, "keluaran": KELUARAN,
@@ -469,6 +476,11 @@ def panggil(nama, isi):
     asing, hilang = set(isi) - set(bidang), [w for w in wajib if w not in isi]
     if asing or hilang:
         raise Salah(f"bidang tidak dikenal: {sorted(asing)}" if asing else f"bidang belum diisi: {hilang}")
+    if nama == "ucapan":
+        isi = isi.copy()
+        izin = isi.pop("izin_sintetis", False)
+        if isi.get("contoh") and izin is not True:
+            raise Salah("Contoh harus suara sintetis berizin. Periksa bukti dan isi izin_sintetis.")
     if nama == "cek":
         return cek()
     if nama == "hasil":

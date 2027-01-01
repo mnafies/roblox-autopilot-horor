@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "cast": {
+    "Mira": {
+      "age": "adult 30 to 40",
+      "voice": "low warm alto",
+      "personality": "protective",
+      "style": "conversational",
+      "range": "restrained to desperate",
+      "delivery": "short breaths, close, avoid shouting",
+      "model": "VoxCPM2",
+      "license": "Apache-2.0 upstream models",
+      "rights": "",
+      "commercial": false,
+      "seeds": [
+        7,
+        21
+      ],
+      "id-ID": {
+        "accent": "native Indonesian from Jakarta",
+        "pronunciation": "Ibu with a clear final u"
+      },
+      "en-US": {
+        "accent": "native US English",
+        "pronunciation": "Mom, short open vowel"
+      }
+    }
+  },
+  "lines": {
+    "Door01": {
+      "speaker": "Mira",
+      "scene": "C01 entrance",
+      "context": "someone knocking outside",
+      "intent": "protect a younger sibling",
+      "effect": "room",
+      "id-ID": {
+        "text": "Jangan buka. Itu bukan suara Ibu.",
+        "emotion": "fear",
+        "intensity": "restrained",
+        "pace": "quick then slow",
+        "emphasis": "bukan",
+        "pause": "after buka"
+      },
+      "en-US": {
+        "text": "Keep it shut. That's not Mom.",
+        "emotion": "fear",
+        "intensity": "urgent",
+        "pace": "quick then slow",
+        "emphasis": "not",
+        "pause": "after shut"
+      }
+    }
+  }
+}
