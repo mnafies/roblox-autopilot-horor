@@ -58,6 +58,19 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/writer.py",
+              "claude"
+            ],
+            "timeout": 120
+          }
+        ]
       }
     ],
     "PermissionRequest": [

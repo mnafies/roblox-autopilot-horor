@@ -126,7 +126,7 @@ const cap = (teks, macam = "") => h(`span.cap${macam && `.${macam}`}`, {}, teks)
 const tabelData = (t) => h(".gulir", {}, h("table", {},
   h("thead", {}, h("tr", {}, t.kepala.map((k) => h("th", {}, k)))),
   h("tbody", {}, t.baris.map((b) => h("tr", {}, b.map((s) => h("td", {}, baris(s))))))));
-const perintah = (teks, label) => h("button", { type: "button", onclick: () => salin(teks, "Tersalin. Tempel di Claude Code.") }, label ?? "Salin ", h("code", {}, teks));
+const perintah = (teks, label) => h("button", { type: "button", onclick: () => salin(teks, "Tersalin. Tempel di sesi aktif.") }, label ?? "Salin ", h("code", {}, teks));
 
 function kepala(judul, keterangan, ...kanan) {
   return h("div.kepala", {}, h("div", { style: { display: "grid", gap: "8px" } }, h("h1", {}, judul), keterangan && h("p.redup", {}, keterangan)), h(".deret", {}, kanan));
@@ -332,29 +332,38 @@ function halamanSemua({ proyek: semua, tahap }) {
 const namaTahap = (t) => ({ A: "tanya ide", B: "pilih arah", C: "rancangan" })[t] ?? t;
 
 function pemakaian(u) {
-  if (!u || u.observed_tokens == null) return h("p.redup", {}, "Pemakaian model belum terukur.");
-  const angka = n => n.toLocaleString("id-ID");
-  return h("section", {}, h("h2", {}, `Pemakaian tercatat ? ${u.utc_month} UTC`),
-    h("p", {}, `${angka(u.observed_tokens)} token termasuk cache. Data bisa belum lengkap.`),
-    u.groups.map(g => h("p.kecil", {}, `${g.role} ? ${g.model} ? ${g.billing} ? masuk ${angka(g.input_tokens)} ? keluar ${angka(g.output_tokens)} ? cache baca ${angka(g.cache_read_input_tokens)} ? tulis ${angka(g.cache_creation_input_tokens)}`)),
+  if (!u) return h("p.redup", {}, "Pemakaian model belum terukur.");
+  const angka = n => n == null ? "tidak dilaporkan" : n.toLocaleString("id-ID");
+  return h("section", {}, h("h2", {}, `Pemakaian tercatat · ${u.utc_month} UTC`),
+    h("p", {}, Object.entries(u.by_platform).map(([name, n]) => `${name} ${n == null ? "belum terukur" : angka(n)}`).join(" · "), " token termasuk cache. Data bisa belum lengkap."),
+    h("p.kecil", {}, `Batas ${u.platform} · ${u.monthly_tokens ? angka(u.monthly_tokens) : "belum diatur"} token · anggaran bersama ${u.monthly_idr ? "Rp" + angka(u.monthly_idr) : "belum diatur"}`),
+    u.groups.map(g => h("p.kecil", {}, `${g.platform} · ${g.role} · ${g.model} · ${g.billing} · masuk ${angka(g.input_tokens)} · keluar ${angka(g.output_tokens)} · cache baca ${angka(g.cache_read_input_tokens)} · tulis ${angka(g.cache_creation_input_tokens)}`)),
     h("p.redup", {}, u.estimated_api_idr == null ? "Estimasi API belum tersedia." : `Estimasi API Rp${angka(u.estimated_api_idr)}.`,
       u.reported_spend_idr != null && ` Pengeluaran dilaporkan Rp${angka(u.reported_spend_idr)}.`),
     u.skipped_records > 0 && h("p.peringatan", {}, "Sebagian data tidak dapat dibaca."));
 }
 
 function halamanRingkasan(d) {
-  const s = d.status, tunggu = [...s.menunggu];
-  const m = d.aktivitas.menunggu;
+  const codex = d.handoff?.platform === "codex";
+  const command = text => codex && text ? text.replace("/roblox-autopilot-horor:", "Gunakan skill horor-") : text;
+  const s = { ...d.status, perintah: command(d.status.perintah) };
+  const tunggu = s.menunggu.map(x => ({ ...x, jawab: command(x.jawab) }));
+  const m = !codex && d.aktivitas.menunggu;
   if (m) tunggu.unshift({ teks: `${m.pesan} Buka Claude Code untuk menjawabnya.`, jawab: "", sejak: m.sejak });
   const baru = d.catatan.filter((c) => !/^(selesai|ditolak)/.test(c.status));
   return [
-    h("div", { style: { display: "grid", gap: "6px" } }, h("h1", {}, s.judul), aktivitas(d.aktivitas)),
+    h("div", { style: { display: "grid", gap: "6px" } }, h("h1", {}, s.judul), !codex && aktivitas(d.aktivitas)),
+    d.handoff && h("section", {}, h("h2", {}, "Studio · ", d.handoff.platform || "bebas"),
+      h("p", {}, d.handoff.bound ? "Sesi terikat" : "Belum terikat", " · Checkpoint ", waktu(d.handoff.checkpoint.time),
+        " · ", d.handoff.checkpoint.head.slice(0, 8), d.handoff.checkpoint.dirty ? " · perubahan lokal" : ""),
+      d.handoff.capabilities && h("p.kecil", {}, "Terdeteksi lokal saat cek (belum membuktikan koneksi) · ",
+        [...d.handoff.capabilities.detected, ...d.handoff.capabilities.configured].join(", ") || "tidak ada")),
     pemakaian(d.pemakaian),
     s.peringatan.map((p) => h("p.peringatan", {}, p)),
     tunggu.length ? h("section.giliran", {}, h("h2", {}, "Giliran kamu"), h("ul", {}, tunggu.map((x) => h("li", {}, md(x.teks),
       x.sejak && h("p.kecil", {}, "Menunggu sejak ", waktu(x.sejak)),
-      x.jawab && h("button", { type: "button", onclick: () => salin(x.jawab, "Tersalin. Tempel di Claude Code.") }, `Salin jawaban: ${x.jawab}`)))))
-      : h("section", {}, h("h2", {}, "Tidak ada yang menunggu kamu"), s.perintah && h("p.redup", {}, "Kalau agent sedang berhenti, lanjutkan dengan perintah berikut di Claude Code.")),
+      x.jawab && h("button", { type: "button", onclick: () => salin(x.jawab, "Tersalin. Tempel di sesi aktif.") }, `Salin jawaban: ${x.jawab}`)))))
+      : h("section", {}, h("h2", {}, "Tidak ada yang menunggu kamu"), s.perintah && h("p.redup", {}, "Kalau agent sedang berhenti, lanjutkan dengan perintah berikut di sesi aktif.")),
     h("section", {}, h("h2", {}, `Tahap sekarang: ${namaTahap(s.tahap)}`), ciri(s), s.langkah && h("p", {}, "Langkah terakhir: ", baris(s.langkah)),
       s.tahap_ke !== null && tangga(TAHAP, s.tahap_ke, tanggalTahap(s.riwayat_tahap)),
       batang(d.progres), s.perintah && h(".deret", {}, perintah(s.perintah, "Salin perintah berikutnya "))),
@@ -365,7 +374,7 @@ function halamanRingkasan(d) {
       bagian("Belum diuji", s.belum_diuji ? h("div", {}, cap("Belum terbukti", "waspada"), md(s.belum_diuji)) : sunyi("Tidak ada catatan tentang yang belum diuji.")),
       s.berikutnya && bagian("Berikutnya", md(s.berikutnya))),
     h("section", {}, h(".kepala", {}, h("h2", {}, "Catatan kamu"), tombolCatatan("umum", "Tulis catatan umum")),
-      baru.length > 0 && h(".deret", {}, `${baru.length} belum dikerjakan.`, perintah("/roblox-autopilot-horor:revisi")),
+      baru.length > 0 && h(".deret", {}, `${baru.length} belum dikerjakan.`, perintah(command("/roblox-autopilot-horor:revisi"))),
       d.catatan.length ? h("div", {}, d.catatan.map((c) => h("details.lipat", { "data-kunci": c.nomor }, h("summary", {}, `${c.nomor} ${c.judul} `, cap(c.status, /^selesai/.test(c.status) ? "beres" : /^baru/.test(c.status) ? "waspada" : "")),
         h("div", {}, h("p.redup.kecil", {}, "Tentang ", baris(c.tentang), `, ${c.dibuat}`), h("p", { style: { "white-space": "pre-wrap" } }, c.isi), c.jawaban && h("p", {}, h("strong", {}, "Jawaban agent: "), baris(c.jawaban))))))
         : sunyi(proyek.baca_saja ? "Proyek ini terdaftar baca saja, jadi catatan tidak bisa ditambahkan dari sini." : "Belum ada catatan. Kamu bisa memberi catatan pada layar, aset, atau tugas mana pun.")),
@@ -412,7 +421,7 @@ function halamanProgres(d) {
 function halamanRancangan(d) {
   const kelompok = Object.values(d.kelompok).filter((k) => k.halaman.length + k.media.length);
   return [
-    kepala("Pilihan dan rancangan", "Halaman yang kamu lihat sebelum menyetujui. Persetujuannya tetap dijawab di Claude Code."),
+    kepala("Pilihan dan rancangan", "Halaman yang kamu lihat sebelum menyetujui. Persetujuannya tetap dijawab di sesi aktif."),
     d.persetujuan.length > 0 && h("dl.dua", {}, d.persetujuan.map((p) => h("div", {}, h("dt", {}, p.nama), h("dd", {}, p.sudah ? [cap("disetujui", "beres"), " ", baris(p.nilai)] : cap("belum disetujui"))))),
     kelompok.length ? kelompok.map((k) => bagian(k.arti,
       k.halaman.map((f) => h(".deret", {}, h("button.utama", { type: "button", onclick: () => tampilkan(f, { judul: f.nama === "index.html" ? k.arti : f.nama }) }, `Buka ${f.nama === "index.html" ? `halaman ${k.arti.toLowerCase()}` : f.nama}`), h("span.kecil.redup", {}, "Diubah ", waktu(f.diubah)))),
@@ -499,7 +508,7 @@ function bagianSeram({ keadaan, putaran }) {
     putaran.length ? putaran.map((p, i) => h("details.lipat", { "data-kunci": `seram${p.nomor}`, open: i === 0 },
       h("summary", {}, `Putaran ${p.nomor} `, cap(p.putusan || "menunggu jawaban", p.putusan ? warnaSeram(p.putusan) : "waspada")),
       h("div", {}, p.versi && h("p.redup.kecil", {}, "Versi yang diuji: ", p.versi),
-        p.isi ? md(p.isi) : sunyi("Belum ada jawaban yang dihitung. Cetak lembarnya, lalu kirim jawaban pengujinya ke Claude Code."),
+        p.isi ? md(p.isi) : sunyi("Belum ada jawaban yang dihitung. Cetak lembarnya, lalu kirim jawaban pengujinya ke sesi aktif."),
         h(".deret", {}, p.lembar && h("button", { type: "button", onclick: () => tampilkan(p.lembar, { judul: `Lembar uji seram putaran ${p.nomor}` }) }, "Buka lembar untuk dicetak"),
           p.jawaban && h("a", { href: rute("dokumen", { berkas: p.jawaban.jalur }) }, "Jawaban penguji")))))
       : sunyi("Belum ada putaran. Lembarnya dibuat setelah 10 sampai 15 menit pertama jadi dan lulus semua uji agent."));

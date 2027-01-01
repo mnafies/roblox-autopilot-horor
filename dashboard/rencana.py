@@ -8,6 +8,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
+import handoff
 import production
 import usage
 from baca import Proyek
@@ -81,14 +82,49 @@ def plan(rows, stage):
     return {"lanjut": active, "baru": batch[len(active):], "tunda": waiting, "selesai": len(done)}
 
 
-def calculate(root, stage, db):
+def calculate(root, stage, db, lease=None):
     project = Proyek(dict(id="local", nama="game", folder=root))
     rows = project.tugas(history=False)
     if not rows:
         raise ValueError("BACKLOG.md kosong atau tidak terbaca")
     config = usage.policy(root)
-    return production.schedule(project, rows, plan(rows, stage), db, config,
-                               usage.summary(db, config), production.available_mb())
+    host = (handoff.status(root, lease) or {}).get("platform") or "claude"
+    totals = usage.summary(db, config, host)
+    if host == "codex":
+        limits = config.get("codex", {})
+        config = dict(config, monthly_tokens=limits.get("monthly_tokens", 0), reserve_tokens=limits.get("reserve_tokens", 0))
+    result = production.schedule(project, rows, plan(rows, stage), db, config, totals, production.available_mb())
+    if host == "codex":
+        for action in result["actions"].values():
+            if action.get("agent"):
+                action["model"] = "inherit"
+    return dict(result, platform=host)
+
+
+def claim(root, stage, task, agent, db, platform):
+    with handoff.transaction(root) as lease, db:
+        db.execute("BEGIN IMMEDIATE")
+        current = handoff.status(root, lease)
+        if current and not current["bound"]:
+            raise ValueError("Enable the host writer hook before claiming")
+        if (current and current["platform"] != platform) or (not current and platform != "claude"):
+            raise ValueError("Wrong writer")
+        if current:
+            text = (Path(root) / "docs/studio/STATUS.md").read_text("utf-8-sig")
+            if re.findall(r"(?mi)^- Tahap: *(\w+)", text) != [str(stage)]:
+                raise ValueError("Stage differs from STATUS.md")
+            approvals = re.findall(r"(?mi)^- Persetujuan 2(?: \(rancangan\))?: *([^\n]*)", text)
+            if (len(approvals) != 1 or not approvals[0].strip()
+                    or re.search(r"(?i)\b(belum|tidak|ditolak|menunggu|pending|rejected|revoked|batal|dicabut)\b|^-", approvals[0].strip())):
+                raise ValueError("Check owner approval 2")
+            if stage > 2 and re.findall(r"(?mi)^- Uji seram: *([^,\n]*)", text) != ["lulus"]:
+                raise ValueError("Human horror gate incomplete")
+        result = calculate(root, stage, db, lease)
+        action = result["actions"].get(task)
+        if task not in result["lanjut"] or not action or not agent or agent != action["agent"]:
+            raise ValueError("Check active task, claim, evidence, budget and reviewer")
+        db.execute("INSERT OR REPLACE INTO claims VALUES (?,?,datetime('now'))", (task, action["step"]))
+        return action
 
 
 def main():
@@ -109,7 +145,7 @@ def main():
     with contextlib.ExitStack() as stack:
         db = stack.enter_context(contextlib.closing(usage.connect(root))) if usage.database(root).exists() else None
         if args.usage:
-            data = usage.summary(db, usage.policy(root))
+            data = usage.summary(db, usage.policy(root), (handoff.status(root) or {}).get("platform") or "claude")
         elif args.recover:
             if not db or not re.fullmatch(r"[A-Z]{1,2}\d{1,4}", args.recover):
                 parser.error("no claim")

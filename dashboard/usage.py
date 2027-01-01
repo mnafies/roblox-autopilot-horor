@@ -31,6 +31,11 @@ def connect(root):
         CREATE INDEX IF NOT EXISTS by_month ON calls(month);
         CREATE TABLE IF NOT EXISTS claims (task TEXT PRIMARY KEY, step TEXT, stamp TEXT);
     """)
+    # Old ledgers contain Claude rows only. Serialize the one-time migration.
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        if "platform" not in {r[1] for r in db.execute("PRAGMA table_info(calls)")}:
+            db.execute("ALTER TABLE calls ADD COLUMN platform TEXT NOT NULL DEFAULT 'claude'")
     return db
 
 
@@ -41,7 +46,14 @@ def policy(root):
     data = json.loads(path.read_text("utf-8-sig")) if path.exists() else {}
     if not isinstance(data, dict) or data.get("billing", "unknown") not in BILLING:
         raise ValueError("billing")
-    allowed = {"monthly_tokens", "monthly_idr", "spent_idr", "reserve_tokens", "reserve_idr",
+    codex = data.get("codex", {})
+    if (not isinstance(codex, dict) or set(codex) - {"billing", "monthly_tokens", "reserve_tokens", "idr_per_million"}
+            or codex.get("billing", "unknown") not in BILLING):
+        raise ValueError("codex")
+    for name in ("monthly_tokens", "reserve_tokens"):
+        if type(codex.get(name, 0)) is not int or codex.get(name, 0) < 0:
+            raise ValueError(name)
+    allowed = {"codex", "monthly_tokens", "monthly_idr", "spent_idr", "reserve_tokens", "reserve_idr",
                "parallel", "idr_per_million", "billing", "spent_month"}
     if set(data) - allowed:
         raise ValueError("unknown EFISIENSI.json field")
@@ -54,7 +66,10 @@ def policy(root):
     prices = data.get("idr_per_million", {})
     if not isinstance(prices, dict):
         raise ValueError("idr_per_million")
-    for rates in prices.values():
+    other = codex.get("idr_per_million", {})
+    if not isinstance(other, dict):
+        raise ValueError("codex.idr_per_million")
+    for rates in [*prices.values(), *other.values()]:
         if not isinstance(rates, list) or len(rates) != 4 or any(type(x) is not int or x < 0 for x in rates):
             raise ValueError("idr_per_million")
     return data
@@ -81,7 +96,7 @@ def record(db, event, billing, role):
     date = dt.datetime.fromisoformat(event["timestamp"].replace("Z", "+00:00"))
     period = date.astimezone(dt.timezone.utc).strftime("%Y-%m")
     # One API response may be split across many assistant content blocks.
-    db.execute("""INSERT INTO calls VALUES (?,?,?,?,?,?,?,?,?)
+    db.execute("""INSERT INTO calls VALUES (?,?,?,?,?,?,?,?,?,'claude')
         ON CONFLICT(id) DO UPDATE SET
         uncached=max(uncached,excluded.uncached), generated=max(generated,excluded.generated),
         hits=max(hits,excluded.hits), writes=max(writes,excluded.writes)""",
@@ -127,9 +142,44 @@ def ingest(db, event, billing):
         db.execute("INSERT OR REPLACE INTO offsets VALUES (?,?,?,?,?)", (source, pos, anchor, gaps, month()))
 
 
-def summary(db, config):
+def codex_stream(db, events, run, model, billing, period):
+    """Import an explicitly supplied codex exec --json stream, never the text of items."""
+    if (not re.fullmatch(r"[\w.-]{1,100}", run) or not re.fullmatch(r"[\w./:-]{1,128}", model)
+            or not re.fullmatch(r"\d{4}-(0[1-9]|1[012])", period) or billing not in BILLING):
+        raise ValueError("Invalid run metadata")
+    thread, turns = None, 0
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        for raw in events:
+            item = json.loads(raw)
+            if item["type"] == "thread.started":
+                if thread or not item.get("thread_id"):
+                    raise ValueError("One thread per import")
+                thread = item["thread_id"]
+            if item["type"] != "turn.completed":
+                continue
+            if not thread:
+                raise ValueError("Missing thread.started")
+            info = item["usage"]
+            total, hits, output = [info[k] for k in ("input_tokens", "cached_input_tokens", "output_tokens")]
+            if any(type(n) is not int or not 0 <= n <= 10**10 for n in (total,hits,output)) or hits > total:
+                raise ValueError("Invalid Codex counters")
+            turns += 1
+            key = fingerprint(json.dumps(["codex", thread, run, turns]))
+            values = (key, period, billing, model, "exec", total-hits, output, hits, 0, "codex")
+            db.execute("INSERT OR IGNORE INTO calls VALUES (?,?,?,?,?,?,?,?,?,?)", values)
+            if db.execute("SELECT * FROM calls WHERE id=?", (key,)).fetchone() != values:
+                raise ValueError("Conflicting run ID")
+        if not turns:
+            raise ValueError("No completed turns")
+    return turns
+
+
+def summary(db, config, platform="claude"):
     period = month()
-    result = {"utc_month": period, "observed_tokens": None, "groups": [], "estimated_api_idr": None,
+    limits = config if platform == "claude" else config.get("codex", {})
+    result = {"monthly_tokens": limits.get("monthly_tokens", 0), "monthly_idr": config.get("monthly_idr", 0),
+              "platform": platform, "by_platform": {"claude": None, "codex": None}, "utc_month": period, "observed_tokens": None, "groups": [], "estimated_api_idr": None,
               "skipped_records": 0, "reported_spend_idr": None}
     if config.get("spent_month") == period:
         result["reported_spend_idr"] = config.get("spent_idr")
@@ -137,18 +187,27 @@ def summary(db, config):
         return result
     result["skipped_records"] = db.execute("SELECT coalesce(sum(gaps),0) FROM offsets WHERE checked_month=?", (period,)).fetchone()[0]
     charges, priced = [], True
-    for billing, model, role, count, *values in db.execute("""
-            SELECT billing,model,role,count(*),sum(uncached),sum(generated),sum(hits),sum(writes)
-            FROM calls WHERE month=? GROUP BY billing,model,role""", (period,)):
-        result["groups"].append(dict(billing=billing, model=model, role=role, requests=count,
+    # The read-only dashboard can see a 0.6 ledger before the first write migrates it.
+    legacy = "platform" not in {r[1] for r in db.execute("PRAGMA table_info(calls)")}
+    source = "'claude'" if legacy else "platform"
+    for host, billing, model, role, count, *values in db.execute(f"""
+            SELECT {source},billing,model,role,count(*),sum(uncached),sum(generated),sum(hits),sum(writes)
+            FROM calls WHERE month=? GROUP BY 1,2,3,4""", (period,)):
+        result["groups"].append(dict(platform=host, billing=billing, model=model, role=role, requests=count,
                                      **dict(zip(COUNTERS, values))))
-        result["observed_tokens"] = (result["observed_tokens"] or 0) + sum(values)
+        if host == "codex":
+            result["groups"][-1]["cache_creation_input_tokens"] = None
+        result["by_platform"][host] = (result["by_platform"][host] or 0) + sum(values)
+        result["observed_tokens"] = result["by_platform"][platform]
         if billing == "api":
-            rates = config.get("idr_per_million", {}).get(model)
+            provider = config if host == "claude" else config.get("codex", {})
+            rates = provider.get("idr_per_million", {}).get(model)
             if rates is None:
                 priced = False
             else:
                 charges.append(sum(n * rate for n, rate in zip(values, rates)))
+    if platform == "codex":
+        result["skipped_records"] = 0
     if charges and priced:
         result["estimated_api_idr"] = (sum(charges) + 999999) // 1000000
     return result

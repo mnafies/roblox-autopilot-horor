@@ -8,6 +8,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dashboard"))
 try:
+    import handoff
     import rencana
     import usage
 finally:
@@ -31,6 +32,8 @@ def dispatch(event):
     root = Path(os.environ.get("CLAUDE_PROJECT_DIR") or event["cwd"]).resolve()
     if not (root / "docs/studio/BACKLOG.md").is_file():
         return deny("No project backlog. Check the project root.")
+    if handoff.status(root):
+        handoff.bind(root, "claude", event.get("session_id", ""))
     with contextlib.closing(usage.connect(root)) as db:
         config = usage.policy(root)
         if event.get("transcript_path"):
@@ -39,23 +42,17 @@ def dispatch(event):
             except (OSError, ValueError, KeyError):
                 if config.get("monthly_tokens"):
                     return deny("Missing session usage. Check --usage.")
-        with db:
-            db.execute("BEGIN IMMEDIATE")
-            plan = rencana.calculate(root, int(stage), db)
-            action = plan["actions"].get(task)
-            if task not in plan["lanjut"] or not action or agent != action["agent"]:
-                return deny(f"{task}: run rencana.py . {stage}. Check active task, claim, evidence, budget and reviewer.")
-            updated = data.copy()
-            if action["model"] == "inherit":
-                updated.pop("model", None)
-            elif "opus" in event.get("model", "").lower():
-                updated["model"] = "sonnet"
-            else:
-                updated.pop("model", None)
-            db.execute("INSERT OR REPLACE INTO claims VALUES (?,?,datetime('now'))", (task, action["step"]))
-            if updated != data:
-                # Leave permission decisions to Claude Code's normal checks.
-                return {"hookEventName": "PreToolUse", "updatedInput": updated}
+        try:
+            action = rencana.claim(root, int(stage), task, agent, db, "claude")
+        except ValueError:
+            return deny(f"{task}: run rencana.py . {stage}. Check active task, claim, evidence, budget and reviewer.")
+        updated = data.copy()
+        if action["model"] == "sonnet" and "opus" in event.get("model", "").lower():
+            updated["model"] = "sonnet"
+        else:
+            updated.pop("model", None)
+        if updated != data:
+            return {"hookEventName": "PreToolUse", "updatedInput": updated}
     return None
 
 

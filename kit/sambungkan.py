@@ -310,6 +310,20 @@ def klik(s, pid, game, perlu, kini, a):
     return gagal or (" ".join(lain)[:400] if p.returncode else None)
 
 
+def target_dev(game, place):
+    status = game / "docs/studio/STATUS.md"
+    if not status.is_file():
+        return False
+    text = status.read_text("utf-8-sig")
+    lines = re.findall(r"(?mi)^- .*\b(?:DEV|LIVE):.*$", text)
+    if len(lines) != 1:
+        return False
+    ids = re.fullmatch(r"- DEV: (\d+), (\d+)\. LIVE: (?:belum|(\d+), (\d+))\.?", lines[0].strip())
+    if not ids or int(ids[1]) != place or place <= 0 or int(ids[2]) <= 0:
+        return False
+    return not ids[3] or (int(ids[3]) != place and int(ids[4]) != int(ids[2]))
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -328,6 +342,8 @@ def main():
     if kosong:
         keluar(1, f"belum ada skrip di {', '.join(kosong)}. Jalankan pasang.py dulu.")
 
+    if not target_dev(game, a.place):
+        keluar(2, "Target harus sama dengan DEV di STATUS.md dan berbeda dari LIVE.")
     s = Studio()
     try:
         cocok = []

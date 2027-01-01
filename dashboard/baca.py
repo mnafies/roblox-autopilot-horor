@@ -14,6 +14,7 @@ import threading
 import wave
 
 import usage
+import handoff
 
 RUMAH = pathlib.Path.home() / ".roblox-autopilot-horor"
 STUDIO = "docs/studio"
@@ -217,7 +218,7 @@ class Proyek:
         h = hashlib.sha1()
         for rel, st in self.semua():
             h.update(f"{rel}|{st.st_size}|{st.st_mtime_ns}\n".encode())
-        for p in (self.folder / ".git/logs/HEAD", RUMAH / "aktivitas" / f"{self.id}.json", folder_cadangan()):
+        for p in (handoff.registry(self.folder), usage.database(self.folder), self.folder / ".git/logs/HEAD", RUMAH / "aktivitas" / f"{self.id}.json", folder_cadangan()):
             try:
                 h.update(str(p.stat().st_mtime_ns).encode())
             except OSError:
@@ -414,12 +415,15 @@ class Proyek:
 
     def pemakaian(self):
         path = usage.database(self.folder)
-        if not path.exists() or self.baca_saja:
+        if self.baca_saja:
             return None
         try:
+            host = (handoff.status(self.folder) or {}).get("platform") or "claude"
+            if not path.exists():
+                return usage.summary(None, usage.policy(self.folder), host)
             db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=.2)
             try:
-                return usage.summary(db, usage.policy(self.folder))
+                return usage.summary(db, usage.policy(self.folder), host)
             finally:
                 db.close()
         except (ValueError, sqlite3.Error, OSError):
@@ -427,7 +431,11 @@ class Proyek:
 
     def ringkasan(self):
         t = self.tugas()
-        return {"status": self.status(), "pemakaian": self.pemakaian(), "progres": self.progres(t), "aktivitas": self.aktivitas(),
+        try:
+            owner = None if self.baca_saja else handoff.status(self.folder)
+        except (OSError, sqlite3.Error, ValueError):
+            owner = None
+        return {"status": self.status(), "handoff": owner, "pemakaian": self.pemakaian(), "progres": self.progres(t), "aktivitas": self.aktivitas(),
                 "dikerjakan": [x for x in t if x["kolom"] == "dikerjakan"], "terhambat": [x for x in t if x["kolom"] == "terhambat"],
                 "catatan": self.catatan()}
 
