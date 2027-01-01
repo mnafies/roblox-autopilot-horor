@@ -89,6 +89,11 @@ class Production(unittest.TestCase):
         with self.assertRaises(ValueError):
             v.export(self.root, self.script, reviews, False)
 
+    def test_pause_before_generation(self):
+        with patch.object(v, "headroom", return_value=False), patch("builtins.print"), patch.dict(v.PROVIDERS, VoxCPM2=None):
+            self.assertEqual(v.batch(self.root, self.script, True, 2, brief=True), 1)
+            self.assertFalse(list(self.root.rglob("line.wav")))
+
     def test_retry_and_cache(self):
         def fake(job, path):
             v.engine.tulis(path, [0]*16000+[5000*math.sin(i/23) for i in range(16000)]+[0]*16000, 48000)

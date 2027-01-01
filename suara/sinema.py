@@ -252,24 +252,43 @@ def module(lines):
         f"  [{luau(key)}] = {luau(row)},\n" for key, row in lines.items()) + "}\n"
 
 
-def batch(root, project, render, limit):
+def headroom(root):
+    return (shutil.disk_usage(root).free >= 512 * 1024**2 and
+            (os.name != "nt" or engine.memori_bebas() > 2))
+
+
+def batch(root, project, render, limit, brief=False):
+    samples, flagged = [], 0
     failures, usable, count, pending = [], set(), 0, 0
     expected = {(key, locale) for key in project["lines"] for locale in LANG}
     for job in jobs(root, project):
         pair = job["key"], job["locale"]
         try:
-            item = take(root, job, False)
+            # A missing cache entry needs no hash verification or WAV read.
+            cached = root / "art-source/suara/takes" / digest(job) / "ready/take.json"
+            item = take(root, job, False) if cached.exists() else None
             if not item and render and count < limit:
+                if not headroom(root):
+                    print("paused: low RAM or disk, rerun render to resume", flush=True)
+                    return 1
                 count += 1
                 item = take(root, job, True)
             if not item:
                 pending += 1
             if item and not item["issues"]:
                 usable.add(pair)
-            print(*pair, digest(job), item["issues"] if item else "pending", flush=True)
+            if item and item["issues"]:
+                flagged += 1
+                if len(samples) < 5:
+                    samples.append([*pair, job["seed"], item["issues"]])
+            if not brief:
+                print(*pair, digest(job), item["issues"] if item else "pending", flush=True)
         except (engine.Salah, OSError, ValueError, KeyError) as exc:
-            print(*pair, exc, flush=True)
+            if not brief or len(failures) < 5:
+                print(*pair, exc, flush=True)
             failures.append(pair)
+    if brief:
+        print("errors", len(failures), "flagged", flagged, "sample", samples)
     print("generated attempts", count, "pending takes", pending, "remaining lines/locales", len(expected - usable))
     return int(bool(failures or pending or expected - usable))
 
@@ -300,6 +319,7 @@ def blind_pack(root, project):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["check", "plan", "render", "blind", "export", "gate"])
+    parser.add_argument("--brief", action="store_true", help="bounded output for agent context")
     parser.add_argument("--limit", type=int, default=8)
     args = parser.parse_args()
     root = engine.AKAR = Path.cwd().resolve()
@@ -324,20 +344,26 @@ def main():
             save(output, content)
         return 0
     if args.action == "plan":
-        return batch(root, project, False, 0)
+        return batch(root, project, False, 0, args.brief)
     check(os.name == "nt" and engine.exe() and engine.memori_bebas() > 2, "run check first")
     check(args.limit > 0, "limit")
-    needed = {"dengar"}
+    # Avoid hashing multi-GB models and querying the GPU for a fully cached batch.
+    needed = set()
     for job in jobs(root, project):
+        if (root / "art-source/suara/takes" / digest(job) / "ready/take.json").exists():
+            continue
+        needed.add("dengar")
         if job["profile"]["model"] == "VoxCPM2":
             needed.update(("ucapan", "bersih"))
+    if not needed:
+        return batch(root, project, False, 0, args.brief)
     if "ucapan" in needed:
         print(json.dumps(hardware()))
     with engine.giliran():
         for name in sorted(needed):
             filename, _, sha, _ = engine.MODEL[name]
             check(engine.sidik(engine.DATA / "model" / filename) == sha, f"model changed: {name}")
-        return batch(root, project, True, args.limit)
+        return batch(root, project, True, args.limit, args.brief)
 
 
 if __name__ == "__main__":
