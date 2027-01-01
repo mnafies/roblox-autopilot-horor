@@ -27,6 +27,13 @@ export type Scare = {
 	caption: string?, warning: string?, -- the words with it, and the ones before it for whoever chose Reduced
 	loud: number?, shake: number?, seconds: number?,
 }
+export type Line = {
+	text: string, who: string?, -- the English words, and who says them. The Indonesian is in art-source/teks/cerita.csv
+	sounds: { [string]: string }?, -- { English = "IntroEn", Indonesian = "IntroId" }, names in Ids.sounds
+	seconds: number?, -- of the longest recording
+	draft: string?, -- number of a Roblox voice that reads the English until it is recorded; not in a finished game
+	urgent: boolean?, -- also during a chase
+}
 export type Chapter = { name: string, points: { string }, goals: { [string]: string }? } -- points in the order of the story
 export type Item = { label: string, price: number? }
 export type Area = { ambience: string?, music: string?, reverb: number? }
@@ -72,6 +79,8 @@ local GameConfig = {
 	supplies = { Battery = { icon = "🔋", most = 3, least = 1 }, Decoy = { icon = "🍾", most = 3, least = 0 } } :: { [string]: Supply },
 	monsters = {} :: { [string]: Monster },
 	scares = {} :: { [string]: Scare },
+	-- Everything that is spoken. Narration.say("Intro") on the server lets each player hear it in their own language.
+	lines = {} :: { [string]: Line },
 	-- What is in this game, for the first screen: "This game has darkness, chases and sudden scares."
 	warnings = { "darkness", "chases", "sudden scares" } :: { string },
 

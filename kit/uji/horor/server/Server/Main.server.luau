@@ -17,6 +17,7 @@ local Interact = require(server.Kit.Interact)
 local Lobby = require(server.Kit.Lobby)
 local Monster = require(server.Kit.Story.Monster)
 local MoveCheck = require(server.Kit.MoveCheck)
+local Narration = require(server.Kit.Story.Narration)
 local Noise = require(server.Kit.Story.Noise)
 local Place = require(game:GetService("ReplicatedStorage").Shared.Kit.Place)
 local PlayerData = require(server.Kit.PlayerData)
@@ -151,6 +152,10 @@ end
 
 function ask.scare(player, name)
 	return Scares.play(name, "a test", player)
+end
+
+function ask.say(_, options)
+	return Narration.say(options.name, options)
 end
 
 function ask.give(player, options)

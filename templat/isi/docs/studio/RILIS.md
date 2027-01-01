@@ -11,6 +11,7 @@ belum. Jawaban kuesionernya di `peluncuran/RATING.md`.
 ## Terjemahan
 
 - Tabel teks cerita lengkap dengan konteks: belum
+- Ucapan direkam dalam bahasa Inggris dan Indonesia: belum
 - Bahasa Indonesia dibaca dan disetujui owner pada: belum
 
 ## Analytics yang dipasang

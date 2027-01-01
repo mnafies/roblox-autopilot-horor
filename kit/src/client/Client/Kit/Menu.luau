@@ -12,6 +12,7 @@ local DevicePicture = require("./DevicePicture")
 local Gestures = require("./Gestures")
 local Graphics = require("./Graphics")
 local Hud = require("./Hud")
+local Language = require("./Language")
 local Net = require("./Net")
 local KeyRules = require(ReplicatedStorage.Shared.Kit.KeyRules)
 local Place = require(ReplicatedStorage.Shared.Kit.Place)
@@ -64,10 +65,11 @@ local function row(label: string, note: string?): Frame
 	local frame = Ui.new("Frame", { Name = label, LayoutOrder = order, Size = UDim2.new(1, -8, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1 }, body)
 	local list = Ui.row(frame, 12)
 	list.Wraps = true
-	Ui.new("TextLabel", {
-		Name = "Label", LayoutOrder = 1, Size = UDim2.fromOffset(190, 46), TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, RichText = true,
+	local words = Ui.new("TextLabel", {
+		Name = "Label", LayoutOrder = 1, Size = UDim2.fromOffset(190, 0), AutomaticSize = Enum.AutomaticSize.Y, TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, RichText = true,
 		Text = if note then `{label}\n<font size="14">{note}</font>` else label,
 	}, frame)
+	Ui.new("UISizeConstraint", { MinSize = Vector2.new(0, 46) }, words)
 	return frame
 end
 
@@ -276,6 +278,9 @@ local pages: { [string]: () -> () } = {
 		volume("Music", "Music")
 		volume("Effects", "Effects")
 		volume("World sounds", "Ambience")
+		if next((Config :: any).lines or {}) then
+			volume("Voices", "Voice")
+		end
 		volume("Sudden scares", "Scares")
 	end,
 	HUD = function()
@@ -293,6 +298,12 @@ local pages: { [string]: () -> () } = {
 	end,
 	Controls = controlsPage,
 	Comfort = function()
+		if #Language.options > 1 then
+			local languages = row("Language", if next((Config :: any).lines or {}) then "Words and voices" else "Words on the screen")
+			Ui.choice(Language.options, Language.now(), languages, function(value)
+				Settings.set("Language", value)
+			end).LayoutOrder = 2
+		end
 		local frame = row("Sudden scares", "Same story in all three")
 		Ui.choice(SettingsSpec.SCARES, Settings.get("JumpScares"), frame, function(value)
 			Settings.set("JumpScares", value)

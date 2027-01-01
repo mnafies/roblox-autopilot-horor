@@ -12,6 +12,7 @@ Singkat, saat pertama kali main, di satu layar bersama pilihan grafis. Selalu ad
 
 | Pilihan | Isi | Bawaan |
 | --- | --- | --- |
+| Language | English atau Indonesian, untuk teks dan suara tokoh. Ditanyakan paling awal, sebelum yang lain | Bahasa Roblox pemain |
 | Jump scares | Full, Softer, Reduced | Full |
 | Scare volume | 0-100% terpisah | 100% |
 | Camera shake | 0-100% | 50% |

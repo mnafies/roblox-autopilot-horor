@@ -32,9 +32,23 @@ Semua dibuat di SoundCraft dan diputar dengan Audio API. Pemasangan di Roblox ad
 ## Efek suara
 
 - Aksi yang sering terdengar punya minimal 4 variasi dengan volume yang sama. Yang terakhir diputar tidak langsung diulang.
-- Acak nada sekitar 5% dan volume 1-2 dB. - Susun tiap suara dari serangan, badan, dan ekor. Variasikan per lapisan supaya hasilnya jauh lebih banyak daripada jumlah berkasnya.
+- Acak nada sekitar 5% dan volume 1-2 dB.
+- Susun tiap suara dari serangan, badan, dan ekor. Variasikan per lapisan supaya hasilnya jauh lebih banyak daripada jumlah berkasnya.
 - Suara jalan aman, bahaya, dan benda yang bisa dipakai bisa dibedakan tanpa melihat layar.
 - Langkah kaki, pintu, dan napas direkam atau dibuat paling rapi, karena paling sering terdengar dan memberi tahu pemain seberapa berisik dirinya.
+
+## Suara tokoh
+
+Ucapan dan narasi ada dalam bahasa Inggris dan Indonesia. Pemain mendengar bahasa pilihannya, dan teksnya selalu ada di layar.
+
+- **Sedikit dan pendek.** Satu ucapan paling lama sekitar 6 detik, satu pikiran. Isinya hal yang tidak bisa dilihat: ingatan, keraguan, suara dari balik pintu. Jangan menjelaskan yang sudah terlihat.
+- **Tidak menutupi monster.** Ucapan ditaruh di saat tenang. Waktu dikejar, kit menahannya sampai selesai, kecuali yang ditandai `urgent` (satu atau dua kata).
+- **Dari tempatnya.** Radio, telepon, dan suara di balik pintu berasal dari bendanya. Hanya pikiran tokoh yang terdengar di kepala.
+- **Sumbernya dipilih owner:** orang yang merekam sendiri, pengisi suara yang dibayar, atau layanan suara AI dengan izin pakai komersial. Simpan bukti izinnya di `art-source/suara/`. Suara orang sungguhan tidak pernah ditiru, dan anak tidak diminta mengisi suara.
+- **Suara sementara** (`draft`) dibacakan Roblox, hanya dalam bahasa Inggris, karena Roblox belum punya suara Indonesia. Dipakai untuk mengatur waktunya, dan tidak ikut rilis. Selama rekaman Indonesia belum ada, pemain Indonesia mendengar yang Inggris dengan teks Indonesia.
+- **Rekaman:** ruang sunyi, mulut sekitar sejengkal dari mikrofon, tiga kali tiap kalimat. Lalu di SoundCraft: potong sunyi di awal dan akhir, buang dengung, samakan kerasnya antarkalimat dan antarbahasa (beda paling banyak 1 LU), ekspor mono 48 kHz. Gema ruang dan efek radio sama di kedua bahasa.
+- Catat tiap ucapan di tabel AUDIO.md. `seconds` di `GameConfig.lines` diisi panjang rekaman yang **terlama**, supaya satu kelompok tetap serempak.
+- Roblox membatasi unggahan audio: 2.000 berkas per 30 hari kalau identitas akun sudah diverifikasi, 100 kalau belum. Hitung dulu sebelum mengunggah.
 
 ## Mixing
 
@@ -65,7 +79,7 @@ Suara keras mendadak hanya untuk kejutan yang tertulis di daftar kejutan GERAK.m
 - Lewat bus sendiri, supaya mengikuti **Scare volume** dan pilihan **Jump scares**. Setiap kejutan punya dua berkas: penuh, dan lembut yang naik dalam sekitar 0,6 detik.
 - Ukur keduanya, lalu catat angkanya di AUDIO.md. Limiter hanya pengaman, jadi lunakkan di berkas aslinya.
 
-Volume musik, efek, suasana, dan kejutan terpisah, masing-masing bisa dibisukan.
+Volume musik, efek, suasana, suara tokoh, dan kejutan terpisah, masing-masing bisa dibisukan.
 
 ## Sebelum diterima
 

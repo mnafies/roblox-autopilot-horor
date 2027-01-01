@@ -24,6 +24,7 @@
 - **Bab, titik simpan, monster, senter, sembunyi, jatuh, kejutan, dan kamera** memakai modul horor di kit. Isi ceritanya di berkas milik game.
 - Data, pembelian, remote, prompt, sentuhan, teleport, HUD, tombol, suara, dan efek memakai modul kit. Jangan membuat versi kedua di game.
 - Isi game ditulis di berkas milik game. Kalau berkas kit perlu diubah, usulkan perubahannya di plugin.
+- **Teks dan suara tokoh** ditulis di `art-source/teks/cerita.csv` dan `GameConfig.lines`. Jalankan `pasang.py . --teks` setiap kali teksnya berubah.
 - Setelah arah visual dipilih dan `theme.json` diganti, jalankan `pasang.py . --tema`, dan perbaiki peringatan kontrasnya.
 
 ## Putaran kerja tiap tugas

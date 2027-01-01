@@ -1,0 +1,30 @@
+--!strict
+-- The lines of the test room, like kit/pasang.py makes them from cerita.csv.
+return {
+	Indonesian = {
+		["Horror Kit Test"] = "Uji Kit Horor",
+		["The test room"] = "Ruang uji",
+		["The second part"] = "Bagian kedua",
+		["Find the key and open the door"] = "Cari kuncinya, lalu buka pintunya",
+		["Pull the lever, then leave"] = "Tarik tuasnya, lalu keluar",
+		["You are out"] = "Kamu sudah di luar",
+		["slow steps"] = "langkah pelan",
+		["the steps stop, something listens"] = "langkahnya berhenti, sesuatu mendengarkan",
+		["a rising scream"] = "jeritan yang makin keras",
+		["fast steps, coming closer"] = "langkah cepat, makin dekat",
+		["a door slams"] = "pintu terbanting",
+		["a door is about to slam"] = "sebuah pintu akan terbanting",
+		["Mother"] = "Ibu",
+		["Do not open that door."] = "Jangan buka pintu itu.",
+		["Something is breathing in here."] = "Ada yang bernapas di sini.",
+		["Take"] = "Ambil",
+		["Open"] = "Buka",
+		["Pull"] = "Tarik",
+		["Key"] = "Kunci",
+		["Door"] = "Pintu",
+		["Lever"] = "Tuas",
+		["Bottle"] = "Botol",
+		["The lever was never broken. Somebody held it from the other side."] = "Tuas itu tidak pernah rusak. Ada yang menahannya dari balik dinding.",
+		["Run!"] = "Lari!",
+	},
+} :: { [string]: { [string]: string } }

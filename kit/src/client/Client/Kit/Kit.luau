@@ -16,6 +16,7 @@ local Gestures = require("./Gestures")
 local Graphics = require("./Graphics")
 local Hud = require("./Hud")
 local Ids = require(ReplicatedStorage.Shared.Ids)
+local Language = require("./Language")
 local Menu = require("./Menu")
 local Moves = require("./Moves")
 local Net = require("./Net")
@@ -38,6 +39,7 @@ function Kit.start()
 	started = true
 	Data.start()
 	Settings.start()
+	Language.start()
 	Controls.start()
 	Graphics.start()
 	Audio.start()
@@ -89,11 +91,18 @@ function Kit.ready(more: (() -> ())?)
 		return Settings.loaded
 	end)
 	Loading.step(0.2)
-	local choosing = Settings.get("Quality") == ""
+	local choosing = Settings.get("Quality") == "" or Language.open()
 	if choosing then
 		task.spawn(function()
-			local choice = Loading.chooseQuality(Graphics.recommended())
-			Settings.set("Quality", choice)
+			if Language.open() then -- before anything else, so the next question is in the right words already
+				local language = Loading.chooseLanguage(Language.options, Language.likely())
+				if language then
+					Settings.set("Language", language)
+				end
+			end
+			if Settings.get("Quality") == "" then
+				Settings.set("Quality", Loading.chooseQuality(Graphics.recommended()))
+			end
 			choosing = false
 		end)
 	end

@@ -1,6 +1,6 @@
 # {{NAMA}}
 
-Game horor Roblox (16 tahun ke atas) yang dibuat dengan plugin `roblox-autopilot-horor`. Bicara dengan owner dalam bahasa Indonesia yang sederhana. Semua yang dilihat pemain memakai bahasa Inggris.
+Game horor Roblox (16 tahun ke atas) yang dibuat dengan plugin `roblox-autopilot-horor`. Bicara dengan owner dalam bahasa Indonesia yang sederhana. Pemain memilih bahasa Inggris atau Indonesia di awal, untuk teks dan suara. Di kode, teks ditulis dalam bahasa Inggris, dan kalimat Indonesianya di `art-source/teks/cerita.csv`.
 
 ## Cara kerja
 

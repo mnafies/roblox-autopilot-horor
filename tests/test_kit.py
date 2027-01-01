@@ -35,7 +35,7 @@ class Pasang(unittest.TestCase):
     def test_pasang_baru_lalu_ulang(self):
         self.lulus()
         ada = {p.relative_to(self.game / "src").as_posix() for p in (self.game / "src").rglob("*.luau")}
-        self.assertEqual(ada, {p.relative_to(SRC).as_posix() for p in SRC.rglob("*.luau")} | {"first/First/Theme.luau"})
+        self.assertEqual(ada, {p.relative_to(SRC).as_posix() for p in SRC.rglob("*.luau")} | {"first/First/Theme.luau", "shared/Shared/Words.luau"})
         catatan = json.loads((self.game / "docs/studio/kit.json").read_text(encoding="utf-8"))
         self.assertIn(f"- Versi kit: {catatan['versi']}\n", (self.game / "docs/studio/STATUS.md").read_text(encoding="utf-8"))
         self.assertNotIn("server/Server/Products.luau", catatan["berkas"])
@@ -78,7 +78,7 @@ class Pasang(unittest.TestCase):
         plugin = self.t / "plugin/kit"
         shutil.copytree(AKAR / "kit", plugin)
         v = plugin / "src/shared/Shared/Kit/Version.luau"
-        v.write_text(v.read_text(encoding="utf-8").replace("1.4.0", "9.9.9"), encoding="utf-8")
+        v.write_text(v.read_text(encoding="utf-8").replace("1.5.0", "9.9.9"), encoding="utf-8")
         (plugin / "src/client/Client/Kit/Social.luau").unlink()
         (plugin / "src/client/Client/Kit/Baru.luau").write_text("return {}\n", encoding="utf-8")
         self.assertIn("sebelumnya", self.lulus(skrip=plugin / "pasang.py"))
@@ -105,6 +105,24 @@ class Pasang(unittest.TestCase):
         f.write_text("{", encoding="utf-8")
         self.assertIn("GAGAL", self.jalan("--tema").stderr)
         self.assertEqual(tema.read_bytes(), sebelum)
+
+    def test_teks(self):
+        self.lulus()
+        kata, f = self.game / "src/shared/Shared/Words.luau", self.game / "art-source/teks/cerita.csv"
+        self.assertNotIn("] = ", kata.read_text(encoding="utf-8"))  # tanpa teks: hanya bahasa Inggris
+        f.parent.mkdir(parents=True, exist_ok=True)
+        kepala = "Key,Source,Context,Example,id\n"
+        f.write_text(kepala + 'a,"Say ""no"", then run",,,"Bilang ""tidak"", lalu lari"\nb,Find {count} fuses,,,Cari {count} sekring\nc,Not yet,,,\n', encoding="utf-8-sig")
+        keluar = self.lulus("--teks")
+        self.assertIn("2 kalimat", keluar)
+        self.assertIn("PERINGATAN: 1 kalimat", keluar)
+        isi = kata.read_text(encoding="utf-8")
+        self.assertIn(r'["Say \"no\", then run"] = "Bilang \"tidak\", lalu lari"', isi)
+        self.assertIn('["Find {count} fuses"] = "Cari {count} sekring"', isi)
+        for rusak in ("a,Find {count},,,Cari {jumlah}\n", "a,Run,,,Lari\nb,Run,,,Kabur\n"):
+            f.write_text(kepala + rusak, encoding="utf-8")
+            self.assertIn("GAGAL", self.jalan("--teks").stderr)
+            self.assertEqual(kata.read_text(encoding="utf-8"), isi)
 
     def test_tema_dari_figcraft(self):
         """Ekspor variabel FigCraft jadi theme.json, dan satu warna yang diganti sampai ke Theme.luau."""

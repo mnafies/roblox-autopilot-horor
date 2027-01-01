@@ -29,6 +29,11 @@ return {
 	scares = {
 		Slam = { sound = "Slam", shake = 0.6, caption = "a door slams", warning = "a door is about to slam" },
 	} :: { [string]: any },
+	lines = {
+		Wake = { who = "Mother", text = "Do not open that door.", sounds = { English = "WakeEn", Indonesian = "WakeId" }, seconds = 3 },
+		Thought = { text = "Something is breathing in here.", draft = "2", seconds = 3 },
+		Warn = { who = "Mother", text = "Run!", urgent = true, seconds = 1 },
+	} :: { [string]: any },
 	warnings = { "darkness", "chases", "sudden scares" } :: { string },
 	actions = {
 		{ name = "Run", label = "Run", icon = "»", keyboard = "LeftShift", gamepad = "ButtonL3", touch = true, main = true, where = "Story" },

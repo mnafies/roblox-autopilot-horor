@@ -11,6 +11,7 @@ SettingsSpec.QUALITIES = { "Low", "Medium", "High" }
 SettingsSpec.HUD_STYLES = { "Simple", "Normal", "Detailed" }
 SettingsSpec.VOLUME_STEPS = 10
 SettingsSpec.SCARES = { "Full", "Softer", "Reduced" }
+SettingsSpec.LANGUAGES = { "English", "Indonesian" }
 
 local volume = Check.integer(0, SettingsSpec.VOLUME_STEPS)
 local MOST_ACTIONS = 40
@@ -40,10 +41,12 @@ local place, size = Check.number(0, 1), Check.number(0.7, 1.8)
 
 SettingsSpec.list = {
 	Quality = { default = "", check = Check.oneOf({ "", "Low", "Medium", "High" }) }, -- "" is: not chosen yet
+	Language = { default = "", check = Check.oneOf({ "", "English", "Indonesian" }) }, -- "" is: not chosen yet
 	Music = { default = 6, check = volume },
 	Effects = { default = 8, check = volume },
 	Ambience = { default = 6, check = volume },
 	Scares = { default = 10, check = volume }, -- how loud a scare is, next to its kind in JumpScares
+	Voice = { default = 9, check = volume }, -- spoken lines
 	HudStyle = { default = "Normal", check = Check.oneOf(SettingsSpec.HUD_STYLES) },
 	HudScale = { default = 1, check = Check.number(0.8, 1.3) },
 	HudOpacity = { default = 0.8, check = Check.number(0.3, 1) },

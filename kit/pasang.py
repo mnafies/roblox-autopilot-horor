@@ -2,12 +2,14 @@
 
 python pasang.py <folder game>            pasang, atau perbarui ke versi kit di plugin ini
 python pasang.py <folder game> --tema     hanya buat ulang Theme.luau
+python pasang.py <folder game> --teks     hanya buat ulang Words.luau dari art-source/teks/cerita.csv
 python pasang.py <folder game> --paksa    timpa juga berkas kit yang sudah diubah di game itu
 
 Berkas kit (folder Kit dan layar loading) diganti saat memperbarui. Berkas milik game, misalnya GameConfig dan Ids, hanya dibuat
 kalau belum ada. Versi dan sidik berkasnya dicatat di docs/studio/kit.json dan STATUS.md.
 """
 import argparse
+import csv
 import hashlib
 import json
 import pathlib
@@ -22,6 +24,7 @@ SRC = SINI / "src"
 VERSI = re.search(r'"([^"]+)"', (SRC / "shared/Shared/Kit/Version.luau").read_text(encoding="utf-8"))[1]
 KIT_DI_LUAR = {"first/First/Loading.client.luau", "first/First/LoadingScreen.luau"}
 TEMA = "src/first/First/Theme.luau"
+TEKS = "src/shared/Shared/Words.luau"
 WAJIB = ("panel", "textMain", "textMuted", "buttonPrimary", "buttonPrimaryText", "success", "danger")
 
 
@@ -90,6 +93,37 @@ def tema(game):
     print(f"Tema ditulis ke {TEMA}")
 
 
+def teks(game):
+    """Teks Indonesia dari cerita.csv, dengan kalimat Inggrisnya sebagai kunci. Kosong berarti game hanya berbahasa Inggris."""
+    asal = game / "art-source/teks/cerita.csv"
+    isi, kosong, salah = {}, [], []
+    if asal.is_file():
+        with asal.open(encoding="utf-8-sig", newline="") as f:
+            baca = csv.DictReader(f)
+            if not {"Source", "id"} <= set(baca.fieldnames or []):
+                sys.exit(f"GAGAL: {asal} harus punya kolom Source dan id")
+            for b in baca:
+                dari, ke = (b["Source"] or "").strip(), (b["id"] or "").strip()
+                if not dari:
+                    continue
+                if not ke:
+                    kosong.append(dari)
+                elif isi.get(dari, ke) != ke:
+                    salah.append(f"dua terjemahan berbeda: {dari}")
+                elif sorted(re.findall(r"{\w+}", dari)) != sorted(re.findall(r"{\w+}", ke)):
+                    salah.append(f"isian di dalam kurung tidak sama: {dari}")
+                else:
+                    isi[dari] = ke
+    if salah:
+        sys.exit("GAGAL: perbaiki dulu cerita.csv, Words.luau tidak diubah:\n  " + "\n  ".join(salah))
+    baris = ["--!strict", "-- Made by kit/pasang.py from art-source/teks/cerita.csv. Change the words there, not here.", "return {", "\tIndonesian = {"]
+    baris += [f"\t\t[{json.dumps(a, ensure_ascii=False)}] = {json.dumps(b, ensure_ascii=False)}," for a, b in sorted(isi.items())]
+    tulis(game / TEKS, "\n".join(baris + ["\t},", "} :: { [string]: { [string]: string } }"]) + "\n")
+    print(f"{len(isi)} kalimat Indonesia ditulis ke {TEKS}" + ("" if isi else ". Pilihan bahasa tidak muncul sampai cerita.csv terisi"))
+    if kosong:
+        print(f"PERINGATAN: {len(kosong)} kalimat belum punya bahasa Indonesia, dan akan tampil dalam bahasa Inggris: " + "; ".join(kosong[:5]))
+
+
 def tulis(p, teks):
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(teks, encoding="utf-8", newline="\n")
@@ -99,6 +133,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("folder", type=pathlib.Path)
     p.add_argument("--tema", action="store_true")
+    p.add_argument("--teks", action="store_true")
     p.add_argument("--paksa", action="store_true")
     a = p.parse_args()
     game = a.folder.resolve()
@@ -107,6 +142,8 @@ def main():
         sys.exit("GAGAL: ini bukan folder game dari templat plugin. Siapkan dulu dengan templat/siapkan.py")
     if a.tema:
         return tema(game)
+    if a.teks:
+        return teks(game)
 
     catatan = game / "docs/studio/kit.json"
     lama = json.loads(catatan.read_text(encoding="utf-8")) if catatan.is_file() else {"versi": None, "berkas": {}}
@@ -126,18 +163,18 @@ def main():
                  + "\nPindahkan perubahannya ke berkas milik game, atau commit dulu lalu ulangi dengan --paksa. Tidak ada yang diubah.")
 
     dibuat = []
-    for rel, teks in baru.items():
+    for rel, isi in baru.items():
         tujuan = game / "src" / rel
         if rel in kit or not tujuan.exists():
             if not tujuan.exists():
                 dibuat.append(rel)
-            tulis(tujuan, teks)
+            tulis(tujuan, isi)
     for rel in set(lama["berkas"]) - set(kit):  # sudah tidak ada di kit versi ini
         (game / "src" / rel).unlink(missing_ok=True)
     tema(game)
+    teks(game)
     tulis(catatan, json.dumps({"versi": VERSI, "berkas": {r: sidik(t) for r, t in sorted(kit.items())}}, indent=1) + "\n")
-    teks = status.read_text(encoding="utf-8")
-    tulis(status, re.sub(r"(?m)^- Versi kit: .*$", f"- Versi kit: {VERSI}", teks))
+    tulis(status, re.sub(r"(?m)^- Versi kit: .*$", f"- Versi kit: {VERSI}", status.read_text(encoding="utf-8")))
     print(f"Kit {VERSI} terpasang di {game}" + (f" (sebelumnya {lama['versi']})" if lama["versi"] else "") + f". {len(dibuat)} berkas baru, {len(kit)} berkas kit")
 
 

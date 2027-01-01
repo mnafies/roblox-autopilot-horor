@@ -45,7 +45,7 @@ end
 local output, limiter = make("AudioDeviceOutput", {}), make("AudioLimiter", { MaxLevel = -1 })
 wire(limiter, output)
 local faders: { [string]: AudioFader } = {}
-for _, name in { "Music", "Effects", "Ambience", "Scares" } do
+for _, name in { "Music", "Effects", "Ambience", "Scares", "Voice" } do
 	faders[name] = make("AudioFader", { Name = name })
 	wire(faders[name], limiter)
 end
@@ -56,6 +56,9 @@ wire(reverb, limiter)
 local GROUP = "KitEffects"
 local ears = make("AudioListener", { AudioInteractionGroup = GROUP })
 wire(ears, faders.Effects)
+local SPEECH = "KitSpeech" -- voices in the world, on their own volume
+local speechEars = make("AudioListener", { AudioInteractionGroup = SPEECH })
+wire(speechEars, faders.Voice)
 
 local function fade(item: Instance, goal: { [string]: any }, seconds: number?)
 	TweenService:Create(item, TweenInfo.new(seconds or FADE, Enum.EasingStyle.Linear), goal):Play()
@@ -253,11 +256,11 @@ end
 
 ---------------------------------------------------------------- for the horror half of the kit
 
-local hushed = false
+local hushed, ducked = false, false
 
 local function volumes()
 	for name, fader in faders do
-		local quieter = if hushed and (name == "Music" or name == "Ambience") then 0.3 else 1
+		local quieter = if name ~= "Music" and name ~= "Ambience" then 1 elseif hushed then 0.3 elseif ducked then 0.45 else 1
 		fade(fader, { Volume = (Settings.get(name) / SettingsSpec.VOLUME_STEPS) ^ 1.6 * quieter }, 0.4) -- ears hear steps, not amounts
 	end
 end
@@ -268,6 +271,53 @@ function Audio.hush(on: boolean)
 		hushed = on
 		volumes()
 	end
+end
+
+-- Music and the world step back while somebody speaks.
+function Audio.duck(on: boolean)
+	if on ~= ducked then
+		ducked = on
+		volumes()
+	end
+end
+
+-- One spoken line, ready to be fetched and played. what: a sound id, or with reader a text that Roblox voice reads aloud.
+-- at: a place in the world, or nil for everywhere. Destroy it when it is over.
+function Audio.voice(what: string, reader: string?, at: Vector3?): any
+	local player: any
+	if reader then
+		player = make("AudioTextToSpeech", { Name = "KitLine", Text = string.sub(what, 1, 300), VoiceId = reader, AutoLocalize = false })
+	else
+		player = make("AudioPlayer", { Name = "KitLine", Asset = what })
+	end
+	if at then
+		local spot = Ui.new("Attachment", { Name = "KitLine", WorldPosition = at }, workspace.Terrain)
+		local emitter = Ui.new("AudioEmitter", { AudioInteractionGroup = SPEECH }, spot)
+		emitter:SetDistanceAttenuation({ [0] = 1, [14] = 1, [45] = 0.35, [REACH] = 0 })
+		wire(player, emitter)
+		player.Destroying:Connect(function()
+			spot:Destroy()
+		end)
+	else
+		wire(player, faders.Voice)
+	end
+	return player
+end
+
+-- Waits until a line can be played. Answers false when it takes too long, or cannot be had at all.
+function Audio.fetchAsync(player: any, limit: number): boolean
+	local since = os.clock()
+	if player:IsA("AudioTextToSpeech") then
+		task.spawn(pcall, player.LoadAsync, player)
+	end
+	while os.clock() - since < limit do
+		local there = if player:IsA("AudioTextToSpeech") then player.IsLoaded else player.IsReady
+		if there and player.TimeLength > 0 then
+			return true
+		end
+		task.wait(0.05)
+	end
+	return false
 end
 
 -- A place in the world that makes sound: something that moves, like a monster. It is always heard where it really is.
@@ -332,11 +382,11 @@ end
 
 function Audio.start()
 	folder.Parent = SoundService
-	ears.Parent = workspace.CurrentCamera
+	ears.Parent, speechEars.Parent = workspace.CurrentCamera, workspace.CurrentCamera
 	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
-		ears.Parent = workspace.CurrentCamera
+		ears.Parent, speechEars.Parent = workspace.CurrentCamera, workspace.CurrentCamera
 	end)
-	Settings.use({ "Music", "Effects", "Ambience", "Scares" }, volumes)
+	Settings.use({ "Music", "Effects", "Ambience", "Scares", "Voice" }, volumes)
 	Ui.pressed:Connect(function()
 		Audio.play("Click")
 	end)

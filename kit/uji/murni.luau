@@ -664,5 +664,45 @@ return function(load: (string) -> any): { { name: string, run: () -> () } }
 		same(GroupRules.mayStay("Open", 5, true, false), false, "no seat")
 	end)
 
+	test("a line finds its words in the other language", function()
+		local WordRules = load("shared/WordRules")
+		local book = WordRules.book({
+			{ Saved = "Tersimpan", ready = "siap", you = "kamu", ["Chapter {n}"] = "Bab {n}", ["Chapter {n}: {name}"] = "Bab {n}: {name}", ["{a} and {b}"] = "{a} dan {b}", chases = "kejaran", darkness = "gelap", Captions = "Teks", ["Words (100%)"] = "Kata (100%)" },
+			{ Saved = "Aman", ["The well"] = "Sumur", Mother = "Ibu", ["Do not look."] = "Jangan lihat." },
+		})
+		local function is(text: string, want: string, found: boolean?)
+			local words, known = WordRules.find(book, text)
+			same(words, want, text)
+			same(known, found ~= false, `{text} found`)
+		end
+		is("Saved", "Aman") -- the game wins over the kit
+		is("Chapter 3", "Bab 3")
+		is("Chapter 3: The well", "Bab 3: Sumur")
+		is("Chapter 3: Bob", "Bab 3: Bob")
+		is("Mother: Do not look.", "Ibu: Jangan lihat.")
+		is("Bob: Do not look.", "Bob: Jangan lihat.")
+		is("\u{2713}  Bob, you, ready", "\u{2713}  Bob, kamu, siap")
+		is("darkness, chases and darkness", "gelap, kejaran dan gelap")
+		is('Captions\n<font size="14">Saved</font>', 'Teks\n<font size="14">Aman</font>')
+		is('Captions\n<font size="14">darkness and chases</font>', 'Teks\n<font size="14">gelap dan kejaran</font>')
+		is("\u{1F44B} Saved", "\u{1F44B} Aman")
+		is("Words (100%)", "Kata (100%)")
+		is("Bob: hello", "Bob: hello", false)
+		is("12:30", "12:30", false)
+		is("", "", false)
+	end)
+
+	test("every line of the kit keeps what is filled in", function()
+		for name, list in load("shared/KitWords") do
+			assert(table.find(SettingsSpec.LANGUAGES, name), name)
+			for from, to in list do
+				for part in string.gmatch(from, "{%w+}") do
+					assert(string.find(to, part, 1, true), `{from} loses {part}`)
+				end
+				assert(to ~= "", from)
+			end
+		end
+	end)
+
 	return tests
 end

@@ -2,14 +2,14 @@
 
 Kembangkan pilihan owner menjadi dokumen lengkap dan satu galeri visual di `docs/studio/rancangan/index.html`, yang dibuka lewat dashboard. Beri tiap layar dan area nomor, misalnya `R12-toko.png`, supaya hasilnya nanti bisa dibandingkan berdampingan. Galeri ini melanjutkan berkas sumber dari langkah B dengan alat pemilik yang sama, sesuai rantai kerja di skill `alat-mcp`. Isinya:
 
-- **UI:** semua layar yang bisa diklik, termasuk keadaan kosong, terkunci, tidak cukup uang, dan selesai, dalam ukuran HP dan desktop. Termasuk layar pilihan nyaman, teks ucapan dengan arah suara, dan layar akhir bab. Sertakan warna, huruf, tombol, dan ikon. HUD ditampilkan untuk sentuhan, keyboard, dan gamepad, dalam gaya Simple, Normal, dan Detailed.
+- **UI:** semua layar yang bisa diklik, termasuk keadaan kosong, terkunci, tidak cukup uang, dan selesai, dalam ukuran HP dan desktop. Termasuk layar pilih bahasa, layar pilihan nyaman, teks ucapan dengan arah suara, dan layar akhir bab. Sertakan warna, huruf, tombol, dan ikon. HUD ditampilkan untuk sentuhan, keyboard, dan gamepad, dalam gaya Simple, Normal, dan Detailed.
 - **Aset:** gambar konsep untuk setiap aset di daftar aset, dikelompokkan per jenis, dengan avatar R15 sebagai pembanding ukuran. Tandai mana yang gratis, didapat dengan bermain, dan berbayar.
 - **Lingkungan:** setiap tempat dari mata tokoh, lengkap dengan denah, ruang aman, jalur monster, dan keadaannya yang berubah di bab lain.
 - **Cerita:** satu halaman cerita, tangga misteri, dan grafik tegang setiap bab, digambar sebagai garis.
 - **Monster:** janji monster, bayangannya, ukurannya di samping avatar R15, dan contoh suara keempat keadaannya.
 - **Alur:** 10-15 menit pertama dalam gambar berurutan, dimulai dari layar loading dan transisi pembukanya yang bergerak. Lalu alur bermain dari masuk sampai akhir bab, bisa diklik, dengan satu nomor untuk tiap langkah dan tiap keadaan khusus di [alur-bermain](alur-bermain.md).
 - **Efek dan gerak:** daftar kejutan, daftar efek per tingkat, dan daftar gerakan tangan. Ketiga momen yang diingat dan gerak inti ditampilkan sebagai animasi pendek.
-- **Audio:** suasana tiap daerah, suara monster, dan efek suara inti yang bisa diputar.
+- **Audio:** suasana tiap daerah, suara monster, dan efek suara inti yang bisa diputar. Juga **naskah ucapan bab satu** dalam bahasa Inggris dan Indonesia berdampingan, dengan tokoh dan nadanya. Di sini owner memilih siapa yang mengisi suaranya, menurut "Suara tokoh" di skill `selera-audio`.
 - **Marketing:** konsep ikon, dua konsep thumbnail, dan urutan adegan trailer, semuanya aman untuk umum menurut `rating.md` milik `batas-dan-rating`.
 
 Owner menyetujui semuanya sekaligus atau menyebut nomor yang perlu diubah. Ubah hanya nomor itu, lalu tampilkan lagi. Yang disetujui menjadi patokan: hasil akhir dibandingkan dengannya, dan perbedaan yang terlihat dilaporkan beserta alasannya.

@@ -2,7 +2,7 @@
 
 Bagian yang selalu dibutuhkan dibuat sekali di plugin. Game baru menyalin kit ini lalu mengganti gaya dan isinya, jadi token dipakai untuk hal yang membuat game itu unik.
 
-> **Status:** bagian dasar (versi 1.2.0) dibawa dari plugin asalnya, yang membuktikannya pada 31 Desember 2026 dengan tokoh R6. Modul horor (versi 1.3.0) dan lobby (versi 1.4.0) terbukti di Studio dari repo ini pada 1 Januari 2027, sendirian dan dengan dua dan tiga pemain tiruan. Yang belum diuji ada di akhir bagian "Bukti di Studio". Owner Panel dijelaskan di [PANEL.md](PANEL.md).
+> **Status:** bagian dasar (versi 1.2.0) dibawa dari plugin asalnya, yang membuktikannya pada 31 Desember 2026 dengan tokoh R6. Modul horor (versi 1.3.0), lobby (versi 1.4.0), serta bahasa dan narasi (versi 1.5.0) terbukti di Studio dari repo ini pada 1 Januari 2027, sendirian dan dengan dua dan tiga pemain tiruan. Yang belum diuji ada di akhir bagian "Bukti di Studio". Owner Panel dijelaskan di [PANEL.md](PANEL.md).
 
 ## Memasang di game
 
@@ -14,6 +14,7 @@ python "<PLUGIN>/kit/pasang.py" "<folder game>"
 | --- | --- |
 | tanpa opsi | Pasang, atau perbarui ke versi kit di plugin |
 | `--tema` | Buat ulang `First/Theme.luau` setelah `art-source/theme/theme.json` berubah |
+| `--teks` | Buat ulang `Shared/Words.luau` setelah `art-source/teks/cerita.csv` berubah |
 | `--paksa` | Timpa juga berkas kit yang sudah diubah di game itu. Commit dulu |
 
 Hanya untuk folder dari templat plugin. Game lama yang masuk lewat `rombak` memindahkan bagian kit satu per satu, dan `pasang.py` menolaknya.
@@ -27,6 +28,7 @@ Pemasangan berhenti tanpa mengubah apa pun kalau ada berkas kit yang diubah di g
 | Kit | Semua di folder `Kit/`, `First/Loading.client`, `First/LoadingScreen` | Diganti |
 | Game | `Server/Main.server`, `Server/Products`, `Shared/GameConfig`, `Shared/Ids`, `Client/Main.client`, `First/LoadingLook` | Tidak disentuh |
 | Dibuat dari `theme.json` | `First/Theme` | Dibuat ulang |
+| Dibuat dari `cerita.csv` | `Shared/Words` | Dibuat ulang |
 
 Lobby, kelompok 1-4 orang, pindah ke server cerita, dan layar akhir bab dijelaskan di [LOBBY.md](LOBBY.md). Game tanpa nomor place lobby berjalan di satu place saja.
 
@@ -66,12 +68,43 @@ Kalau game butuh hal yang tidak bisa dilakukan dari berkas milik game, ubah kit 
 | `Moves` | `play(nama, { Hit = fungsi })` memutar animasi dari `Ids.animations` di karakter sendiri dan memanggil fungsinya tepat di penanda itu. Penanda tetap dipanggil sekali kalau animasinya dihentikan atau belum ada |
 | `Graphics` | Low, Medium, High. Tag `KitDecor` (attribute `Detail` 1-3), `KitGlow`, `KitParticles` |
 | `Gestures` | Gesture R15 dari `Shared/Kit/Poses`, tanpa animasi yang diunggah |
+| `Language` | Bahasa pemain untuk teks dan suara. Lihat "Bahasa dan narasi" |
 | `Lobby` | Panel kelompok di lobby. Lihat [LOBBY.md](LOBBY.md) |
 | `Social` | Undang teman dan mode foto. Tempat foto: part bertag `KitPhotoSpot` |
 | `Transition` | Pintu penutup layar saat pindah map dan hidup lagi |
 | `Ui` | Tombol, saklar, pilihan, dan langkah dengan warna tema |
 
 `Client/Main.client` memanggil `Kit.start()`, menyalakan bagian game, lalu `Kit.ready()`. Kalau dunia perlu menunggu sesuatu, berikan fungsinya: `Kit.ready(tunggu)`.
+
+## Bahasa dan narasi
+
+Satu pilihan, `Language`, mengatur teks dan suara sekaligus. Pemain ditanya sekali di layar paling awal, sebelum pilihan grafis, dan bisa menggantinya di tab Comfort. Yang tidak memilih dalam 15 detik memakai bahasa Roblox-nya, dan ditanya lagi lain kali.
+
+**Teks.** Tulis teks di kode dalam bahasa Inggris seperti biasa. `Language` mengikuti semua label, tombol, dan prompt di layar dan di dunia, lalu menggantinya. Kalimat Indonesia milik kit ada di `Shared/Kit/KitWords`, dan milik game di kolom `id` pada `cerita.csv`, yang menang kalau keduanya ada.
+
+- `Source` di `cerita.csv` sama persis dengan teks di kode. Bagian yang berubah ditulis dalam kurung: `Find {count} fuses` cocok dengan "Find 3 fuses". Isinya ikut dicari terjemahannya.
+- Selama `cerita.csv` kosong, game hanya berbahasa Inggris dan tidak ada pertanyaan bahasa.
+- `Language.missing` berisi kalimat yang tampil tanpa terjemahan. Harus kosong sebelum siap review, selain nama.
+- Teks yang tidak boleh berubah diberi attribute `KitKeep`. Owner Panel tetap bahasa Inggris.
+- Bahasa selain keduanya tetap memakai terjemahan otomatis Roblox, dari teks Inggris.
+
+**Suara tokoh.** Tiap ucapan ditulis di `GameConfig.lines`:
+
+```luau
+lines = {
+	Intro = { who = "Mother", text = "Do not open that door.", sounds = { English = "IntroEn", Indonesian = "IntroId" }, seconds = 3.2 },
+}
+```
+
+```luau
+task.wait(Narration.say("Intro", { at = radio.Position })) -- server: seluruh kelompok, dari radio
+Narration.say("Thought", { to = player })                  -- satu pemain, di kepalanya
+```
+
+- Tiap pemain mendengar bahasanya sendiri, dan `say` menjawab lamanya menurut rekaman terpanjang. Ucapan yang sudah terdengar tidak diulang setelah tertangkap, kecuali `again = true`.
+- Satu ucapan setiap kali. Musik dan suasana mengecil selama ada yang bicara.
+- Saat monster mengejar, ucapan menunggu sampai 25 detik, dan yang terpotong diulang sekali dari awal. Yang ditandai `urgent` tetap diputar.
+- Rekaman yang belum ada diganti bahasa lainnya, lalu suara sementara (`draft`, nomor suara Roblox, hanya Inggris), lalu teks saja.
 
 ## Modul horor
 
@@ -112,6 +145,7 @@ Tokoh dimuat sebagai R15: `Players.CharacterAutoLoads = false`, lalu `player:Loa
 | `Monster` | `Monster.spawn(nama, model, tempat)`, `Monster.leave(monster, 30)`, `Monster.caught:Connect(...)`. Setiap keputusan ada di `Monster.log` |
 | `Director` | Mengatur tenang, naik, puncak, lega. `Director.hold("adegan")` menahannya, `Director.hold(nil)` melepasnya. Grafiknya di `Director.graph` |
 | `Noise` | `Noise.make(tempat, "Door", player)`. Jenis dan jauhnya di `SenseRules.LOUD`. Tidak pernah memakai mikrofon |
+| `Narration` | `Narration.say("Intro")`, `Narration.stop()`. Lihat "Bahasa dan narasi" |
 | `Scares` | `Scares.play("Slam", "alasannya")`. Ditolak kalau sudah pernah di bab itu atau pemainnya di ruang aman |
 | `Hiding`, `Decoy`, `Lamp`, `Stance`, `Ping`, `Safe` | Jalan sendiri dari tag dan tombol. `Lamp.setOwned(true)` memberi senter dari cerita |
 | `Supplies` | `Supplies.give(player, "Battery")`, `Supplies.groupHas("Door")`, `Supplies.spend("Door")` |
@@ -315,8 +349,26 @@ Diuji 1 Januari 2027 di `kit/uji/horor` dengan attribute `KitPlace`. Pindah serv
 
 Yang ketahuan di sini dan sudah diperbaiki: gambar tombol gamepad berwarna putih di atas kotak krem sejak tema gelap dipakai, dan "Try Again" yang muncul setelah semua orang memilih "Stay Here".
 
+### 9. Bahasa dan narasi (1.5.0): terbukti di Studio
+
+Diuji 1 Januari 2027 di `kit/uji/horor` dengan satu pemain. Ruang uji tidak punya rekaman, jadi suaranya dipinjam dari bunyi bawaan Studio.
+
+| Yang diuji | Hasil |
+| --- | --- |
+| Memilih bahasa dengan mouse | Pilihan grafis, layar nyaman, HUD, keenam halaman setelan, teks suara, dan lobby langsung berbahasa Indonesia |
+| Kalimat yang terlewat | Tidak ada di layar yang dibuka. Yang tersisa hanya judul game dan nama tombol |
+| HP kecil (Galaxy A06 tiruan) | Layar bahasa, layar nyaman, teks suara, setelan, dan lobby muat |
+| Suara menurut bahasa | Rekaman Indonesia, rekaman Inggris, suara sementara, dan teks saja, masing-masing terpilih dengan benar |
+| Ucapan dari tempat di dunia | Puncak 0,138 dari 8 studs, 0,063 dari 40 studs, dan 0 dari 120 studs |
+| Musik selama ada yang bicara | Turun dari 0,442 ke 0,199, lalu kembali |
+| Dikejar monster | Ucapan biasa menunggu, "Run!" tetap diputar, dan yang terpotong diulang setelah tenang |
+| Skenario `hide retry` | 32 dari 32 lulus |
+
+Yang ketahuan di sini dan sudah diperbaiki: **di PC kursor terkunci di tengah layar selama loading**, karena kameranya dari mata tokoh, jadi pilihan grafis pun tidak pernah bisa diarahkan. Ucapan mendesak juga sempat tertahan di belakang ucapan biasa selama dikejar.
+
 ### Belum diuji
 
+- **Bahasa dan narasi:** rekaman suara sungguhan yang diunggah, dua pemain dengan bahasa berbeda dalam satu kelompok, layar bahasa dengan gamepad, dan pilihan yang tersimpan di server Roblox asli.
 - **Modul horor:** empat pemain sekaligus (RAM komputer ini tidak cukup untuk lima jendela Studio), server Roblox asli, HP asli, dan dua monster sekaligus. Seram atau tidaknya hanya bisa dinilai orang.
 - Bagian 2, 5, dan 6 dengan tokoh R15, dan sejak disalin ke plugin ini.
 - Kartu di TV, dan momen bintang dengan "Reduce Motion" menyala.

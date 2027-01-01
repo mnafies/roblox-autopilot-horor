@@ -30,7 +30,12 @@ belum
 
 ## Ucapan tokoh
 
-belum. Bahasa Inggris, dengan teks di layar
+Yang mengisi suara: belum dipilih owner
+
+Status: `naskah`, `sementara`, `direkam`, `didengar owner`. Kalimatnya sama persis dengan `art-source/teks/cerita.csv`.
+
+| Nama | Tokoh | Inggris | Indonesia | Nada | Detik terlama | Status Inggris | Status Indonesia |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## Target volume
 

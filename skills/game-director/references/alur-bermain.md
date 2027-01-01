@@ -24,7 +24,7 @@ Saat waktunya habis selalu terjadi sesuatu sendiri: mulai, pindah, atau kembali.
 
 | Langkah | Yang dilihat dan dilakukan pemain | Aturannya |
 | --- | --- | --- |
-| 1. Masuk lobby | Berdiri di lobby. Satu tombol besar: "Start Story" untuk yang baru, "Continue" untuk yang sudah punya titik simpan | Pemain baru yang sendirian menekan satu tombol, dan sudah bergerak di bab satu dalam 30 detik |
+| 1. Masuk lobby | Pertama kali saja: memilih English atau Bahasa Indonesia di layar loading, untuk teks dan suara. Lalu berdiri di lobby. Satu tombol besar: "Start Story" untuk yang baru, "Continue" untuk yang sudah punya titik simpan | Pemain baru yang sendirian menekan satu tombol, dan sudah bergerak di bab satu dalam 30 detik |
 | 2. Kelompok | "Invite Friends" dan "Find Group" lebih kecil di bawahnya | Kelompok baru bersifat Friends. "Find Group" memilih kelompok terbuka yang paling penuh tetapi masih muat, di bab yang sudah pemain buka. Party ikut bersama |
 | 3. Bab | Sudah terisi: titik simpan terjauh kelompok itu. Bab lain yang terbuka bisa dipilih | Yang bisa dipilih: bab yang sudah dibuka salah satu anggota. Server yang memeriksa dari data tersimpan |
 | 4. Mode Cerita | Saklar milik kelompok, terlihat oleh semua sebelum mulai | Diubah oleh pemimpin. Mengubahnya membatalkan tanda siap |
@@ -36,7 +36,7 @@ Saat waktunya habis selalu terjadi sesuatu sendiri: mulai, pindah, atau kembali.
 
 ## 3. Keadaan khusus
 
-Tiap baris punya layar, kalimat pendek dalam bahasa Inggris, dan batas waktunya sendiri.
+Tiap baris punya layar, kalimat pendek dalam bahasa Inggris dan Indonesia, dan batas waktunya sendiri.
 
 | Keadaan | Yang terjadi | Paling lama |
 | --- | --- | --- |

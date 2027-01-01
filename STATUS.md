@@ -33,6 +33,8 @@ Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 
 - **Script Sync tanpa owner** (`kit/sambungkan.py`, permintaan owner). Dicoba di Studio dengan place kosong: kit lengkap 116 berkas tersambung dalam 74 detik dan semua berkas tetap sama. Dijalankan ulang selesai dalam 4 detik tanpa mengklik, dan placeId yang salah ditolak. Kalau kode berubah saat Studio tertutup, `--pakai-disk` menyalin versi Studio lalu menyambungkan ulang (48 detik, disk tetap sama).
 - **Dari nol sampai versi uji di HP** (`kit/terbitkan.py`, permintaan owner). Dari Studio tertutup: experience privat dibuat dan diberi nama (52 detik), kit tersambung (123 detik), dan versi baru terbit (144 detik), tanpa klik owner. Nomor versi dan `PRIVATE` dibaca dari Roblox. ID DEV yang sama dengan LIVE, game yang tidak terbuka, dan kode yang belum sama dengan `src/` ditolak.
 
+- **Dua bahasa dan suara tokoh** (kit 1.5.0, permintaan owner). Pemain memilih Inggris atau Indonesia di awal, untuk teks dan suara. Dicoba di Studio, di PC dan HP kecil tiruan. Buktinya `kit/SPEK.md` bagian 9.
+
 ## "Selesai jika"
 
 Diperiksa 1 Januari 2027, menurut daftar di akhir prompt.
@@ -67,6 +69,7 @@ Tidak ada. Menunggu owner.
 
 ## Belum diuji
 
+- **Suara tokoh:** rekaman sungguhan yang diunggah, dan dua pemain dengan bahasa berbeda dalam satu kelompok.
 - Langkah B dan C (gambar konsep sampai rancangan lengkap), dan gerbang uji seram dengan penguji sungguhan.
 - Bagian kit yang disalin: data, pembelian, koin, HUD, dan anti-cheat sudah diulang dari repo ini. Owner Panel, kartu hadiah, dan dua pemain belum.
 - Mengunggah gerakan R15 ke Roblox, karena butuh akun owner.
@@ -78,6 +81,7 @@ Tidak ada. Menunggu owner.
 
 ## Keputusan
 
+- Satu pilihan bahasa untuk teks dan suara sekaligus (owner, 1 Januari 2027). Suara Indonesia harus rekaman, karena suara otomatis Roblox belum mendukungnya.
 - `sambungkan.py` tidak pernah mengklik pertanyaan "Instances in Studio don't match files on disk", dan tidak mengosongkan folder Studio setelah tombolnya ditekan. Saat dicoba, keduanya bisa menghapus kode di disk. Catatan sync di registry tidak dipakai sebagai bukti, karena Studio terlambat menulisnya.
 - `terbitkan.py` hanya untuk DEV yang `PRIVATE` menurut Roblox, diperiksa sebelum dan sesudah mengirim. Studio membuka jendela "Manage audience" setelah publish pertama, dan yang boleh diklik di sana hanya **Done**. Izin MCP tidak diubah, karena Roblox menyerahkannya ke owner.
 - Kode dibandingkan dari isinya, bukan panjangnya. Dulu `1` yang diganti `2` dianggap sama.

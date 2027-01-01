@@ -24,6 +24,7 @@ Tiap game memilih **tiga unsur andalan** dari tabel ini dan mengerjakannya sampa
 - Saat bersembunyi, suara sekitar mengecil, supaya napas pemain dan langkah monster menonjol.
 - Sunyi adalah alat. Hilangkan satu suara yang selalu ada, dan pemain akan menyadarinya.
 - Coba `SoundService.AcousticSimulationEnabled` (suara teredam tembok dan membelok di sudut), lalu ukur bebannya di HP. Kalau terlalu berat, matikan di Low.
+- Suara tokoh dipakai hemat, dan tidak pernah menutupi langkah monster. Aturannya di `selera-audio`, bagian "Suara tokoh".
 - **Diuji di speaker HP dengan volume setengah.** Suara sangat rendah tidak dijadikan andalan: tidak terbukti menakutkan, dan tidak terdengar di HP.
 - Volume, puncak, dan cara membuatnya ada di `selera-audio`.
 

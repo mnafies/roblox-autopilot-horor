@@ -2,6 +2,17 @@
 
 Versi terbaru di atas. Yang ditulis hanya yang terasa oleh pemakai plugin.
 
+## 0.2.0 (1 Januari 2027)
+
+**Dua bahasa, dengan suara tokoh (kit 1.5.0)**
+
+- Pemain memilih **English** atau **Bahasa Indonesia** di layar paling awal. Semua teks dan suara tokoh ikut pilihan itu, dan bisa diganti di setelan.
+- Kalimat Indonesia ditulis sendiri, bukan hasil terjemahan mesin. Teks milik game diambil dari `art-source/teks/cerita.csv` dengan `pasang.py . --teks`.
+- Narasi dan ucapan tokoh: satu setiap kali, musik mengecil, menunggu selama monster mengejar, dan bisa berasal dari radio atau balik pintu. Volumenya terpisah.
+- Diperbaiki: di PC, kursor terkunci di tengah layar saat memilih kualitas gambar.
+
+Game yang sudah ada: jalankan `pasang.py .` untuk memperbarui kit. Selama `cerita.csv` belum terisi, game tetap berbahasa Inggris seperti sebelumnya.
+
 ## 0.1.0 (1 Januari 2027)
 
 Versi pertama. Isinya disalin sekali dari `roblox-autopilot` 0.6.1, lalu aturan game anaknya diganti dengan aturan horor. Sejak itu keduanya tidak tersambung.

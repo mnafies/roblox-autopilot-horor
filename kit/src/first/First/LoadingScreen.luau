@@ -11,6 +11,7 @@ local Look = require(script.Parent:WaitForChild("LoadingLook")) :: any
 local Theme = require(script.Parent:WaitForChild("Theme")) :: any
 
 local CHOICE_TIME = 5 -- seconds before the recommended quality is taken
+local LANGUAGE_TIME = 15 -- seconds before the game goes on in the language of Roblox, and asks again next time
 local STUCK = 75 -- seconds without a step forward: something broke, and a half-loaded game beats no game
 local SKIP_AFTER = 15 -- seconds before "Play now" appears
 
@@ -91,7 +92,7 @@ function LoadingScreen.show()
 	fill = new("Frame", { Name = "Fill", Size = UDim2.fromScale(0.04, 1), BackgroundColor3 = color.coin }, track)
 	round(fill, UDim.new(0.5, 0))
 	tip = new("TextLabel", { Name = "Tip", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -22), Size = UDim2.new(0.9, 0, 0, 30), FontFace = Theme.font.body, TextSize = 18, TextWrapped = true }, back)
-	skipButton = new("TextButton", { Name = "Skip", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -92), Size = UDim2.fromOffset(160, 48), BackgroundColor3 = color.buttonPrimary, TextColor3 = color.buttonPrimaryText, Text = "Play now", TextSize = 20, Visible = false }, back)
+	skipButton = new("TextButton", { Name = "Skip", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -92), Size = UDim2.fromOffset(160, 48), BackgroundColor3 = color.buttonPrimary, TextColor3 = color.buttonPrimaryText, Text = "Play now", TextSize = 20, Visible = false, Modal = true }, back)
 	round(skipButton, UDim.new(0, Theme.corner.button))
 	skipButton.Activated:Connect(function()
 		wantsSkip = true
@@ -187,6 +188,54 @@ local function scene(level: number, picture: string, parent: Instance)
 	end
 end
 
+-- The very first question, in every language at once. Words and voices both follow it. Answers nil when nobody chose.
+local LANGUAGES = {
+	English = { title = "Choose your language", name = "English", note = "Text and voices in English" },
+	Indonesian = { title = "Pilih bahasamu", name = "Bahasa Indonesia", note = "Teks dan suara bahasa Indonesia" },
+}
+function LoadingScreen.chooseLanguage(options: { string }, likely: string): string?
+	local choice: string? = nil
+	local page = new("Frame", { Name = "Language", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, back)
+	page:SetAttribute("KitKeep", true) -- Client/Kit/Language leaves it alone
+	local titles = {}
+	for i, name in options do
+		titles[i] = (LANGUAGES :: any)[name].title
+	end
+	new("TextLabel", { Name = "Title", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 0.25), Size = UDim2.fromScale(0.9, 0.08), Text = table.concat(titles, "  /  "), TextScaled = true }, page)
+	local holder = new("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.31), Size = UDim2.fromScale(0.92, 0.34), BackgroundTransparency = 1 }, page)
+	new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0.03, 0), SortOrder = Enum.SortOrder.LayoutOrder }, holder)
+	middle.Visible = false
+	local cards = {}
+	for i, name in options do
+		local words = (LANGUAGES :: any)[name]
+		local card = new("TextButton", { Name = name, LayoutOrder = i, Size = UDim2.fromScale(0.44, 1), BackgroundColor3 = color.panel, AutoButtonColor = true, Modal = true }, holder)
+		new("UISizeConstraint", { MaxSize = Vector2.new(560, 320) }, card)
+		round(card, UDim.new(0, Theme.corner.panel))
+		new("TextLabel", { Position = UDim2.fromScale(0.05, 0.2), Size = UDim2.fromScale(0.9, 0.32), Text = words.name, TextColor3 = color.textMain, TextScaled = true }, card)
+		new("TextLabel", { Position = UDim2.fromScale(0.05, 0.6), Size = UDim2.fromScale(0.9, 0.18), Text = words.note, TextColor3 = color.textMuted, TextScaled = true, FontFace = Theme.font.body }, card)
+		if name == likely then
+			new("UIStroke", { Thickness = 4, Color = color.success, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, card)
+		end
+		card.Activated:Connect(function()
+			choice = name
+		end)
+		cards[name] = card
+	end
+	if GuiService:IsTenFootInterface() or game:GetService("UserInputService").PreferredInput == Enum.PreferredInput.Gamepad then
+		GuiService.SelectedObject = cards[likely]
+	end
+	local since = os.clock()
+	while not choice and os.clock() - since < LANGUAGE_TIME do
+		task.wait()
+	end
+	if GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(page) then
+		GuiService.SelectedObject = nil
+	end
+	page:Destroy()
+	middle.Visible = true
+	return choice
+end
+
 -- Three cards. One tap is enough, and without a tap the recommended one is taken. Waits for the choice.
 function LoadingScreen.chooseQuality(recommended: string): string
 	local choice: string? = nil
@@ -197,7 +246,7 @@ function LoadingScreen.chooseQuality(recommended: string): string
 	middle.Visible = false
 	local cards = {}
 	for level, name in { "Low", "Medium", "High" } do
-		local card = new("TextButton", { Name = name, LayoutOrder = level, Size = UDim2.fromScale(0.31, 1), BackgroundColor3 = color.panel, AutoButtonColor = true }, holder)
+		local card = new("TextButton", { Name = name, LayoutOrder = level, Size = UDim2.fromScale(0.31, 1), BackgroundColor3 = color.panel, AutoButtonColor = true, Modal = true }, holder)
 		new("UIAspectRatioConstraint", { AspectRatio = 1.05 }, card)
 		round(card, UDim.new(0, Theme.corner.panel))
 		scene(level, Look.quality[name] or "", card)

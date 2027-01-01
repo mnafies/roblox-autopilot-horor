@@ -14,7 +14,7 @@ Semua ada di `docs/studio/`:
 | NARASI.md | Satu halaman cerita, tangga misteri, isi tiap bab, dialog, dan catatan |
 | LEVEL.md | Grafik tegang tiap bab, denah tiap tempat dan lobby, ruang aman, jalur monster, dan titik simpan, sebelum dibangun di Studio |
 | UIUX.md | Alur menu dari loading sampai main lagi, HUD sesuai skill `standar-hud`, umpan balik ke pemain, dan daftar tombol tiap aksi untuk sentuhan, keyboard, dan gamepad |
-| AUDIO.md | Arah musik, daftar efek suara, voice over bila perlu, target volume |
+| AUDIO.md | Arah musik, daftar efek suara, tabel ucapan tokoh dalam dua bahasa, target volume |
 | PEMAIN.md | Psikologi pemain dan shop, sesuai skill `psikologi-pemain` dan `psikologi-shop` |
 | PRODUKSI.md | Siapa, kapan, berapa, ketergantungan, dan risiko |
 | BACKLOG.md | Urutan tugas dan "Selesai jika" |

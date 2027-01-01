@@ -15,6 +15,8 @@ local Audio = require(kit.Audio)
 local Controls = require(kit.Controls)
 local Gestures = require(kit.Gestures)
 local Hud = require(kit.Hud)
+local Ids = require(ReplicatedStorage.Shared.Ids) :: any
+local Language = require(kit.Language)
 local Lobby = require(kit.Lobby)
 local Menu = require(kit.Menu)
 local Net = require(kit.Net)
@@ -24,6 +26,7 @@ local story = kit.Story
 local Between = require(story.Between)
 local Bodies = require(story.Bodies)
 local Captions = require(story.Captions)
+local Narrator = require(story.Narrator)
 local Scares = require(story.Scares)
 local Story = require(story.Story)
 local View = require(story.View)
@@ -160,7 +163,7 @@ function ask.state()
 		at = body and body.Position, camera = camera and { fov = camera.FieldOfView, at = camera.CFrame.Position, look = camera.CFrame.LookVector, kind = camera.CameraType.Name },
 		arm = arm and { hidden = arm.LocalTransparencyModifier, at = arm.Position }, torso = torso and torso.LocalTransparencyModifier,
 		body = character and Bodies.state(character), captions = Captions.log, sounds = Audio.log, scare = Scares.last, moods = Voices.mood, story = Story.last,
-		exposure = Lighting.ExposureCompensation, volumes = { Scares = volume("Scares"), Ambience = volume("Ambience"), Music = volume("Music") },
+		exposure = Lighting.ExposureCompensation, volumes = { Scares = volume("Scares"), Ambience = volume("Ambience"), Music = volume("Music"), Voice = volume("Voice") },
 		watching = View.watching and View.watching.Name, device = Controls.device(), menu = Menu.isOpen(), hudHidden = Hud.isHidden(), ready = player:GetAttribute("Ready"),
 	}
 end
@@ -220,6 +223,33 @@ function ask.read(name)
 	return words
 end
 
+-- Lines that were shown without words in the chosen language.
+function ask.missing()
+	local list = {}
+	for text in Language.missing do
+		table.insert(list, text)
+	end
+	table.sort(list)
+	return { now = Language.now(), list = list }
+end
+
+-- The test room has no recordings: a test brings its own, { WakeEn = "rbxasset://..." }.
+function ask.sounds(list)
+	for name, id in list do
+		Ids.sounds[name] = id
+	end
+	return true
+end
+
+function ask.line(options)
+	Narrator.say(options.name, options.at)
+	return true
+end
+
+function ask.lines()
+	return Narrator.log
+end
+
 function ask.lobby()
 	return Lobby.view
 end
@@ -251,6 +281,7 @@ if isBot then -- nobody is there to answer the first questions
 	while not Settings.loaded do
 		task.wait()
 	end
+	Settings.set("Language", "English")
 	Settings.set("Quality", "Medium")
 	Settings.set("WarningSeen", true)
 end

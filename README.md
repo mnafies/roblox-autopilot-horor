@@ -2,7 +2,7 @@
 
 Plugin Claude Code khusus untuk membuat **game horor Roblox**, dari ide mentah sampai siap kamu review, lengkap dengan bahan peluncurannya. Kamu membawa ide, memilih, menyetujui, mencoba, dan merilis ke umum. Sisanya dikerjakan agent.
 
-> **Status: versi 0.1.0, siap dicoba untuk game horor pertama.** Aturan, alur kerja, dashboard, dan modul horornya sudah jadi dan diuji di komputer ini. Yang belum pernah dicoba dengan pemain dan server sungguhan ditulis jujur di [STATUS.md](STATUS.md), bagian "Belum diuji".
+> **Status: versi 0.2.0, siap dicoba untuk game horor pertama.** Aturan, alur kerja, dashboard, dan modul horornya sudah jadi dan diuji di komputer ini. Yang belum pernah dicoba dengan pemain dan server sungguhan ditulis jujur di [STATUS.md](STATUS.md), bagian "Belum diuji".
 
 Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). Plugin ini berdiri sendiri, dan tidak membaca game atau plugin lain.
 
@@ -12,6 +12,7 @@ Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). P
 | Gerbang uji seram | Produksi **berhenti** setelah bab pertama. Lanjut hanya kalau orang yang belum tahu gamenya benar-benar takut. Kamu yang mengajak mereka, agent yang menghitung |
 | Monster yang jujur | Tidak pernah tahu tempat pemain yang tidak ia lihat atau dengar, dan selalu memberi tanda sebelum menyerang |
 | Pilihan nyaman | Kejutan, kedip, guncangan, dan teks bisa diatur sebelum mulai |
+| Dua bahasa | Pemain memilih Inggris atau Indonesia di awal. Teks dan suara tokoh ikut pilihan itu |
 | Batas belanja | Tidak ada shop di dalam cerita, tidak ada judi, dan tidak ada diskon palsu |
 
 ## Yang harus ada dulu
@@ -104,7 +105,7 @@ Urutan biasa: `cek`, `ide`, `buat`, `revisi`, `rilis`, `update`.
 | Awal `ide` | Menjawab pertanyaan satu per satu, lalu membenarkan ringkasan harapanmu |
 | Setelah itu | Melihat satu gambar konsep per pilihan, lalu menyebut mana yang diteruskan atau diubah |
 | **Persetujuan 1** | Memilih satu pilihan game yang sudah lengkap dengan logo, UI, animasi, dan musik, serta ringkasan bab dan alur bermainnya |
-| **Persetujuan 2** | Menyetujui rancangan menyeluruh, termasuk semua UI dan aset |
+| **Persetujuan 2** | Menyetujui rancangan menyeluruh, termasuk semua UI dan aset, dan memilih siapa yang mengisi suara tokoh |
 | **Gerbang uji seram** | Mengajak beberapa orang yang belum tahu gamenya bermain bab pertama, lalu menyerahkan lembar isiannya. Di sini produksi berhenti dan menunggumu |
 | **Persetujuan 3** | Mencoba game jadi di HP dan PC |
 | Selama `rombak` | Memilih seberapa besar perubahannya |

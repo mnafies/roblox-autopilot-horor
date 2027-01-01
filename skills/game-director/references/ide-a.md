@@ -25,7 +25,7 @@ Sebelum pertanyaan lain, tanyakan rating game ini dengan bahasa sehari-hari, bes
   - Ukuran rilis pertama
   - HP dan perangkat yang owner punya untuk mengetes
   - Yang akan membuat owner kecewa walaupun game-nya jadi
-- **Sudah diputuskan, jangan ditanyakan:** horor cerita 1-4 orang yang bisa tamat sendirian, dari mata tokoh, badan R15, minimal 1,5 jam dalam 5-6 bab, 10-15 menit pertama dibuktikan dulu, cerita gratis sampai tamat, dan teks bahasa Inggris. Sebutkan ini sekali di awal, supaya owner tahu bentuk gamenya.
+- **Sudah diputuskan, jangan ditanyakan:** horor cerita 1-4 orang yang bisa tamat sendirian, dari mata tokoh, badan R15, minimal 1,5 jam dalam 5-6 bab, 10-15 menit pertama dibuktikan dulu, cerita gratis sampai tamat, serta teks dan suara tokoh dalam bahasa Inggris dan Indonesia yang dipilih pemain di awal. Sebutkan ini sekali di awal, supaya owner tahu bentuk gamenya.
 - Jangan tanyakan yang sudah terjawab, atau hal teknis yang bisa diputuskan sendiri. Sebutkan keputusan itu supaya owner bisa mengoreksi.
 - **Beri tahu soal penguji sejak awal.** Di akhir tahap 2, owner perlu mengajak 5-8 orang yang belum pernah melihat gamenya dan sudah cek umur di Roblox. Bab berikutnya menunggu hasil mereka, jadi mulai memikirkan orangnya sekarang.
 - Jawaban yang melanggar `batas-dan-rating` langsung dijawab dengan pengganti yang lebih kuat, tidak ditunda sampai rancangan.
