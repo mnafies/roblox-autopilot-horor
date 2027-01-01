@@ -2,7 +2,7 @@
 
 Bagian yang selalu dibutuhkan dibuat sekali di plugin. Game baru menyalin kit ini lalu mengganti gaya dan isinya, jadi token dipakai untuk hal yang membuat game itu unik.
 
-> **Status:** versi 1.1.2 terbukti di Studio pada 31 Desember 2026 dengan satu dan dua pemain, dan sebagian di server Roblox asli. Tambahan versi 1.2.0 terbukti di Studio dengan satu pemain. Yang belum diuji ada di akhir bagian "Bukti di Studio". Owner Panel dijelaskan di [PANEL.md](PANEL.md).
+> **Status:** bagian dasar (versi 1.2.0) dibawa dari plugin asalnya, yang membuktikannya pada 31 Desember 2026 dengan tokoh R6. Modul horor (versi 1.3.0) terbukti di Studio dari repo ini pada 1 Januari 2027, sendirian dan dengan dua dan tiga pemain tiruan. Yang belum diuji ada di akhir bagian "Bukti di Studio". Owner Panel dijelaskan di [PANEL.md](PANEL.md).
 
 ## Memasang di game
 
@@ -35,7 +35,7 @@ Kalau game butuh hal yang tidak bisa dilakukan dari berkas milik game, ubah kit 
 ## Yang diisi tiap game
 
 - `GameConfig`: judul, data tambahan pemain dan migrasinya, barang, aksi dan tombolnya, area, musik, suara, efek, dan `panel` (lihat PANEL.md).
-- `Ids`: semua id untuk DEV dan LIVE, termasuk `owner` dan `animations` (animasi R6 yang diunggah). Tanpa `owner`, tidak ada yang bisa membuka Owner Panel. `LIVE_GAME` menentukan mana yang dipakai. Isi 0 atau "" untuk yang belum ada. Kit melewatinya tanpa error.
+- `Ids`: semua id untuk DEV dan LIVE, termasuk `owner` dan `animations` (animasi R15 yang diunggah). Tanpa `owner`, tidak ada yang bisa membuka Owner Panel. `LIVE_GAME` menentukan mana yang dipakai. Isi 0 atau "" untuk yang belum ada. Kit melewatinya tanpa error.
 - `Products`: apa yang diberikan tiap produk Robux. Pemberian mengubah data saja dan tidak boleh menunggu.
 - `LoadingLook`: judul, gambar, dan tips layar loading.
 
@@ -65,12 +65,86 @@ Kalau game butuh hal yang tidak bisa dilakukan dari berkas milik game, ubah kit 
 | `Effects` | `play(nama, tempat)`, `shake`, `buzz`. Isian `sheet` di `GameConfig.effects` memutar lembar animasi dari EffectCraft (4x4 atau 8x8, digambar putih, diwarnai `color`) |
 | `Moves` | `play(nama, { Hit = fungsi })` memutar animasi dari `Ids.animations` di karakter sendiri dan memanggil fungsinya tepat di penanda itu. Penanda tetap dipanggil sekali kalau animasinya dihentikan atau belum ada |
 | `Graphics` | Low, Medium, High. Tag `KitDecor` (attribute `Detail` 1-3), `KitGlow`, `KitParticles` |
-| `Gestures` | Gesture R6 dari `Shared/Kit/Poses`, tanpa animasi yang diunggah |
+| `Gestures` | Gesture R15 dari `Shared/Kit/Poses`, tanpa animasi yang diunggah |
 | `Social` | Undang teman dan mode foto. Tempat foto: part bertag `KitPhotoSpot` |
 | `Transition` | Pintu penutup layar saat pindah map dan hidup lagi |
 | `Ui` | Tombol, saklar, pilihan, dan langkah dengan warna tema |
 
 `Client/Main.client` memanggil `Kit.start()`, menyalakan bagian game, lalu `Kit.ready()`. Kalau dunia perlu menunggu sesuatu, berikan fungsinya: `Kit.ready(tunggu)`.
+
+## Modul horor
+
+Ada di `Server/Kit/Story` dan `Client/Kit/Story`. Cerita, tokoh, monster, dan gambarnya tetap milik game. Aturan kenapa begini ada di skill `horor`. Di sini hanya cara memakainya.
+
+**Menyalakannya.** Server yang hanya lobby tidak memanggil bagian `Story`.
+
+```lua
+-- Server/Main.server                          -- Client/Main.client
+World.build()                                  Kit.start()
+Kit.start()                                    Story.start()
+Story.start()                                  Kit.ready()
+Monster.spawn("Walker", model)                 Story.readyAsync() -- layar pilihan nyaman
+task.spawn(Story.begin, bab, jumlahOrang)
+```
+
+Tokoh dimuat sebagai R15: `Players.CharacterAutoLoads = false`, lalu `player:LoadCharacterWithAvatarRulesAsync({ AvatarRules = { AvatarBodyRules = { AvatarType = Enum.GameAvatarType.R15 } } })`. Contoh lengkapnya `kit/uji/horor`.
+
+**Yang diisi di `GameConfig`:** `story.chapters` (nama bab, titik simpan, tujuan), `supplies` (barang terbatas: `most` dan jumlah minimum `least`), `monsters`, `scares`, `warnings` (isi yang disebut di layar pertama), dan tombol `Run`, `Crouch`, `Lamp`, `Throw`, `Ping` di `actions`. Bentuknya dijelaskan di berkasnya. Nama titik simpan tidak pernah diganti setelah ada pemain yang menyimpannya.
+
+**Yang ditandai di dunia (CollectionService):**
+
+| Tag | Artinya |
+| --- | --- |
+| `KitPoint` + attribute `Point` | Titik simpan. Ditaruh sebelum kejaran, tidak di tengahnya. `Quiet = true`: game yang memanggil `Chapters.reach` |
+| `KitSafe` | Part tanpa tabrakan yang mengisi ruang aman. Monster dan kejutan tidak pernah masuk |
+| `KitHide` | Tempat sembunyi. Attachment bernama `Inside` menentukan letak dan arah badan di dalamnya |
+| `KitKey` + attribute `Key` | Barang cerita. Kembali ke dunia saat pembawanya keluar |
+| `KitMonsterSpot` | Tempat monster boleh mulai dan menunggu. Hanya di tempat yang ada jalannya: saat pintu terbuka, tambahkan titik di baliknya |
+| `KitMustVisit` | Tempat yang wajib didatangi pemain. Monster tidak berdiam di dekatnya |
+| `KitZone` | Daerah kira-kira untuk sutradara. Tanpa ini, dunia dibagi kotak 48 studs |
+
+**Modulnya:**
+
+| Modul server | Pemakaian pendek |
+| --- | --- |
+| `Chapters` | `Chapters.reach("Hall")`, `Chapters.finish()`, `Chapters.ending("Out")`, `Chapters.secret(player, "Foto")`. `Chapters.gate(part, 30, buka)` untuk pintu yang menunggu sebagian besar kelompok |
+| `Monster` | `Monster.spawn(nama, model, tempat)`, `Monster.leave(monster, 30)`, `Monster.caught:Connect(...)`. Setiap keputusan ada di `Monster.log` |
+| `Director` | Mengatur tenang, naik, puncak, lega. `Director.hold("adegan")` menahannya, `Director.hold(nil)` melepasnya. Grafiknya di `Director.graph` |
+| `Noise` | `Noise.make(tempat, "Door", player)`. Jenis dan jauhnya di `SenseRules.LOUD`. Tidak pernah memakai mikrofon |
+| `Scares` | `Scares.play("Slam", "alasannya")`. Ditolak kalau sudah pernah di bab itu atau pemainnya di ruang aman |
+| `Hiding`, `Decoy`, `Lamp`, `Stance`, `Ping`, `Safe` | Jalan sendiri dari tag dan tombol. `Lamp.setOwned(true)` memberi senter dari cerita |
+| `Supplies` | `Supplies.give(player, "Battery")`, `Supplies.groupHas("Door")`, `Supplies.spend("Door")` |
+| `Downed` | `Downed.hurt(player)`: luka dulu, baru jatuh. `Downed.isUp`, `Downed.inPlay` |
+
+| Modul client | Pemakaian pendek |
+| --- | --- |
+| `View` | Dari mata tokoh. `View.held = true` selama adegan game memegang kamera |
+| `Bodies` | Menunduk, merangkak, dan memegang senter di atas animasi R15 biasa. `Bodies.lampModel = fungsi` untuk senter milik game |
+| `Captions` | `Captions.say("langkah pelan", { at = tempat })`. Panah arahnya otomatis |
+| `Scares` | `Scares.on("Slam", function(kind) ... end)` untuk gambar milik game. `kind`: pilihan pemain |
+| `Comfort` | Layar pertama dan setelan nyaman. Terang layar diubah lewat `Comfort.setExposure`, bukan `Lighting.ExposureCompensation` |
+| `Voices` | Suara empat keadaan monster dari `GameConfig.monsters`, selalu dari tempatnya yang sebenarnya |
+
+**Yang perlu diketahui saat memakainya:**
+
+- Menunduk menurunkan `Humanoid.HipHeight`, jadi lorong rendah bisa dilewati. Game tidak mengubah `HipHeight` atau `WalkSpeed` sendiri. Batas kecepatan lewat `Stance.limit`.
+- Pemain yang masih membaca layar pertama belum bisa dilihat, didengar, atau dikejar (attribute `Here`). Menjauh 14 studs dari titik awal juga menandainya hadir.
+- Mode Cerita menyala untuk kelompok kalau satu orang memintanya, dan semua melihat tandanya.
+- Attribute yang boleh dibaca game: `Life` (Up, Hurt, Down, Out), `Hidden`, `LampOn`, `LampCharge`, `Breath` di pemain; `Mood` dan `Tell` di monster; `KitStoryMode` dan `KitGate` di `workspace`.
+
+**Batas beban untuk HP murah.** Titik awal, uji dulu di HP asli. Otak dan indra monster seluruhnya di server, jadi HP hanya menggambar.
+
+| Bagian | Batas |
+| --- | --- |
+| Monster | Paling banyak 2 yang bergerak bersamaan. Tiap monster berpikir 10 kali per detik, dan tiap kali menembakkan paling banyak tiga garis pandang per pemain di dalam jaraknya |
+| Model monster | 1 mesh dan 1 tekstur, paling banyak 10.000 segitiga, tanpa skrip sendiri |
+| Senter | Satu cahaya per pemain, jadi paling banyak 4. Low: tanpa bayangan. Medium: bayangan hanya dari senter sendiri. High: dari semuanya |
+| `Bodies` | Hanya untuk tokoh yang terlihat dan kurang dari 90 studs |
+| `Voices` | Dua suara per monster, hanya kurang dari 95 studs |
+| `Captions` | Tiga baris sekaligus |
+| Ruang yang aktif | Sama dengan anggaran di `performa-game` |
+
+Angka rasa (tanda bahaya 2,5 detik, tenggang 10 detik, jangkauan suara, lama tenang dan naik) ada di `MonsterRules.TUNE`, `TensionRules.TUNE`, dan `SenseRules`. Semuanya dugaan awal. Ganti per monster lewat `GameConfig.monsters`, bukan di berkas kit.
 
 ## Keputusan
 
@@ -94,6 +168,7 @@ Kalau game butuh hal yang tidak bisa dilakukan dari berkas milik game, ubah kit 
 python -m unittest tests/test_kit.py        pemasangnya
 python tests/cek_luau.py <folder alat>      jenis, nama API, dan aturan yang tidak butuh Studio
 python kit/uji/rakit.py <folder uji>       merakit kit dan game uji untuk Script Sync
+python kit/uji/rakit.py --game horor --place <berkas>.rbxlx    merakit ruang uji horor menjadi berkas place
 ```
 
 Folder alat berisi tiga unduhan resmi yang tidak ikut plugin: `luau` dari github.com/luau-lang/luau (0.751), `luau-lsp` dari github.com/JohnnyMorganz/luau-lsp (1.71.0), dan `globalTypes.d.luau` dari luau-lsp.pages.dev.
@@ -102,9 +177,19 @@ Studio menolak mengambil kode dari alamat lokal, jadi folder uji disambungkan ke
 
 `kit/uji/game` adalah game uji: dunia kecil, koin, peti di balik tembok, dan 3.000 semak supaya loading punya pekerjaan. Semuanya dibuat saat game berjalan. Agent bertanya lewat `ServerStorage.KitTest` dan `ReplicatedStorage.KitTestClient`. Hanya dipakai di place uji, tidak pernah di game sungguhan.
 
+`kit/uji/horor` adalah ruang uji modul horor: kotak polos, satu monster tanpa wujud khas, kunci, pintu, lemari, tuas, dan jalan keluar. Skenarionya di `server/Server/Scenarios.luau`, dijalankan dari Edit di place yang dirakit:
+
+```lua
+game:GetService("StudioTestService"):ExecuteMultiplayerTestAsync(3, { scenario = "down group", people = 3, curious = true, leaver = 2 })
+```
+
+- Nama skenario: `hide fair retry` untuk satu orang, `down out` untuk dua, `gate` atau `group` untuk tiga. Yang dipisah spasi dijalankan berurutan di satu sesi. `group` dijalankan tanpa `gate`, karena pintunya sudah terbuka di sana.
+- Pemain tiruan hanya memakai yang bisa dilakukan perangkat: berjalan, menekan prompt, dan mengirim pesan.
+- Tiap pemain adalah satu jendela Studio penuh, sekitar 0,6 GB. Di komputer dengan RAM 15 GB paling banyak tiga, satu sesi setiap kali.
+
 ## Bukti di Studio
 
-Diuji 31 Desember 2026 di place Autopilot Test, lewat Play di Studio dengan satu pemain. Belum pernah dicoba di HP atau konsol asli, dan belum dengan beberapa pemain.
+Bagian 1 sampai 6 di bawah dibawa dari plugin asalnya. Diuji 31 Desember 2026 lewat Play di Studio dengan satu pemain. Belum pernah dicoba di HP atau konsol asli, dan belum dengan beberapa pemain.
 
 ### Ditemukan owner di server asli: kotak pesan setinggi layar
 
@@ -180,7 +265,29 @@ Momen bintang di game uji memakai satu aset dari tiap alat, dan semuanya diungga
 - **Tombol Q dan F di foto HP tegak bukan kesalahan kit.** HUD mengikuti `PreferredInput`, dan simulator tetap menerima keyboard dan perpindahan jendela dari komputer. Di iPhone 13 tegak: awalnya `Touch` dengan tombol sentuh. Setelah tombol E ditekan menjadi `KeyboardAndMouse` dan muncul Q dan F. Satu ketukan mengembalikan tombol sentuh. Sekali juga berpindah tanpa tombol ditekan, dan masukan terakhirnya `Focus` (jendela Studio). Bintang diambil dan Dash dijalankan dengan ketukan saja, dan tombol sentuhnya tetap tampil bersama kartu hadiah.
 - **Satu warna:** `star500` diganti dari emas ke toska di FigCraft. Berkas temanya beda tepat satu baris. Di game, ikon, kartu, koin HUD, bintang 3D, dan ledakannya ikut berubah, lalu dikembalikan.
 
+### 7. Modul horor (1.3.0): terbukti dengan pemain tiruan
+
+Diuji 1 Januari 2027 di `kit/uji/horor`, sebagai berkas place lokal yang tidak dipublish. Pemain tiruan hanya memakai yang bisa dilakukan perangkat.
+
+| Yang diuji | Pemain | Hasil |
+| --- | --- | --- |
+| Ruang selesai dari awal sampai akhir | 1 | 77 detik. Bab dan akhir cerita tersimpan |
+| Ruang selesai bersama | 3 | 94 detik. Ketiganya menyimpan bab dan akhir cerita |
+| Satu orang keluar sambil membawa kunci | 3, tinggal 2 | Kunci kembali ke dunia, sisanya selesai dalam 86 detik |
+| Monster tidak curang | 1 | 675 kali melihat: 0 kali monster atau sutradara tahu tempat pemain yang tidak ia lihat atau dengar. Setiap kejaran dimulai dari penglihatan |
+| Tanda sampai serangan | 1 sampai 3 | Paling cepat 2,5 detik setelah tanda |
+| Mati beruntun | 1 | 3 kali mulai lagi: monster paling dekat 64 studs, dan 45 detik berdiri di titik simpan tidak pernah tertangkap. Titik di tengah kejaran baru tersimpan setelah kejarannya selesai |
+| Sembunyi | 1 | Di lemari tidak terlihat walau monster 9 studs di depannya. Yang terlihat masuk tetap ditemukan, dan berakibat luka dulu |
+| Jatuh, ditolong, dan keluar dari permainan | 2 dan 3 | Yang jatuh hanya bisa merangkak, menolong bersuara, yang tidak ditolong jadi penonton dengan satu peran kecil, lalu kembali di titik berikutnya |
+| Pintu untuk sebagian besar kelompok | 3 | 1 dari 3 belum cukup, 2 dari 3 memulai hitung mundur, yang tertinggal dibawa |
+| Pemain jujur ditarik mundur | 3 | 0 kali |
+
+Yang ketahuan di sini dan sudah diperbaiki: monster tidak bisa mencapai pemain di lemari, sembunyi yang terbawa ke pengulangan, monster yang mengejar pemain yang masih membaca layar pertama, dan tokoh baru yang dipindahkan terlalu cepat. Roblox menaruh tokoh di tempat lahirnya **setelah** `CharacterAdded`, jadi `MoveCheck.teleport` sekarang menunggu itu. Alat pemain yang masih menampilkan tempat lama setelah dipindahkan game diberi tahu lagi, tanpa dihitung sebagai curang.
+
 ### Belum diuji
+
+- **Modul horor:** empat pemain sekaligus (RAM komputer ini tidak cukup untuk lima jendela Studio), server Roblox asli, HP asli, dan dua monster sekaligus. Seram atau tidaknya hanya bisa dinilai orang.
+- Bagian 1 sampai 6 dengan tokoh R15, dan sejak disalin ke plugin ini.
 
 - Kartu di TV, dan momen bintang dengan "Reduce Motion" menyala.
 
@@ -199,9 +306,10 @@ Momen bintang di game uji memakai satu aset dari tiap alat, dan semuanya diungga
 | Anti-cheat | `anti-cheat`, `roblox-security` |
 | Owner Panel, caranya di `kit/PANEL.md` | `owner-panel` |
 | Suasana per area dan suara berlapis | `horor`, `selera-audio` |
+| Modul horor | `horor` |
 | HUD, setelan, info tombol, input, loading, transisi, sambung ulang | `standar-hud` |
 | Low, Medium, High | `performa-game` |
-| Efek bertingkat dan gesture R6 | `standar-visual` |
+| Efek bertingkat dan gesture R15 | `standar-visual` |
 | Undang teman dan foto bareng | `game-director` (`references/alur-bermain.md`) |
 | Tema dari `theme.json` | `alat-mcp` |
 | Berkas ID DEV dan LIVE | `peluncuran` |

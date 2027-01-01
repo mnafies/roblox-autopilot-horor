@@ -11,6 +11,7 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local MoveRules = require(script.Parent.MoveRules)
+local perPlayer = require(script.Parent.PerPlayer)
 local Suspicion = require(script.Parent.Suspicion)
 
 local EVERY = 0.2 -- seconds
@@ -20,6 +21,8 @@ local LEAP_TIME = 2.5 -- seconds a leap is remembered; the longest one allowed t
 local TRAIL_TIME = 1.5 -- seconds the way of a player is remembered, for touches that arrive after it
 local STRIDE = 2 -- studs of each piece of that way
 local FRESH = 12 -- seconds a device has to load a new character that the game moved to its place
+local LATE = 4 -- seconds a busy device may still show the place the game moved its player away from
+local NEAR = 12 -- studs around that old place, and what they can walk in the meantime
 local FALL_FREE = 12 -- studs a player may go up without ground: a jump and a ledge
 
 type State = {
@@ -38,7 +41,7 @@ type State = {
 	airSince: number?,
 	airFrom: number,
 	settling: number, -- until this moment, the device may not have heard yet that it was put back
-	fresh: number, -- until this moment, or until it agrees, the device of a new character may still show where it was made
+	old: { { at: Vector3, since: number, ends: number } }, -- places the game moved them away from, which their device may still show
 	boost: number,
 	boostUntil: number,
 	checking: boolean,
@@ -47,6 +50,7 @@ type State = {
 	free: boolean?, -- the owner, with creator tools
 }
 local states: { [Player]: State } = {}
+local births: { [Player]: { of: Model, at: Vector3 } } = perPlayer() -- characters that were moved before the first look at them
 
 local MoveCheck = {}
 MoveCheck.putBack = 0 -- how often, on this server; for tests
@@ -67,19 +71,32 @@ local function refreshFilter()
 	around.FilterDescendantsInstances, ray.FilterDescendantsInstances = characters :: any, characters :: any
 end
 
+-- Roblox puts a new character into the world and then on its spawn only after CharacterAdded. Whoever moves it before that is
+-- undone. Answers whether it is still the character of this player by then.
+local function entered(player: Player, character: Model): boolean
+	while player.Character == character and not character:IsDescendantOf(workspace) do
+		task.wait()
+	end
+	task.wait()
+	task.wait()
+	return player.Character == character and character:IsDescendantOf(workspace)
+end
+
 local function begin(player: Player, character: Model)
 	local root = character:WaitForChild("HumanoidRootPart", 10) :: BasePart?
 	local humanoid = character:WaitForChild("Humanoid", 10) :: Humanoid?
-	if not root or not humanoid or player.Character ~= character then
+	if not root or not humanoid or not entered(player, character) then
 		return
 	end
 	refreshFilter()
 	local now = os.clock()
+	local birth = births[player]
+	local born = if birth and birth.of == character then birth.at else root.Position
 	states[player] = {
 		root = root, humanoid = humanoid, good = root.CFrame, sure = root.CFrame, sureAt = now, ground = root.CFrame,
 		walked = root.Position, walkedAt = now, from = root.Position, trail = {},
-		flat = MoveRules.new(now), up = MoveRules.new(now), airFrom = root.Position.Y,
-		settling = now + 1.5, fresh = now + FRESH, boost = 0, boostUntil = 0, checking = false, leaped = false, offences = 0, -- a new character still drops onto its spawn
+		flat = MoveRules.new(now), up = MoveRules.new(now), airFrom = root.Position.Y, old = { { at = born, since = now, ends = now + FRESH } },
+		settling = now + 1.5, boost = 0, boostUntil = 0, checking = false, leaped = false, offences = 0, -- a new character still drops onto its spawn
 	}
 end
 
@@ -110,6 +127,20 @@ local function speedOf(state: State, now: number): number
 	end
 	local speed = math.max(state.humanoid.WalkSpeed, 8)
 	return if now < state.boostUntil then math.max(speed, state.boost) else speed
+end
+
+-- Whether a device shows its player where they were before the game moved them: it has not heard of it yet, or it took a new
+-- character over only now and shows it where it was made, or falling from there.
+local function isOldPlace(state: State, here: Vector3, now: number, speed: number): boolean
+	for i = #state.old, 1, -1 do
+		local old = state.old[i]
+		if now > old.ends then
+			table.remove(state.old, i)
+		elseif here.Y < old.at.Y + 8 and ((here - old.at) * Vector3.new(1, 0, 1)).Magnitude < NEAR + math.min(now - old.since, LATE) * speed then
+			return true
+		end
+	end
+	return false
 end
 
 -- Ground, a ladder, or anything else to hold on to. Moving ground adds its own speed.
@@ -143,6 +174,24 @@ local function putBack(player: Player, state: State, target: CFrame, kind: strin
 	forgetWay(state, target.Position, os.clock())
 	state.airSince, state.leaped, state.flat.ahead = nil, false, 0
 	state.settling = os.clock() + 0.4 + player:GetNetworkPing() * 3
+end
+
+-- For the signs, so that whoever reads them can go and look.
+local function way(from: Vector3, to: Vector3): string
+	return `{math.round(from.X)} {math.round(from.Y)} {math.round(from.Z)} to {math.round(to.X)} {math.round(to.Y)} {math.round(to.Z)}`
+end
+
+-- For a step nobody can take. A device that still shows the old place is told again, and that is all.
+local function refuse(player: Player, state: State, here: Vector3, kind: string, detail: string)
+	local now = os.clock()
+	local character = state.root.Parent :: Model?
+	if character and isOldPlace(state, here, now, speedOf(state, now)) then
+		state.root.AssemblyLinearVelocity = Vector3.zero
+		character:PivotTo(state.good * state.root.CFrame:ToObjectSpace(character:GetPivot()))
+		state.settling = now + 0.4 + player:GetNetworkPing() * 3
+	else
+		putBack(player, state, state.good, kind, `{detail}, {way(state.good.Position, here)}`)
+	end
 end
 
 -- Whether something solid is between two places. Both ways, because a ray that starts inside a wall does not see it.
@@ -210,24 +259,15 @@ local function look(player: Player, state: State): boolean
 			return true
 		end
 		return false
-	elseif now < state.fresh then
-		if step.Magnitude > 8 then -- it still loads. Not an offence: it is told again.
-			local character = root.Parent :: Model
-			root.AssemblyLinearVelocity = Vector3.zero
-			character:PivotTo(state.good * root.CFrame:ToObjectSpace(character:GetPivot()))
-			state.settling = now + 0.4 + ping * 3
-			return false
-		end
-		state.fresh = 0
 	end
 
 	local flat = Vector3.new(step.X, 0, step.Z).Magnitude
 	if not MoveRules.spend(state.flat, flat, now, speed, ping) then
-		putBack(player, state, state.good, "TooFar", `{math.round(flat)} studs`)
+		refuse(player, state, here, "TooFar", `{math.round(flat)} studs`)
 		return false
 	end
 	if not MoveRules.spend(state.up, math.max(step.Y, 0), now, math.max(speed, 16), ping) then
-		putBack(player, state, state.good, "TooHigh", `{math.round(step.Y)} studs`)
+		refuse(player, state, here, "TooHigh", `{math.round(step.Y)} studs`)
 		return false
 	end
 	local leaped = MoveRules.doubt(state.flat, now, speed) > 0
@@ -243,7 +283,7 @@ local function look(player: Player, state: State): boolean
 		if states[player] ~= state then
 			return false
 		elseif wall then
-			putBack(player, state, state.good, "Wall", "went through")
+			refuse(player, state, here, "Wall", "went through")
 			return false
 		end
 	end
@@ -329,10 +369,23 @@ function MoveCheck.teleport(player: Player, target: CFrame)
 	local state = states[player]
 	if not character then
 		return
+	elseif not character:IsDescendantOf(workspace) then
+		task.spawn(function()
+			if entered(player, character) then
+				MoveCheck.teleport(player, target)
+			end
+		end)
+		return
+	end
+	local before = character:GetPivot().Position
+	local birth = births[player]
+	if not state and (not birth or birth.of ~= character) then
+		births[player] = { of = character, at = before }
 	end
 	character:PivotTo(target)
 	if state then
 		local now = os.clock()
+		table.insert(state.old, { at = before, since = now, ends = now + LATE })
 		state.good, state.ground, state.airSince, state.leaped = state.root.CFrame, state.root.CFrame, nil, false
 		forgetWay(state, target.Position, now)
 		state.flat, state.up = MoveRules.new(now), MoveRules.new(now)

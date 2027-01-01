@@ -78,7 +78,7 @@ class Pasang(unittest.TestCase):
         plugin = self.t / "plugin/kit"
         shutil.copytree(AKAR / "kit", plugin)
         v = plugin / "src/shared/Shared/Kit/Version.luau"
-        v.write_text(v.read_text(encoding="utf-8").replace("1.2.0", "9.9.9"), encoding="utf-8")
+        v.write_text(v.read_text(encoding="utf-8").replace("1.3.0", "9.9.9"), encoding="utf-8")
         (plugin / "src/client/Client/Kit/Social.luau").unlink()
         (plugin / "src/client/Client/Kit/Baru.luau").write_text("return {}\n", encoding="utf-8")
         self.assertIn("sebelumnya", self.lulus(skrip=plugin / "pasang.py"))

@@ -7,8 +7,8 @@ user-invocable: false
 # Characters and animation
 
 **New games are locked to R15** (15 parts, `AnimationConstraint` joints, bodies of different sizes); see `standar-visual`.
-The camera sits in the character's eyes: the kit modules `FirstPerson` and `Poses` already handle the visible arms and
-procedural poses on these joints. Check `RigType` during play.
+The camera sits in the character's eyes: the kit already handles the visible arms (`Client/Kit/Story/View`), crouching,
+crawling and the lamp (`Story/Bodies`), and gestures (`Gestures`, written in `Shared/Kit/Poses`) on these joints. Check `RigType` during play.
 
 ## Character basics
 

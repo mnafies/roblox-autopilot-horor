@@ -234,7 +234,7 @@ end
 local function room(people: { Player }, limit: number, leaver: number?, curious: boolean?)
 	local since = os.clock()
 	for i, player in people do
-		task.spawn(play, player, i, i == leaver, curious)
+		task.spawn(play, player, i, i == leaver, curious and i ~= leaver)
 	end
 	local done = waitFor(limit, finished)
 	check("the room was finished", done, `{math.round(os.clock() - since)} s, {Chapters.tries} tries since the last point, {#caught} catches, {#restarts} new starts`)
@@ -444,15 +444,20 @@ function list.down(people)
 	local crawled = bot(a, "go", { at = Vector3.new(26, 3, 0), limit = 4 })
 	check("a device cannot walk away from it", crawled == "stopped" or flat(at(a), Vector3.new(20, 3, 0)) < 16, at(a))
 	bot(b, "go", { at = at(a), limit = 8, near = 4 })
-	Noise.last = nil
+	local cries = 0
+	Noise.listen(function(sound)
+		cries += if sound.kind == "Help" then 1 else 0
+	end)
 	use(b, (rootOf(a) :: BasePart):FindFirstChild("KitHelp") :: ProximityPrompt?)
 	check("a friend helps them up", waitFor(2, function()
 		return Downed.life(a) == "Hurt"
 	end), Downed.life(a))
-	check("helping makes noise", Noise.last ~= nil and (Noise.last :: any).kind == "Help", Noise.last and (Noise.last :: any).kind)
+	check("helping makes noise", cries > 0, cries)
 	Downed.hurt(a)
-	Downed.hurt(b)
-	Downed.hurt(b)
+	for i = 2, #people do
+		Downed.hurt(people[i])
+		Downed.hurt(people[i])
+	end
 	check("when nobody is left, everybody starts again together", waitFor(9, function()
 		return #restarts == 1 and Downed.life(a) == "Up" and Downed.life(b) == "Up" and flat(at(a), Vector3.new(-18, 0, 0)) < 8 and flat(at(b), Vector3.new(-18, 0, 0)) < 8
 	end), `{Downed.life(a)} {Downed.life(b)} {#restarts}`)
@@ -491,27 +496,33 @@ function list.out(people)
 	check("with their own eyes again", state and state.camera.kind == "Custom" and state.watching == nil, state and state.camera.kind)
 end
 
--- The way on opens for most of the group, and the last one is brought along. Three people.
+-- The way on opens for most of the group, and the last one is brought along. Three or four people.
 function list.gate(people)
 	Director.hold("the test begins")
 	World.door:Destroy()
 	World.gate:Destroy()
-	MoveCheck.teleport(people[3], CFrame.new(20, 3, 0))
+	local most, last = math.floor(#people / 2) + 1, people[#people]
+	for i, player in people do
+		MoveCheck.teleport(player, CFrame.new(16 + i * 4, 3, 0))
+	end
+	task.wait(1)
 	local opened = false
 	Chapters.gate(World.exit, 6, function()
 		opened = true
 	end)
-	MoveCheck.teleport(people[1], CFrame.new(140, 3, 2))
+	for i = 1, most - 1 do
+		MoveCheck.teleport(people[i], CFrame.new(136 + i * 4, 3, 2))
+	end
 	task.wait(1.5)
-	check("one of three is not enough", not opened and workspace:GetAttribute("KitGate") == nil)
-	MoveCheck.teleport(people[2], CFrame.new(140, 3, -2))
-	check("two of three start a countdown that everybody sees", waitFor(2, function()
+	check(`{most - 1} of {#people} is not enough`, not opened and workspace:GetAttribute("KitGate") == nil)
+	MoveCheck.teleport(people[most], CFrame.new(140, 3, -2))
+	check(`{most} of {#people} start a countdown that everybody sees`, waitFor(2, function()
 		return workspace:GetAttribute("KitGate") ~= nil
 	end))
 	check("it does not open at once", not opened)
-	check("then it opens, and the third is brought along", waitFor(12, function()
-		return opened and flat(at(people[3]), World.exit.Position) < 12
-	end), at(people[3]))
+	check("then it opens, and the last one is brought along", waitFor(12, function()
+		return opened and flat(at(last), World.exit.Position) < 12
+	end), at(last))
 end
 
 ---------------------------------------------------------------- start and answer
@@ -549,6 +560,11 @@ function Scenarios.run(args: any)
 						table.clear(monster.saw)
 					end
 					task.wait(1)
+					for i = #people, 1, -1 do
+						if people[i].Parent ~= Players then
+							table.remove(people, i)
+						end
+					end
 				end
 				current = name
 				local worked, problem = (xpcall :: any)(list[name], debug.traceback, people, args)

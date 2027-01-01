@@ -21,7 +21,7 @@ user-invocable: false
 | Icon, decoration | `.png` (Studio does not accept SVG) | `ImageLabel` |
 | Screen design | Sizes and layout read from FigCraft | A real `ScreenGui` in Luau; see `roblox-ui` |
 | Particle sheet | Transparent `.png` | `ParticleEmitter` flipbook |
-| R6 animation | Luau module from `r6_anim.py` | `KeyframeSequence`, uploaded as an Animation; see below |
+| R15 animation | Luau module from `r15_anim.py` | `KeyframeSequence`, uploaded as an Animation; see below |
 | Music, sound effect | `.wav` or `.flac` | `AudioPlayer`; see `roblox-audio` |
 
 Unreal content: only meshes, skeletal animation, and baked textures transfer. Refuse content marked **UE-Only**; it may not ship in another engine, even modified.
@@ -49,7 +49,7 @@ Unreal content: only meshes, skeletal animation, and baked textures transfer. Re
 4. **Export** to `art-source/export/`. FBX settings: Path Mode **Copy**, **Embed Textures** on, Apply Scalings **FBX Unit Scale**, **Add Leaf Bones** off, **Bake Animation** off unless animated.
 5. **Permission.** An asset in the gallery the owner approved (step C, linked from `docs/studio/BLUEPRINT.md`) going to the `DEV` game: upload once steps 3 and 4 and the license check pass. Any other asset: ask the owner first, with file name, triangle count, license, and owner account.
 6. **Upload** through the Studio MCP import flow (`asset:read` and `asset:write` on, export folder approved in **MCP Permissions**), or Studio **File > Import** when the owner wants a preview. In the Importer, check **Scale Unit**; it defaults to Studs.
-7. **Verify in Studio.** Screenshot next to an R6 character. Check scale, facing, textures, `Anchored`, and `CollisionFidelity`.
+7. **Verify in Studio.** Screenshot next to an R15 character, and once from eye height, the way players see it. Check scale, facing, textures, `Anchored`, and `CollisionFidelity`.
 8. **Record** the asset in `art-source/ASSETS.md`, with its license and date.
 
 ## Upload and place: the proven calls
