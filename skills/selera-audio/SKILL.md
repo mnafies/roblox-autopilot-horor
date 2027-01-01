@@ -42,6 +42,8 @@ Semua dibuat di SoundCraft dan diputar dengan Audio API. Pemasangan di Roblox ad
 Ucapan dan narasi ada dalam bahasa Inggris dan Indonesia. Pemain mendengar bahasa pilihannya, dan teksnya selalu ada di layar.
 
 - **Sedikit dan pendek.** Satu ucapan paling lama sekitar 6 detik, satu pikiran. Isinya hal yang tidak bisa dilihat: ingatan, keraguan, suara dari balik pintu. Jangan menjelaskan yang sudah terlihat.
+- **Nadanya lemas dan ketakutan, tidak pernah ceria.** Semua tokoh terdengar kehabisan tenaga: pelan, gemetar, napas pendek, sering berhenti di tengah kalimat. Berlaku untuk kedua bahasa, juga untuk radio, pesan rekaman, kenangan, dan tokoh yang ramah. Tidak ada tawa riang, sapaan bersemangat, atau nada iklan. Lega pun terdengar lelah. Tulis nadanya di samping tiap ucapan, dan tulis ulang kalimat yang hanya cocok diucapkan dengan gembira.
+- **Lemas bukan berarti rekamannya pelan.** Direkam atau dibuat dengan volume normal. Bisikan yang dikeraskan belakangan membawa desis.
 - **Tidak menutupi monster.** Ucapan ditaruh di saat tenang. Waktu dikejar, kit menahannya sampai selesai, kecuali yang ditandai `urgent` (satu atau dua kata).
 - **Dari tempatnya.** Radio, telepon, dan suara di balik pintu berasal dari bendanya. Hanya pikiran tokoh yang terdengar di kepala.
 - **Sumbernya dipilih owner:** orang yang merekam sendiri, pengisi suara yang dibayar, atau layanan suara AI dengan izin pakai komersial. Simpan bukti izinnya di `art-source/suara/`. Suara orang sungguhan tidak pernah ditiru, dan anak tidak diminta mengisi suara.

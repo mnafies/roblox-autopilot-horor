@@ -2,7 +2,7 @@
 
 Plugin Claude Code khusus untuk membuat **game horor Roblox**, dari ide mentah sampai siap kamu review, lengkap dengan bahan peluncurannya. Kamu membawa ide, memilih, menyetujui, mencoba, dan merilis ke umum. Sisanya dikerjakan agent.
 
-> **Status: versi 0.2.0, siap dicoba untuk game horor pertama.** Aturan, alur kerja, dashboard, dan modul horornya sudah jadi dan diuji di komputer ini. Yang belum pernah dicoba dengan pemain dan server sungguhan ditulis jujur di [STATUS.md](STATUS.md), bagian "Belum diuji".
+> **Status: versi 0.2.1, siap dicoba untuk game horor pertama.** Aturan, alur kerja, dashboard, dan modul horornya sudah jadi dan diuji di komputer ini. Yang belum pernah dicoba dengan pemain dan server sungguhan ditulis jujur di [STATUS.md](STATUS.md), bagian "Belum diuji".
 
 Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). Plugin ini berdiri sendiri, dan tidak membaca game atau plugin lain.
 

@@ -2,6 +2,10 @@
 
 Versi terbaru di atas. Yang ditulis hanya yang terasa oleh pemakai plugin.
 
+## 0.2.1 (1 Januari 2027)
+
+- Semua suara tokoh terdengar lemas dan ketakutan, tidak pernah ceria, di kedua bahasa. Nadanya ditulis di samping tiap ucapan.
+
 ## 0.2.0 (1 Januari 2027)
 
 **Dua bahasa, dengan suara tokoh (kit 1.5.0)**
