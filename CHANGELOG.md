@@ -2,6 +2,12 @@
 
 Versi terbaru di atas. Yang ditulis hanya yang terasa oleh pemakai plugin.
 
+## 0.6.0 (cabang pengembangan)
+
+- Penghitung pemakaian lokal, konteks kit per bidang dan ringkasan batch suara.
+- Perencana produksi mempertimbangkan anggaran, RAM, putaran dan kunci pekerjaan. Hook Agent untuk panggilan bertanda mengatur model dan mencegah duplikasi.
+- Lihat docs/EFISIENSI.md untuk batas pengukuran. Kit tetap 1.6.0.
+
 ## 0.5.0 (cabang pengembangan)
 
 - Director memilih satu arah, merencanakan seluruh bab dan membagi tugas dari BACKLOG dengan pemeriksaan konflik.

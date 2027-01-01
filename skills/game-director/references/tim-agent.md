@@ -40,7 +40,7 @@ Ditulis director di `docs/studio/tugas/<nomor>.md` sebelum memanggil siapa pun. 
 Tujuan: <satu kalimat, dan tempatnya di game>
 Selesai jika: <tiap butir bisa dilihat atau diukur, dengan angka persisnya>
 Folder plugin: <alamat lengkap. `<PLUGIN>` di semua panduan berarti folder ini>
-Baca dulu: <dokumen dan nomor rancangan, bukan semuanya. Untuk kode, selalu `kit/SPEK.md` di folder plugin>
+Baca dulu: <dokumen dan nomor rancangan, bukan semuanya. Untuk kode gunakan bagian kit dari actions.kit menurut bagian Model>
 Skill: <hanya yang dibutuhkan, dari tabel di SKILL.md>
 Boleh mengubah: <berkas, folder, atau bagian place>
 Alat: <Studio | Blender | FigCraft | ... | tidak ada>
@@ -76,9 +76,9 @@ Hasil yang rusak tidak boleh tertinggal di `src/` atau di place, karena tugas be
 
 ## Bekerja bersamaan
 
-Saat produksi jalankan `python "<PLUGIN>/dashboard/rencana.py" . N` dengan N tahap yang sudah dibuka menurut produksi.md, sebelum dispatch dan sesudah review. Gunakan format BACKLOG templat juga untuk proyek lama. Setelah berisi ID prasyarat dipisah koma atau tanda minus. Akses berisi semua alat eksklusif dan jalur relatif berkas atau folder dipisah koma, termasuk studio untuk semua operasi Studio. Pemilik roblox-pembuat dan Pemeriksa roblox-peninjau atau roblox-qa. Catat satu tautan bukti lokal yang nyata per tugas selesai. Hasil kosong tidak meluluskan tahap.
+Saat produksi jalankan `python "<PLUGIN>/dashboard/rencana.py" . N --brief` dengan N tahap yang sudah dibuka menurut produksi.md, sebelum dispatch dan sesudah review. Gunakan format BACKLOG templat juga untuk proyek lama. Setelah berisi ID prasyarat dipisah koma atau tanda minus. Akses berisi semua alat eksklusif dan jalur relatif berkas atau folder dipisah koma, termasuk studio untuk semua operasi Studio. Pemilik roblox-pembuat dan Pemeriksa roblox-peninjau atau roblox-qa. Catat satu tautan bukti lokal yang nyata per tugas selesai. Hasil kosong tidak meluluskan tahap.
 
-Pulihkan "lanjut" dulu menurut bagian sesi terputus. Pindahkan hanya "baru" ke Sedang dikerjakan sebelum memanggil pembuat. Tinjau "tunda" dan betulkan konflik. Ini rencana baca saja, bukan kunci lintas proses. Simpan hash awal di lembar tugas. Bila gagal, hentikan penulis, bandingkan diff dengan hash dan cadangan. Batalkan hanya perubahan tugas itu di commit baru, uji ulang dependensi. Jangan menimpa karya owner. Temuan berulang menjadi kasus regresi.
+Pulihkan "lanjut" dulu menurut bagian sesi terputus. Pindahkan hanya "baru" ke Sedang dikerjakan sebelum memanggil pembuat. Tinjau "tunda" dan betulkan konflik. Perencana membaca keadaan. Hook Agent mengunci satu langkah produksi per ID di komputer ini. Simpan hash awal di lembar tugas. Bila gagal, hentikan penulis, bandingkan diff dengan hash dan cadangan. Batalkan hanya perubahan tugas itu di commit baru, uji ulang dependensi. Jangan menimpa karya owner. Temuan berulang menjadi kasus regresi.
 
 
 Paling banyak **tiga pembuat** sekaligus, dan hanya kalau tidak ada yang sama di kolom "Alat" dan "Boleh mengubah".
@@ -93,7 +93,12 @@ Subagent berjalan di latar. Sambil menunggu, siapkan lembar tugas berikutnya ata
 
 ## Model
 
-Tanpa pilihan, subagent memakai model sesi ini. Pakai itu untuk cerita, monster, tampilan, data, pembelian, dan QA. Pekerjaan yang langkahnya sudah pasti, misalnya ekspor dan ganti nama, serta peninjauannya, memakai `model: sonnet`.
+Pada produksi, isi Profil di BACKLOG. Pakai dialogue, monster, save, hud atau full. Hanya pekerjaan mekanis di art-source/export boleh rename atau export. Untuk tugas kreatif, kode, data, QA dan perbaikan warisi model sesi. Hanya bila actions.model sonnet dan sesi Opus, pilih Sonnet. Jangan pindah akun atau memakai API berbayar.
+
+- Untuk kode tulis `python "<PLUGIN>/dashboard/rencana.py" --kit PROFIL` di lembar tugas dengan PROFIL dari actions.kit. Baca hasil sekali per pembuat. Bila lintas sistem, perubahan arsitektur atau ada celah, pakai full. Baca sumber terkait. Jangan muat ulang skill yang otomatis tersedia. Pemeriksa tetap mandiri.
+- Setelah memindahkan tugas ke Sedang dikerjakan, hitung ulang rencana. Untuk setiap Agent produksi awali description persis dengan `[S1:T01]` sesuai tahap dan ID. Gunakan actions.agent. Tag ini hanya untuk tugas produksi, bukan ide atau uji lepas. build memanggil pembuat. review dan review2 memanggil pemeriksa sesuai putaran. Jika agent null jangan panggil. reconcile berarti director mencocokkan laporan, temuan, git dan bukti sebelum langkah berikut. Jangan anggap adanya berkas sebagai persetujuan.
+- Jika ditolak jangan mencoba tanpa tag. claimed berarti cek ID agent dan bukti. Hanya bila agent sudah berhenti atau peluncuran gagal, jalankan `python "<PLUGIN>/dashboard/rencana.py" . --recover T01` untuk melepaskan kunci, lalu rencanakan ulang. Jika laporan perbaikan siap, tulis judul `## Perbaikan putaran 1`. Saat ada temuan dan pembuat lama tidak tersedia, buka tugas koreksi dengan ID baru dan pemeriksaan mandiri. Jangan menghapus laporan lama.
+- paused berarti tunda sampai kapasitas cukup. Periksa `python "<PLUGIN>/dashboard/rencana.py" . --usage` saat perlu. Ikuti [aturan biaya](../../../docs/EFISIENSI.md). Tidak boleh mengubah batas owner, melewati review, memotong bab, menghilangkan bahasa atau mengurangi uji. Tanpa hook aktif pakai rencana dan periksa manual sebelum setiap panggilan.
 
 ## Kalau sesi terputus
 

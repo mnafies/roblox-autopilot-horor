@@ -76,7 +76,7 @@ Selain itu, teruskan bekerja. Selama masih ada tugas yang bisa dikerjakan, janga
 
 ## Hemat token
 
-- Satu pembuat dan satu pemeriksa per tugas. Pembuat mengetes sekali terhadap "Selesai jika".
+- Saat produksi gunakan rencana, tag Agent dan pemulihan di bagian Model pada tim-agent. Satu pembuat dan satu pemeriksa per tugas. Pembuat mengetes sekali terhadap "Selesai jika".
 - Maksimal 2 putaran pemeriksaan per tugas. Putaran kedua hanya mengetes temuan putaran pertama.
 - Kirim alamat berkas ke subagent, bukan isinya. Yang kembali hanya jawaban pendek, dan rinciannya dibaca kalau perlu.
 - Tiga cara berbeda gagal: catat sebagai terhambat, lalu kerjakan tugas lain.

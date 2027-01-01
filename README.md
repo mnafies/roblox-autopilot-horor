@@ -2,7 +2,7 @@
 
 Plugin Claude Code khusus untuk membuat **game horor Roblox**, dari ide mentah sampai siap kamu review, lengkap dengan bahan peluncurannya. Kamu membawa ide, memilih, menyetujui, mencoba, dan merilis ke umum. Sisanya dikerjakan agent.
 
-> **Status versi 0.5.0** di cabang pengembangan. Kit 1.6.0 dan produksi dialog masih perlu uji playback di DEV, HP fisik dan beberapa pemain. Baca [hasil dan batas uji](docs/SINEMA.md) sebelum memakai versi ini.
+> **Status versi 0.6.0** di cabang pengembangan. Kit 1.6.0 dan produksi dialog masih perlu uji playback di DEV, HP fisik dan beberapa pemain. Baca [hasil dan batas uji](docs/SINEMA.md) sebelum memakai versi ini.
 
 Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). Plugin ini berdiri sendiri, dan tidak membaca game atau plugin lain.
 
@@ -30,6 +30,8 @@ Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). P
 4. **Sebelas MCP** di bagian bawah halaman ini. Yang kedua belas, `suara`, ikut terpasang bersama plugin.
 
 ## Pasang, perbarui, copot
+
+Baca [pengukuran dan anggaran](docs/EFISIENSI.md) untuk memakai batas proyek dan pemulihan tugas produksi.
 
 Untuk mencoba cabang pengembangan gunakan [cara lokal](docs/SINEMA.md). Perintah berikut memasang versi marketplace.
 

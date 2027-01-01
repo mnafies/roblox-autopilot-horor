@@ -1,5 +1,7 @@
 # Status plugin roblox-autopilot-horor
 
+> Versi pengembangan 0.6.0 menambahkan [pengukuran dan pengaturan produksi](docs/EFISIENSI.md). Uji hook memakai data sintetis. Belum ada bukti penghematan tagihan atau kuota Claude langsung.
+
 > Cabang 0.5.0 mengubah kebijakan satu nada dan satu bahasa pada keputusan historis di bawah. Lihat [hasil baru](docs/SINEMA.md). Bukti Studio lama tidak berlaku otomatis untuk kit 1.6.0.
 
 
