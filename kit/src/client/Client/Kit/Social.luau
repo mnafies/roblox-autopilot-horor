@@ -39,12 +39,15 @@ function Social.canInviteAsync(): boolean
 	return worked and can == true
 end
 
--- The window of Roblox itself. Only from a button the player pressed.
+-- The window of Roblox itself. Only from a button the player pressed. The invitation says who sent it, so that the lobby can
+-- bring the friend to the right group.
 function Social.invite()
 	task.spawn(function()
 		if Social.canInviteAsync() then
 			pcall(function()
-				SocialService:PromptGameInvite(player)
+				local options = Instance.new("ExperienceInviteOptions")
+				options.LaunchData = `from={player.UserId}`
+				SocialService:PromptGameInvite(player, options)
 			end)
 		else
 			Hud.say("Invites are not available here")

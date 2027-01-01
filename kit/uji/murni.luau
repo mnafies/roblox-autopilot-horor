@@ -539,5 +539,130 @@ return function(load: (string) -> any): { { name: string, run: () -> () } }
 		end
 	end)
 
+	---------------------------------------------------------------- groups in the lobby
+
+	local GroupRules = load("shared/GroupRules")
+	local PARTS = { { name = "One", points = { "Door", "Attic" } }, { name = "Two", points = { "Well" } }, { name = "Three", points = { "Pier" } } }
+
+	test("two people want the last seat, and one of them gets it", function()
+		local group = GroupRules.new(1, 11)
+		same(GroupRules.join(group, 12), nil)
+		same(GroupRules.join(group, 13), nil)
+		same(GroupRules.join(group, 14), nil)
+		same(GroupRules.join(group, 15), "Full")
+		same(GroupRules.join(group, 14), nil, "somebody who is in it already")
+		same(#group.people, 4)
+		same(GroupRules.join(nil, 15), "Gone")
+		GroupRules.leave(group, 14)
+		group.moving = true
+		same(GroupRules.join(group, 15), "Moving")
+	end)
+
+	test("the next one leads, and nobody has to get ready again", function()
+		local group = GroupRules.new(1, 11)
+		GroupRules.join(group, 12)
+		GroupRules.join(group, 13)
+		GroupRules.setReady(group, 12, true, 100)
+		same(GroupRules.leave(group, 11), false)
+		same(GroupRules.leader(group), 12)
+		same(group.ready[12], true)
+		same(group.ends, 130)
+		GroupRules.leave(group, 12)
+		same(group.ends, nil, "nobody is ready any more")
+		same(GroupRules.leave(group, 13), true, "an empty group")
+		same(GroupRules.due(group, 9999), false)
+		same(GroupRules.join(group, 14), "Gone")
+	end)
+
+	test("it starts when all are ready, or 30 seconds after the first", function()
+		local group = GroupRules.new(1, 11)
+		GroupRules.join(group, 12)
+		same(GroupRules.due(group, 9999), false, "nobody is ready")
+		GroupRules.setReady(group, 11, true, 100)
+		same(GroupRules.due(group, 129), false)
+		same(GroupRules.due(group, 130), true)
+		GroupRules.setReady(group, 12, true, 110)
+		same(group.ends, 130, "the second one does not start the clock again")
+		same(GroupRules.due(group, 111), true)
+		GroupRules.setReady(group, 11, false, 112)
+		GroupRules.setReady(group, 12, false, 112)
+		same(group.ends, nil)
+		GroupRules.setReady(group, 99, true, 113)
+		same(group.ready[99], nil, "somebody from another group")
+		GroupRules.setReady(group, 11, true, 120)
+		GroupRules.change(group)
+		same(GroupRules.due(group, 9999), false, "another chapter asks everybody again")
+	end)
+
+	test("a failed start keeps the group and waits for a new press", function()
+		local group = GroupRules.new(1, 11)
+		GroupRules.setReady(group, 11, true, 100)
+		same(GroupRules.due(group, 100), true, "alone it starts at once")
+		group.moving = true
+		same(GroupRules.due(group, 9999), false)
+		GroupRules.fail(group)
+		same(group.ready[11], true)
+		same(GroupRules.due(group, 9999), false)
+		GroupRules.setReady(group, 11, true, 200)
+		same(GroupRules.due(group, 200), true)
+	end)
+
+	test("finding a group: the fullest with a seat, in a chapter this player has", function()
+		local function group(id, people, kind, chapter)
+			local new = GroupRules.new(id, people[1])
+			for i = 2, #people do
+				GroupRules.join(new, people[i])
+			end
+			new.kind, new.picked = kind, chapter
+			return new
+		end
+		local function at(item)
+			return item.picked or 1
+		end
+		local function first(chapter)
+			return chapter == 1
+		end
+		local pair, trio, full = group(1, { 1, 2 }, "Open"), group(2, { 3, 4, 5 }, "Open"), group(3, { 6, 7, 8, 9 }, "Open")
+		local friends, far = group(4, { 10, 11, 12 }, "Friends"), group(5, { 13, 14, 15 }, "Open", 2)
+		same(GroupRules.find({ pair, trio, full, friends, far }, 99, at, first), trio)
+		same(GroupRules.find({ full, friends, far }, 99, at, first), nil, "nothing to join")
+		same(GroupRules.find({}, 99, at, first), nil)
+		trio.moving = true
+		same(GroupRules.find({ pair, trio }, 99, at, first), pair)
+		same(GroupRules.find({ pair }, 1, at, first), nil, "its own group")
+		same(GroupRules.find({ group(8, { 20 }, "Open"), group(7, { 21 }, "Open") }, 99, at, first).id, 7, "the older of two")
+	end)
+
+	test("the chapter of a group is one that somebody in it has", function()
+		local StoryRules = load("shared/StoryRules")
+		local new, far = StoryRules.new(), StoryRules.new()
+		StoryRules.reach(far, PARTS, { chapter = 2, point = "Well" })
+		local group = GroupRules.new(1, 11)
+		same(GroupRules.chapter(group, { new, far }, PARTS), 2, "the furthest")
+		group.picked = 1
+		same(GroupRules.chapter(group, { new, far }, PARTS), 1)
+		group.picked = 3
+		same(GroupRules.chapter(group, { new, far }, PARTS), 2, "nobody has that one")
+		group.picked = 2
+		same(GroupRules.chapter(group, { new }, PARTS), 1, "the one who had it is gone")
+		group.picked = 77
+		same(GroupRules.chapter(group, { new }, PARTS), 1)
+	end)
+
+	test("after a chapter nobody waits for somebody who does not answer", function()
+		same(GroupRules.goesOn({ 1, 2, 3 }, { [1] = true, [2] = false }, false), nil, "one is still thinking")
+		same(table.concat(GroupRules.goesOn({ 1, 2, 3 }, { [1] = true, [2] = false }, true), " "), "1")
+		same(table.concat(GroupRules.goesOn({ 1, 2 }, { [1] = true, [2] = true }, false), " "), "1 2")
+		same(#GroupRules.goesOn({ 1, 2 }, { [1] = false, [2] = false }, false), 0)
+	end)
+
+	test("who may stay in a story that did not expect them", function()
+		same(GroupRules.mayStay("Friends", 2, false, true), true, "one of the group")
+		same(GroupRules.mayStay("Friends", 3, true, false), true, "a friend, with a seat")
+		same(GroupRules.mayStay("Friends", 3, false, false), false, "a stranger")
+		same(GroupRules.mayStay("Open", 4, false, false), true)
+		same(GroupRules.mayStay("Open", 5, true, false), false, "no seat")
+	end)
+
 	return tests
 end

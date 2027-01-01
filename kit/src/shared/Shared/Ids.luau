@@ -4,6 +4,7 @@
 
 export type Ids = {
 	owner: number, -- user id of the owner
+	places: { lobby: number, story: number }, -- 0 and 0: one place, without a lobby
 	passes: { [string]: number },
 	products: { [string]: number },
 	badges: { [string]: number },
@@ -16,6 +17,7 @@ local LIVE_GAME = 0 -- game.GameId of the LIVE experience. Every other game is D
 
 local DEV: Ids = {
 	owner = 0,
+	places = { lobby = 0, story = 0 },
 	passes = {},
 	products = {},
 	badges = {},
@@ -26,6 +28,7 @@ local DEV: Ids = {
 
 local LIVE: Ids = {
 	owner = 0,
+	places = { lobby = 0, story = 0 },
 	passes = {},
 	products = {},
 	badges = {},

@@ -39,11 +39,17 @@ function Scenarios.args(): any
 	return mine
 end
 
+-- Whether somebody has arrived. A lobby has another answer than the story.
+Scenarios.isHere = function(player: Player): boolean
+	return player:GetAttribute("Here") == true
+end
+
 local current = "start"
 local checks: { { name: string, ok: boolean, detail: string } } = {}
 local function check(name: string, ok: boolean?, detail: any?)
 	table.insert(checks, { name = `{current}: {name}`, ok = ok == true, detail = if detail == nil then "" else tostring(detail) })
 end
+Scenarios.check = check
 
 local function bot(player: Player, name: string, value: any?): any
 	local worked, answer = pcall(function()
@@ -51,6 +57,7 @@ local function bot(player: Player, name: string, value: any?): any
 	end)
 	return if worked then answer else nil
 end
+Scenarios.bot = bot
 
 local function rootOf(player: Player): BasePart?
 	return player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
@@ -71,6 +78,7 @@ local function waitFor(seconds: number, is: () -> boolean): boolean
 	end
 	return true
 end
+Scenarios.waitFor = waitFor
 
 local function flat(a: Vector3, b: Vector3): number
 	return ((a - b) * Vector3.new(1, 0, 1)).Magnitude
@@ -255,6 +263,7 @@ end
 ---------------------------------------------------------------- the scenarios
 
 local list: { [string]: ({ Player }, any) -> () } = {}
+Scenarios.list = list
 
 function list.solo(people, args)
 	room(people, args.limit or 420, nil, args.curious)
@@ -534,7 +543,7 @@ function Scenarios.run(args: any)
 		local all = waitFor(150, function() -- a busy computer needs a while for several windows
 			local ready = 0
 			for _, player in Players:GetPlayers() do
-				if player:GetAttribute("Here") and rootOf(player) then
+				if Scenarios.isHere(player) and rootOf(player) then
 					ready += 1
 				end
 			end

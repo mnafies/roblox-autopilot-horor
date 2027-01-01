@@ -6,8 +6,8 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
-local Config = require(ReplicatedStorage.Shared.GameConfig)
 local KeyRules = require(ReplicatedStorage.Shared.Kit.KeyRules)
+local Place = require(ReplicatedStorage.Shared.Kit.Place)
 local Settings = require("./Settings")
 local Signal = require(ReplicatedStorage.Shared.Kit.Signal)
 
@@ -38,7 +38,7 @@ local function binding(name: string, input: InputAction): InputBinding
 	return item
 end
 
-for _, def in Config.actions do
+for _, def in Place.actions do
 	local input = Instance.new("InputAction")
 	input.Name = def.name
 	input.DisplayName = def.label
@@ -78,7 +78,7 @@ local function codeOf(name: string?): Enum.KeyCode
 end
 
 local function applyKeys()
-	for _, def in Config.actions do
+	for _, def in Place.actions do
 		local made = actions[def.name]
 		made.Keyboard.KeyCode = codeOf(KeyRules.current(def, "Keyboard", Settings.get("Keyboard")))
 		made.Gamepad.KeyCode = codeOf(KeyRules.current(def, "Gamepad", Settings.get("Gamepad")))
@@ -145,11 +145,11 @@ function Controls.capture(device: string, onKey: (key: string) -> boolean, onSto
 end
 
 function Controls.problem(device: string, name: string, key: string): KeyRules.Problem?
-	return KeyRules.problem(Config.actions :: any, device, Settings.get(device), name, key)
+	return KeyRules.problem(Place.actions, device, Settings.get(device), name, key)
 end
 
 function Controls.rebind(device: string, name: string, key: string)
-	Settings.set(device, KeyRules.with(Config.actions :: any, device, Settings.get(device), name, key))
+	Settings.set(device, KeyRules.with(Place.actions, device, Settings.get(device), name, key))
 end
 
 function Controls.start()

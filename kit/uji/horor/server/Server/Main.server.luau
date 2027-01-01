@@ -6,14 +6,19 @@ local ServerStorage = game:GetService("ServerStorage")
 
 local server = script.Parent
 local Kit = require(server.Kit.Kit)
+local Arrival = require(server.Kit.Story.Arrival)
+local Between = require(server.Kit.Story.Between)
 local Chapters = require(server.Kit.Story.Chapters)
 local Director = require(server.Kit.Story.Director)
 local Downed = require(server.Kit.Story.Downed)
+local Groups = require(server.Groups)
 local Hiding = require(server.Kit.Story.Hiding)
 local Interact = require(server.Kit.Interact)
+local Lobby = require(server.Kit.Lobby)
 local Monster = require(server.Kit.Story.Monster)
 local MoveCheck = require(server.Kit.MoveCheck)
 local Noise = require(server.Kit.Story.Noise)
+local Place = require(game:GetService("ReplicatedStorage").Shared.Kit.Place)
 local PlayerData = require(server.Kit.PlayerData)
 local Safe = require(server.Kit.Story.Safe)
 local Scares = require(server.Kit.Story.Scares)
@@ -37,49 +42,68 @@ local function spawnR15(player: Player)
 end
 
 local args = Scenarios.args()
-World.build()
-Kit.start()
-Story.start()
+local isLobby = Place.role == "Lobby"
+Groups.prepare(args)
+if isLobby then
+	World.buildLobby()
+	Kit.start()
+	Lobby.start()
+else
+	World.build()
+	Kit.start()
+	Story.start()
+	Between.start()
+end
 
 ---------------------------------------------------------------- the game: a key, a door, a lever, a way out
 
-Interact.prompt(World.doorPrompt, {}, function(player)
-	if Supplies.groupHas("Door") then
-		Supplies.spend("Door")
-		Noise.make(World.door.Position, "Door", player)
-		World.door:Destroy()
-		World.spot(126, 26) -- the monster can get there from now on
-		World.spot(78, 26)
-		World.spot(78, -26)
-	end
-end)
-Interact.prompt(World.leverPrompt, {}, function(player)
-	if World.gate.Parent then
-		World.leverPrompt.Enabled = false
-		World.gate:Destroy()
-		Noise.make(World.leverPrompt.Parent.Position, "Alarm", player, 140) -- everybody hears it, also the monster
-		Scares.play("Slam", "the lever")
-		Chapters.gate(World.exit, 30, function()
-			Chapters.finish()
-			Chapters.ending("Out")
-			workspace:SetAttribute("Finished", true)
-		end)
-	end
-end)
-Interact.prompt(World.bottlePrompt, {}, function(player)
-	if Supplies.give(player, "Decoy") then
-		World.bottle.Parent = nil
-	end
-end)
+local function theStory()
+	Interact.prompt(World.doorPrompt, {}, function(player)
+		if Supplies.groupHas("Door") then
+			Supplies.spend("Door")
+			Noise.make(World.door.Position, "Door", player)
+			World.door:Destroy()
+			World.spot(126, 26) -- the monster can get there from now on
+			World.spot(78, 26)
+			World.spot(78, -26)
+		end
+	end)
+	Interact.prompt(World.leverPrompt, {}, function(player)
+		if World.gate.Parent then
+			World.leverPrompt.Enabled = false
+			World.gate:Destroy()
+			Noise.make(World.leverPrompt.Parent.Position, "Alarm", player, 140) -- everybody hears it, also the monster
+			Scares.play("Slam", "the lever")
+			Chapters.gate(World.exit, 30, function()
+				Chapters.finish()
+				Chapters.ending("Out")
+				workspace:SetAttribute("Finished", true)
+				if Arrival.hasLobby() and #Between.askAsync({ answer = "The lever was never broken. Somebody held it from the other side.", next = "The second part" }) > 0 then
+					Chapters.begin(2)
+				end
+			end)
+		end
+	end)
+	Interact.prompt(World.bottlePrompt, {}, function(player)
+		if Supplies.give(player, "Decoy") then
+			World.bottle.Parent = nil
+		end
+	end)
 
-if not (args and args.noMonster) then
-	Monster.spawn("Walker", World.monster())
+	if not (args and args.noMonster) then
+		Monster.spawn("Walker", World.monster())
+	end
+end
+if not isLobby then
+	theStory()
 end
 Players.PlayerAdded:Connect(spawnR15)
 for _, player in Players:GetPlayers() do
 	task.spawn(spawnR15, player)
 end
-task.spawn(Story.begin, nil, args and args.people)
+if not isLobby then
+	task.spawn(Arrival.beginAsync, args and args.people)
+end
 
 ---------------------------------------------------------------- questions
 
@@ -133,6 +157,29 @@ function ask.give(player, options)
 	for name, count in options do
 		player:SetAttribute(`Has{name}`, count)
 	end
+	return true
+end
+
+function ask.groups()
+	local all = {}
+	for id, group in Lobby.groups do
+		table.insert(all, { id = id, group = group })
+	end
+	return { groups = all, log = Lobby.log }
+end
+
+function ask.fake(_, how)
+	Groups.move = how
+	return true
+end
+
+function ask.offer(player, options)
+	Groups.offer(player, options)
+	return true
+end
+
+function ask.between(_, options)
+	task.spawn(Between.askAsync, options)
 	return true
 end
 

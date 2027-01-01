@@ -2,7 +2,7 @@
 
 Bagian yang selalu dibutuhkan dibuat sekali di plugin. Game baru menyalin kit ini lalu mengganti gaya dan isinya, jadi token dipakai untuk hal yang membuat game itu unik.
 
-> **Status:** bagian dasar (versi 1.2.0) dibawa dari plugin asalnya, yang membuktikannya pada 31 Desember 2026 dengan tokoh R6. Modul horor (versi 1.3.0) terbukti di Studio dari repo ini pada 1 Januari 2027, sendirian dan dengan dua dan tiga pemain tiruan. Yang belum diuji ada di akhir bagian "Bukti di Studio". Owner Panel dijelaskan di [PANEL.md](PANEL.md).
+> **Status:** bagian dasar (versi 1.2.0) dibawa dari plugin asalnya, yang membuktikannya pada 31 Desember 2026 dengan tokoh R6. Modul horor (versi 1.3.0) dan lobby (versi 1.4.0) terbukti di Studio dari repo ini pada 1 Januari 2027, sendirian dan dengan dua dan tiga pemain tiruan. Yang belum diuji ada di akhir bagian "Bukti di Studio". Owner Panel dijelaskan di [PANEL.md](PANEL.md).
 
 ## Memasang di game
 
@@ -28,14 +28,14 @@ Pemasangan berhenti tanpa mengubah apa pun kalau ada berkas kit yang diubah di g
 | Game | `Server/Main.server`, `Server/Products`, `Shared/GameConfig`, `Shared/Ids`, `Client/Main.client`, `First/LoadingLook` | Tidak disentuh |
 | Dibuat dari `theme.json` | `First/Theme` | Dibuat ulang |
 
-Modul Lobby dan Room belum ada. Spesifikasinya di [LOBBY.md](LOBBY.md), dikerjakan di tahap 5.
+Lobby, kelompok 1-4 orang, pindah ke server cerita, dan layar akhir bab dijelaskan di [LOBBY.md](LOBBY.md). Game tanpa nomor place lobby berjalan di satu place saja.
 
 Kalau game butuh hal yang tidak bisa dilakukan dari berkas milik game, ubah kit di plugin, bukan salinannya.
 
 ## Yang diisi tiap game
 
 - `GameConfig`: judul, data tambahan pemain dan migrasinya, barang, aksi dan tombolnya, area, musik, suara, efek, dan `panel` (lihat PANEL.md).
-- `Ids`: semua id untuk DEV dan LIVE, termasuk `owner` dan `animations` (animasi R15 yang diunggah). Tanpa `owner`, tidak ada yang bisa membuka Owner Panel. `LIVE_GAME` menentukan mana yang dipakai. Isi 0 atau "" untuk yang belum ada. Kit melewatinya tanpa error.
+- `Ids`: semua id untuk DEV dan LIVE, termasuk `places` (lobby dan cerita), `owner`, dan `animations` (animasi R15 yang diunggah). Tanpa `owner`, tidak ada yang bisa membuka Owner Panel. `LIVE_GAME` menentukan mana yang dipakai. Isi 0 atau "" untuk yang belum ada. Kit melewatinya tanpa error.
 - `Products`: apa yang diberikan tiap produk Robux. Pemberian mengubah data saja dan tidak boleh menunggu.
 - `LoadingLook`: judul, gambar, dan tips layar loading.
 
@@ -66,6 +66,7 @@ Kalau game butuh hal yang tidak bisa dilakukan dari berkas milik game, ubah kit 
 | `Moves` | `play(nama, { Hit = fungsi })` memutar animasi dari `Ids.animations` di karakter sendiri dan memanggil fungsinya tepat di penanda itu. Penanda tetap dipanggil sekali kalau animasinya dihentikan atau belum ada |
 | `Graphics` | Low, Medium, High. Tag `KitDecor` (attribute `Detail` 1-3), `KitGlow`, `KitParticles` |
 | `Gestures` | Gesture R15 dari `Shared/Kit/Poses`, tanpa animasi yang diunggah |
+| `Lobby` | Panel kelompok di lobby. Lihat [LOBBY.md](LOBBY.md) |
 | `Social` | Undang teman dan mode foto. Tempat foto: part bertag `KitPhotoSpot` |
 | `Transition` | Pintu penutup layar saat pindah map dan hidup lagi |
 | `Ui` | Tombol, saklar, pilihan, dan langkah dengan warna tema |
@@ -76,7 +77,7 @@ Kalau game butuh hal yang tidak bisa dilakukan dari berkas milik game, ubah kit 
 
 Ada di `Server/Kit/Story` dan `Client/Kit/Story`. Cerita, tokoh, monster, dan gambarnya tetap milik game. Aturan kenapa begini ada di skill `horor`. Di sini hanya cara memakainya.
 
-**Menyalakannya.** Server yang hanya lobby tidak memanggil bagian `Story`.
+**Menyalakannya.** Server yang hanya lobby tidak memanggil bagian `Story`. Contoh dengan lobby ada di [LOBBY.md](LOBBY.md).
 
 ```lua
 -- Server/Main.server                          -- Client/Main.client
@@ -290,6 +291,29 @@ Diuji 1 Januari 2027 di `kit/uji/horor`, sebagai berkas place lokal yang tidak d
 Yang ketahuan di sini dan sudah diperbaiki: monster tidak bisa mencapai pemain di lemari, sembunyi yang terbawa ke pengulangan, monster yang mengejar pemain yang masih membaca layar pertama, dan tokoh baru yang dipindahkan terlalu cepat. Roblox menaruh tokoh di tempat lahirnya **setelah** `CharacterAdded`, jadi `MoveCheck.teleport` sekarang menunggu itu. Alat pemain yang masih menampilkan tempat lama setelah dipindahkan game diberi tahu lagi, tanpa dihitung sebagai curang. Di HP kecil, lima tombol sentuh saling menimpa dan satu menutupi tombol lompat. Sekarang tempatnya dihitung `TouchPlaces`, dan tesnya mencoba lima ukuran layar, tiga ukuran tombol, dan pemain kidal.
 
 Bagian 1, 3, dan 4 diulang dengan tokoh R15 di `kit/uji/game` yang dirakit dari repo ini: 10 koin jujur masuk tanpa ditarik mundur, struk yang sama lima kali hanya diberi sekali, dan nilai palsu, banjir pesan, teleport, lari 80, serta terbang ditolak.
+
+### 8. Lobby dan kelompok (1.4.0): terbukti dengan pemain tiruan
+
+Diuji 1 Januari 2027 di `kit/uji/horor` dengan attribute `KitPlace`. Pindah server dan daftar teman dimainkan oleh ruang uji, karena place lokal tidak punya server lain. Nomor baris mengikuti daftar uji di `alur-bermain.md`.
+
+| Baris | Yang diuji | Pemain | Hasil |
+| --- | --- | --- | --- |
+| 3, 4 | Bab | 2 | Bab yang dibuka satu anggota bisa dipilih kelompoknya. Saat anggota itu keluar, kelompok kembali ke babnya sendiri. Bab yang belum dibuka siapa pun ditolak |
+| 5 | Dua orang berebut kursi terakhir | 3 | Satu masuk, yang lain mendapat "This group is full" dan "Find Another" membawanya ke kelompok terbuka paling penuh |
+| 6 | Hanya satu orang menekan Ready | 3 | Berangkat sendiri tepat 30 detik kemudian |
+| 7 | Pemimpin keluar | 3 | Yang berikutnya memimpin. Tanda siap dan hitungannya tidak diulang |
+| 8 | Semua keluar | 3 | Tidak ada kelompok yang tertinggal |
+| 9 | Menyusul teman | 2 | Kelompok di lobby yang sama langsung dimasuki. Yang di server cerita ditawarkan. Yang penuh atau selesai mendapat pesan, juga kalau penuhnya baru terjadi saat tombolnya ditekan |
+| 10 | Pindah digagalkan untuk semua | 3 | 12 percobaan, berhenti di detik ke-29. Kelompok dan tanda siapnya tetap. "Try Again" berhasil, dan tidak pernah berangkat sendiri |
+| 10 | Pindah digagalkan untuk satu orang | 3 | Dua orang berangkat, yang tertinggal mendapat "Rejoin" ke server yang sama |
+| 11 | Koneksi putus di server cerita | 2 | Kursinya tercatat 180 detik, dan jumlah pemain di server cerita ikut berubah |
+| 12 | Sentuhan, mouse, keyboard, gamepad | 1 | Membuka, menutup, berangkat, dan "Stay Here" di HP kecil tiruan (tegak dan mendatar), PC, dan Xbox tiruan. Di gamepad tombol utama sudah terpilih, dan pilihan tidak meloncat saat isinya berubah |
+| 13 | Pesan palsu | 2 | Masuk kelompok Friends orang lain, memilih bab tanpa memimpin, kata dan angka karangan, dan 500 pesan sekaligus: ditolak, kelompoknya tidak berubah |
+| 14 | Akhir bab | 3 | Yang kembali berangkat dalam 3 detik. Yang diam kembali tepat di detik ke-30. Yang lanjut memulai bab berikutnya di server yang sama |
+| | Orang yang tidak diundang | 2 | Teman boleh tinggal. Orang asing dikirim ke lobby, dan dikeluarkan kalau 30 detik tidak berhasil |
+| | Mode Cerita | 3 | Pilihan di lobby ikut ke server cerita |
+
+Yang ketahuan di sini dan sudah diperbaiki: gambar tombol gamepad berwarna putih di atas kotak krem sejak tema gelap dipakai, dan "Try Again" yang muncul setelah semua orang memilih "Stay Here".
 
 ### Belum diuji
 

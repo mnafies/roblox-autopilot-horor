@@ -14,6 +14,7 @@ local Graphics = require("./Graphics")
 local Hud = require("./Hud")
 local Net = require("./Net")
 local KeyRules = require(ReplicatedStorage.Shared.Kit.KeyRules)
+local Place = require(ReplicatedStorage.Shared.Kit.Place)
 local Poses = require(ReplicatedStorage.Shared.Kit.Poses)
 local Settings = require("./Settings")
 local SettingsSpec = require(ReplicatedStorage.Shared.Kit.SettingsSpec)
@@ -113,7 +114,7 @@ local function controlsPage()
 		return
 	end
 	local used = {}
-	for _, def in Config.actions do
+	for _, def in Place.actions do
 		local key = KeyRules.current(def, device, Settings.get(device))
 		if key then
 			used[key] = def.label
@@ -122,7 +123,7 @@ local function controlsPage()
 	order += 1
 	local holder = Ui.new("Frame", { LayoutOrder = order, Size = UDim2.new(1, -8, 0, 128), BackgroundTransparency = 1 }, body)
 	DevicePicture.draw(device, used, holder)
-	for _, def in Config.actions do
+	for _, def in Place.actions do
 		local frame = row(def.label)
 		Ui.key(Controls.action(def.name), 40, frame).LayoutOrder = 2
 		local note = Ui.new("TextLabel", { Name = "Note", LayoutOrder = 4, Size = UDim2.fromOffset(220, 46), TextSize = 15, TextWrapped = true, TextColor3 = color.danger, TextXAlignment = Enum.TextXAlignment.Left }, frame)
@@ -188,6 +189,20 @@ end
 
 local function morePage()
 	local me = Players.LocalPlayer
+	if Place.role == "Story" then
+		local frame = row("Leave the story", "Your last saved point stays")
+		local leave: TextButton
+		local sure = false
+		leave = Ui.button({ text = "Back to Lobby", name = "ToLobby", order = 2, kind = "quiet" }, frame, function()
+			if sure then
+				Net.send("ToLobby")
+				Menu.close()
+			else -- it takes one more press: the others go on without you
+				sure, leave.Text = true, "Yes, leave"
+				Ui.paint(leave, "danger")
+			end
+		end)
+	end
 	local decision = me:GetAttribute("TeamDecision")
 	if decision then
 		local frame = row("Was the team unfair to you?", "Only the owner sees this")

@@ -97,6 +97,23 @@ function World.spot(x: number, z: number)
 	part("MonsterSpot", Vector3.new(4, 1, 4), Vector3.new(x, 0.5, z), Color3.new(), { Transparency = 1, CanCollide = false, CanQuery = false, CanTouch = false }):AddTag("KitMonsterSpot")
 end
 
+-- A lobby: one warm room.
+function World.buildLobby()
+	Lighting.ClockTime, Lighting.Brightness, Lighting.Ambient, Lighting.OutdoorAmbient = 0, 0, Color3.fromRGB(40, 40, 48), Color3.fromRGB(10, 10, 14)
+	part("Floor", Vector3.new(60, 2, 60), Vector3.new(0, -1, 0), FLOOR)
+	part("Ceiling", Vector3.new(60, 1, 60), Vector3.new(0, HIGH + 0.5, 0), WALL)
+	wall(-30, -30, -30, 30)
+	wall(30, -30, 30, 30)
+	wall(-30, -30, 30, -30)
+	wall(-30, 30, 30, 30)
+	lamp(-12, -12, 1.6)
+	lamp(12, -12, 1.6)
+	local spawn = Instance.new("SpawnLocation")
+	spawn.Size, spawn.Position, spawn.Anchored, spawn.Transparency, spawn.CanCollide = Vector3.new(12, 1, 12), Vector3.new(0, 0.5, 14), true, 1, false
+	spawn.Parent = folder
+	folder.Parent = workspace
+end
+
 function World.build()
 	Lighting.ClockTime, Lighting.Brightness, Lighting.Ambient, Lighting.OutdoorAmbient = 0, 0, Color3.fromRGB(26, 28, 36), Color3.fromRGB(10, 10, 14)
 	Lighting.FogColor, Lighting.FogEnd = Color3.fromRGB(8, 9, 12), 130

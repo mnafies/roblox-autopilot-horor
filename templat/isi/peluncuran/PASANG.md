@@ -19,65 +19,69 @@ Dikerjakan owner dari atas ke bawah saat `rilis`, dan boleh dicentang dari dashb
 - [ ] P05 Avatar dikunci ke R15, di place lobby dan place cerita
   - Halaman: Studio, Avatar Settings
   - Klik: ⋯, lalu R15 Only
-- [ ] P06 Akses data dari Studio dimatikan di LIVE
+- [ ] P06 Kedua place diisi jumlah pemain dan aksesnya
+  - Jumlah pemain: CD, Configurations > Places > pilih place > Access. Lobby (place awal) paling banyak 20, cerita paling banyak 4
+  - Akses: CD, Audience > Access Settings > Access Control for Places, lalu pilih Secure within universe only. Orang luar tidak bisa langsung masuk ke server cerita
+  - Nomor kedua place sudah masuk ke `places` di berkas ID
+- [ ] P07 Akses data dari Studio dimatikan di LIVE
   - Halaman: Studio, File > Experience Settings > Security
   - Klik: matikan Enable Studio Access to API Services. Di DEV boleh menyala, di LIVE jangan, karena Studio memakai data pemain sungguhan
-- [ ] P07 Fitur ban siap dipakai
+- [ ] P08 Fitur ban siap dipakai
   - Halaman: CD, Moderation > Bans
   - Klik: pastikan halamannya terbuka. Pakai halaman ini kalau Owner Panel bermasalah: Add users, isi User ID dan alasan, lalu Apply Ban
-- [ ] P08 Semua aset punya izin dipakai di LIVE
+- [ ] P09 Semua aset punya izin dipakai di LIVE
   - Halaman: CD, buka aset yang berstatus Restricted, lalu bagian izinnya
   - Klik: beri izin ke game LIVE. Izin ini tidak bisa dicabut
-- [ ] P09 Bahasa dan terjemahan otomatis menyala
+- [ ] P10 Bahasa dan terjemahan otomatis menyala
   - Halaman: CD, Localization > Settings
   - Klik: nyalakan Capture text from experience UI while users play, dan Use Translated Content. Lalu pilih semua bahasa yang didukung di tab Languages
   - Tabel teks cerita diunggah dari `art-source/teks/cerita.csv`. Terjemahan Indonesia yang sudah owner setujui ikut di dalamnya
-- [ ] P10 Perangkat yang didukung sudah dipilih
+- [ ] P11 Perangkat yang didukung sudah dipilih
   - Perangkat: HP, tablet, PC, dan konsol yang sudah lulus uji
-- [ ] P11 Kuesioner rating diisi lengkap, dan hasil Preview sesuai tujuan
+- [ ] P12 Kuesioner rating diisi lengkap, dan hasil Preview sesuai tujuan
   - Halaman: CD, Publish settings > Content ratings
   - Berkas: `peluncuran/RATING.md`
   - Jangan memilih jalan pintas "Content May Vary". Kalau hasilnya tidak sesuai, berhenti dan beri tahu agent
 
 ## 3. Bahan toko
 
-- [ ] P12 Nama, teks promosi, genre, dan deskripsi
+- [ ] P13 Nama, teks promosi, genre, dan deskripsi
   - Halaman: Studio, File > Publish
   - Berkas: `peluncuran/TEKS.md`
-- [ ] P13 Ikon
+- [ ] P14 Ikon
   - Halaman: CD, Configurations > Places > place awal > Icon
   - Berkas: belum
-- [ ] P14 Thumbnail, 2-5 gambar aktif
+- [ ] P15 Thumbnail, 2-5 gambar aktif
   - Halaman: CD, Configurations > Places > place awal > Thumbnails
   - Berkas: belum
-- [ ] P15 Trailer
+- [ ] P16 Trailer
   - Halaman: CD, Configurations > Places > place awal > Videos
   - Berkas: belum. Kuotanya tiga unggahan per bulan
-- [ ] P16 Pass, produk, dan badge: nama, deskripsi, gambar, dan harga
+- [ ] P17 Pass, produk, dan badge: nama, deskripsi, gambar, dan harga
   - Berkas: `peluncuran/TEKS.md`
 
 ## 4. Coba LIVE selagi masih privat
 
-- [ ] P17 Masuk, tekan Start Story, lalu main sampai titik simpan kedua
-- [ ] P18 Keluar, masuk lagi, tekan Continue, dan muncul di titik simpan itu
-- [ ] P19 Buka shop, dan harga serta gambarnya benar
-- [ ] P20 Buka Owner Panel dengan akun owner
+- [ ] P18 Masuk, tekan Start Story, lalu main sampai titik simpan kedua
+- [ ] P19 Keluar, masuk lagi, tekan Continue, dan muncul di titik simpan itu
+- [ ] P20 Buka shop, dan harga serta gambarnya benar
+- [ ] P21 Buka Owner Panel dengan akun owner
   - Klik: tombol bintang di kanan atas. Kalau tidak ada, cek `owner` di bagian LIVE `Ids`
   - Akun kedua tidak boleh melihat tombolnya
 
 ## 5. Buka untuk umum
 
-- [ ] P21 Publish
+- [ ] P22 Publish
   - Halaman: Studio, File > Publish
   - Klik: tulis nama versinya, lalu Publish
-- [ ] P22 Atur siapa yang boleh main
+- [ ] P23 Atur siapa yang boleh main
   - Halaman: CD, Publish settings > Manage Audience
   - Klik: Manage access, lalu Save Changes
   - **Lewati halaman Kids & Select.** Game ini sengaja tidak didaftarkan ke sana, jadi hanya terbuka untuk 16 tahun ke atas
-- [ ] P23 Server privat
+- [ ] P24 Server privat
   - Halaman: CD, Audience > Advanced Settings. Baru bisa dinyalakan setelah game publik
   - Klik: Allow private servers. Harga: belum
-- [ ] P24 Pantau error dan data selama satu jam pertama
+- [ ] P25 Pantau error dan data selama satu jam pertama
 
 ## Kalau rilis bermasalah
 

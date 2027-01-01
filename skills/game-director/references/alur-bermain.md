@@ -42,7 +42,7 @@ Tiap baris punya layar, kalimat pendek dalam bahasa Inggris, dan batas waktunya 
 | --- | --- | --- |
 | Sendirian | Tidak pernah menunggu siapa pun, dan tidak diingatkan untuk mengajak teman | Langsung |
 | Kelompok penuh | Server yang memutuskan kursi, supaya dua orang tidak mendapat kursi terakhir yang sama. "This group is full", dengan "Find Another" sudah terpilih | Langsung |
-| Tidak ada kelompok terbuka | "No open groups. Start your own?", dengan "Start Story" sudah terpilih | Langsung |
+| Tidak ada kelompok terbuka | Kelompoknya sendiri menjadi terbuka, supaya pencari berikutnya menemukannya: "No open groups yet. Yours is open now", dengan "Start Story" sudah terpilih | Langsung |
 | Pemimpin keluar | Anggota yang paling lama di kelompok menjadi pemimpin. Tanda siap dan hitungan tidak diulang. Kelompok tanpa anggota dihapus | Langsung |
 | Teman menyusul ke server cerita | Teman itu muncul di lobby, lalu ditawari "Join <nama>" kalau kelompoknya masih muat. Muncul di ruang aman terakhir | 10 detik |
 | Koneksi putus | Kursinya disimpan, dan kelompok melanjutkan tanpa dia. Di lobby: satu tombol "Rejoin". Kalau kelompoknya sudah selesai, titik simpannya sendiri tetap ada | 180 detik |
@@ -99,4 +99,4 @@ Beberapa pemain bisa dicoba di Studio. Undangan sungguhan dan pindah server butu
 
 ## 7. Modulnya
 
-Kelompok, pilihan bab, undangan, dan pindah server memakai modul Lobby di Kit dasar. Cara mengisinya dan yang sudah terbukti ada di `<PLUGIN>/kit/LOBBY.md`. Yang di sana masih tertulis "belum diuji" disebutkan ke owner, dan dicoba bersama di DEV sebelum rilis.
+Kelompok, pilihan bab, undangan, dan pindah server memakai modul Lobby di Kit dasar. Cara mengisinya dan yang sudah terbukti ada di `<PLUGIN>/kit/LOBBY.md`. Yang di sana tertulis di "Belum terbukti" disebutkan ke owner, dan dicoba bersama di DEV sebelum rilis.

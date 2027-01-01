@@ -1,87 +1,107 @@
-# Modul Lobby dan Room
+# Lobby, kelompok 1-4 orang, dan server cerita
 
-> **Status: belum dibuat.** Ini pekerjaan tahap 5. Berkas ini spesifikasinya, supaya game yang butuh room sekarang memakai nama dan aturan yang sama.
+Aturan bagi pemain (urutan langkah, batas waktu, dan keadaan khusus) ada di `skills/game-director/references/alur-bermain.md` dan tidak diulang di sini. Berkas ini menjelaskan cara memakainya. Buktinya ada di [SPEK.md](SPEK.md) bagian "Lobby dan kelompok", dan yang belum terbukti tertulis di akhir berkas ini.
 
-Aturan bagi pemain (urutan langkah, batas waktu, dan keadaan khusus) ada di `skills/game-director/references/alur-bermain.md` dan tidak diulang di sini. Berkas ini menjelaskan apa yang harus dibuat di Kit.
+## Dua place dengan skrip yang sama
 
-## Yang dipakai game
+| Place | Setelan di Creator Hub | Isinya |
+| --- | --- | --- |
+| Lobby (place awal) | Paling banyak 20 pemain | Kelompok, pilihan bab, undangan, shop |
+| Cerita | Paling banyak 4 pemain. Audience, Access Settings, Access Control for Places: "Secure within universe only", supaya orang luar tidak bisa langsung masuk ke server cerita | Semua bab. Satu server untuk satu kelompok |
 
-| Alur game | Yang aktif |
-| --- | --- |
-| Langsung main di satu dunia | Tidak ada. Tanpa `GameConfig.rooms`, kedua modul tidak menyala dan tidak menambah layar atau remote |
-| Lobby dan room di server yang sama | `where = "SameServer"` |
-| Lobby, lalu room pindah server | `where = "OwnServer"`, dengan place pertandingan di `Ids` |
-
-Game hanya mengisi konfigurasi dan empat fungsi. Alur, layar, batas waktu, dan keadaan khusus milik Kit.
+Nomor kedua place diisi di `Shared/Ids`, untuk DEV dan LIVE masing-masing:
 
 ```luau
--- Shared/GameConfig
-rooms = {
-	where = "SameServer", -- or "OwnServer"
-	size = { min = 1, max = 4 },
-	open = 6, -- rooms in one server at the same time
-	modes = { { id = "Classic", name = "Classic", maps = { "Stairs", "Bridge" } } },
-	pickMap = "Host", -- or "Vote"
-	lateJoin = true, -- false: they watch until the next round
-	names = { first = { "Sunny", "Sleepy" }, second = { "Teapot", "Ladder" } },
-},
-
--- Server/Main.server
-Room.setGame({
-	prepareAsync = function(room) end, -- builds the arena behind the countdown
-	start = function(room) end,
-	joined = function(room, player) end, -- late, or back after a lost connection
-	cleanUp = function(room) end,
-})
-Room.finish(room, results) -- the game says when a round is over
+places = { lobby = 0, story = 0 },
 ```
+
+`Place.role` lalu menjawab server ini yang mana: `"Lobby"`, `"Story"`, atau `"Single"`. **Selama nomornya 0, game berjalan tanpa lobby** (`"Single"`): cerita langsung mulai di satu place. Itu cukup untuk tahap 1 dan 2. Di Studio, attribute `KitPlace` di Workspace (`"Lobby"` atau `"Story"`) menggantikan nomornya.
+
+```luau
+-- Server/Main.server
+Kit.start()
+if Place.role == "Lobby" then
+	LobbyWorld.build() -- milik game
+	Lobby.start()
+else
+	World.build()
+	Story.start()
+	Between.start()
+	Monster.spawn("Walker", model)
+	task.spawn(Arrival.beginAsync) -- pengganti Story.begin
+end
+
+-- Client/Main.client
+Kit.start()
+if Place.role == "Lobby" then
+	Lobby.start()
+	Kit.ready()
+	Lobby.readyAsync()
+else
+	Story.start()
+	Between.start()
+	Kit.ready()
+	Story.readyAsync()
+end
+```
+
+Di `GameConfig.actions`, `where = "Story"` atau `where = "Lobby"` membatasi sebuah tombol ke salah satunya. Lari, jongkok, dan senter tidak muncul di lobby, dan tombol `Group` tidak muncul di cerita. Di place tanpa lobby, tombol cerita tetap ada.
+
+## Akhir bab
+
+```luau
+Chapters.finish() -- menyimpan, sebelum siapa pun melihat layarnya
+local on = Between.askAsync({ answer = "Satu jawaban cerita.", next = "Nama bab berikutnya" })
+if #on > 0 then
+	NextWorld.build() -- peta bab berikutnya, milik game
+	Chapters.begin(2)
+end
+```
+
+`askAsync` menjawab siapa yang lanjut, paling lama 30 detik. Yang memilih "Back to Lobby" langsung berangkat, dan yang diam menyusul setelah waktunya habis. Setelah bab terakhir, `next` dikosongkan: yang tampil hanya "Back to Lobby".
 
 ## Modul
 
 | Berkas | Tugas |
 | --- | --- |
-| `Shared/Kit/RoomRules` | Aturan murni tanpa Studio: pilihan Quick Play, kursi, host berikutnya, menyusun nama dari nomor, dan apa yang terjadi saat waktu habis. Semua bisa dites di `kit/uji/murni.luau` |
-| `Server/Kit/Room` | Satu room: anggota, host, map, tanda siap, hitung mundur, main, hasil, main lagi. `setGame`, `finish`, `of(player)` |
-| `Server/Kit/Lobby` | Daftar room di server, Quick Play, membuat, masuk, keluar, undangan, party, dan pindah server |
-| `Client/Kit/Lobby` | Layar lobby, daftar room, buat room, dan isi room |
-| `Client/Kit/RoomHud` | Hitung mundur, menonton, hasil, dan "Rejoin" |
+| `Shared/Kit/GroupRules` | Aturan murni: kursi, pemimpin berikutnya, tanda siap, hitungan 30 detik, "Find Group", dan siapa yang boleh tinggal. Dites di `kit/uji/murni.luau` |
+| `Shared/Kit/Place` | Server ini lobby, cerita, atau keduanya jadi satu |
+| `Server/Kit/Lobby` | Semua kelompok di satu server lobby, tawaran menyusul teman dan "Rejoin", lalu berangkat. `Lobby.ask(player, "Ready", 1)` untuk pintu atau papan di dunia lobby. `Lobby.groupOf(player)` |
+| `Server/Kit/Mover` | Pindah server: simpan dulu, pindah bersama, coba lagi, dan berhenti setelah 30 detik |
+| `Server/Kit/GroupStore` | Siapa yang ditunggu di server cerita, dan di mana seseorang bermain. Di MemoryStore, hilang sendiri setelah beberapa menit |
+| `Server/Kit/Friends` | Teman dan anggota party, ditanyakan di server |
+| `Server/Kit/Story/Arrival` | Server cerita: menunggu kelompoknya, memulai bab yang dipilih, menyimpan kursi 180 detik, menolak orang yang tidak diundang, dan `toLobbyAsync` |
+| `Server/Kit/Story/Between`, `Client/Kit/Story/Between` | Layar akhir bab |
+| `Client/Kit/Lobby` | Panel kelompok, layar berangkat, dan pesan kalau gagal |
 
-Keadaan room: `Waiting`, `Countdown`, `Moving` (hanya `OwnServer`), `Playing`, `Results`. Tiap keadaan selain `Playing` punya waktu akhir di server, dan satu fungsi yang berjalan saat waktunya habis. Perangkat menghitung mundur dari waktu akhir itu.
+Pemain kembali ke lobby juga lewat Settings, More, "Back to Lobby". Menutup server cerita (pembaruan game) mengirim semua orang ke lobby dengan titik simpan terakhirnya.
 
-## Memakai yang sudah ada
+## Yang diputuskan server
 
-- **Kit:** `Remotes` untuk semua pesan, `Travel` dan `MoveCheck.teleport` untuk pindah ke arena, `Rejoin` untuk isi ronde, `PlayerData.save` sebelum pindah server, `Transition`, `Hud`, `Controls`, `Ui`, `Analytics`, dan `PerPlayer`. Jangan membuat versi kedua.
-- **Yang harus ditambah di modul lama:** `Social.invite` menerima room tujuan, dan `Rejoin` bisa dipakai saat pertandingan ada di server lain. Sekarang `Rejoin` hanya mengingat pemain di server yang sama.
-- **Pola teknis** di `roblox-teleport-matchmaking`: `ReservedServerId`, isi pertandingan di MemoryStore dengan kunci ID server, `TeleportInitFailed`, dan pemain yang menyusul teman (`FollowUserId`).
+- Perangkat hanya mengirim keinginan: satu kata dari daftar dan satu angka. Kursi, pemimpin, bab yang terbuka, dan waktu berangkat dihitung di server dari data tersimpan.
+- Kelompok Friends diperiksa saat masuk, bukan hanya disembunyikan dari daftar.
+- Server cerita membaca isi kelompok dari MemoryStore, bukan dari titipan teleport. Titipan undangan hanya berisi siapa yang mengundang, dan hanya dipakai untuk mencari kelompoknya.
+- Kemajuan tidak pernah ikut dikirim. Tiap pemain membuka datanya sendiri di server tujuan.
 
-Dicek ke dokumentasi Roblox 1 Januari 2027 ([teleport](https://create.roblox.com/docs/projects/teleport), [undangan](https://create.roblox.com/docs/production/promotion/invite-prompts)):
+Dicek ke dokumentasi Roblox 1 Januari 2027 ([teleport](https://create.roblox.com/docs/projects/teleport), [undangan](https://create.roblox.com/docs/production/promotion/invite-prompts)): teleport bisa gagal setelah `TeleportAsync` berhasil, jadi satu-satunya bukti seseorang sudah pergi adalah ia tidak ada lagi di server. `LaunchData` paling panjang 200 karakter dan bisa baru terbaca beberapa detik setelah teman masuk.
 
-- Teleport bisa gagal setelah `TeleportAsync` berhasil, dan pemain tetap di server asal. `TeleportInitFailed` memberi tahu. Percobaan ulangnya harus dibatasi.
-- Titipan undangan (`LaunchData`) paling panjang 200 karakter, dan bisa baru terbaca beberapa detik setelah teman masuk. Isinya datang dari perangkat, jadi hanya dipakai untuk mencari room, tidak untuk memberi hak.
-- Dokumentasi tidak menyebut di server mana teman yang diundang muncul. Jadi titipannya berisi room dan server asalnya, dan lobby memindahkan teman itu kalau ia muncul di server lain. Buktikan ini lebih dulu.
-- `SocialService:GetPlayersByPartyId()` dipakai untuk memindahkan seluruh party bersama. `TeleportPartyAsync` sudah usang.
+## Mencobanya di Studio
 
-## Keamanan
+Rakit `kit/uji/horor`, buka, lalu isi attribute `KitPlace` di Workspace sebelum Play. Pindah server dan daftar teman dimainkan oleh `Server/Groups` di ruang uji itu, jadi bisa dibuat gagal dengan sengaja:
 
-- Server yang memutuskan kursi, host, keadaan, map yang sah, dan pemenang. Perangkat hanya mengirim permintaan: nomor room, nomor nama, nomor map, siap, dan keluar.
-- Room Friends diperiksa dengan daftar teman di server.
-- Tidak ada teks dari pemain. Nama room dikirim sebagai dua nomor.
-- Server pertandingan membaca isinya dari MemoryStore, bukan dari titipan teleport.
+```luau
+StudioTestService:ExecuteMultiplayerTestAsync(3, { scenario = "seats move", people = 3 }) -- KitPlace = "Lobby"
+```
 
-## Selesai jika
+Skenario lobby: `refuse`, `seats`, `move`, `offers`. Skenario cerita: `arrive`, `between`, `lost`, `guest`, dengan `record` berisi kelompoknya.
 
-Dicatat di STATUS.md dengan buktinya. Bagian "Studio" memakai place uji Autopilot Test.
+## Belum terbukti
 
-1. Game tanpa `GameConfig.rooms` tidak berubah: tanpa layar, remote, atau kode lobby yang menyala, dan semua tes Kit yang lama tetap lulus.
-2. `RoomRules` punya tes tanpa Studio untuk: Quick Play (room teman, room paling penuh, semua penuh, tidak ada room, semua arena terpakai), dua orang di kursi terakhir, host berikutnya, nomor nama yang salah, dan waktu habis di setiap keadaan.
-3. Di Studio dengan dua pemain, `SameServer`: seluruh alur dari lobby sampai main lagi dan kembali ke lobby, dua room berjalan bersamaan tanpa saling mengganggu.
-4. Ke-14 baris daftar uji di `alur-bermain.md` lulus di Studio, atau tertulis di "Belum diuji" dengan alasannya. Tidak ada satu pun keadaan yang membuat pemain menunggu tanpa batas.
-5. `OwnServer` di Studio dengan place kedua: pindah bersama, kembali bersama, gagal untuk semua, gagal untuk satu orang, dan sebagian terlambat.
-6. Setelah 20 ronde dan semua pemain keluar, jumlah room dan arena kembali nol, dan memori tidak terus naik.
-7. Seluruh alur selesai dengan sentuhan saja, keyboard saja, dan gamepad saja. Layarnya dilihat di HP kecil tegak dan mendatar, PC, dan TV, dan lulus daftar `standar-hud`.
-8. Pesan palsu ditolak: nomor di luar daftar, masuk room Friends, mulai tanpa menjadi host, dan 500 permintaan sekaligus.
-9. Mengganti `theme.json` mengubah semua layar lobby dan room.
-10. Pemeriksa jenis bersih, konsol tanpa error, versi Kit naik, dan `kit/SPEK.md` memuat modul ini. Panduan di `alur-bermain.md` bagian 8 diperbarui.
-11. Di server Roblox asli, setelah ada game yang bisa dimasuki akun kedua: undangan, dua server lobby, dan kembali setelah koneksi putus. Sampai itu terjadi, ketiganya tetap tertulis di "Belum diuji".
+Butuh dua place yang sudah diunggah dan akun kedua, jadi dicoba bersama owner di DEV sebelum rilis:
 
-Place kedua untuk butir 5 dibuat owner atau dengan izinnya, dan tetap privat.
+1. Pindah sungguhan ke server cerita dan kembali, termasuk data yang dilepas server lama dan dibuka server baru.
+2. Undangan sungguhan: di server lobby mana teman itu muncul, dan apakah ia lalu ditawari masuk ke kelompok yang benar.
+3. Dua server lobby sekaligus, dan party.
+4. Kembali lewat "Rejoin" setelah koneksi putus.
+5. Pembaruan game saat orang sedang bermain.
+6. Empat orang sekaligus.

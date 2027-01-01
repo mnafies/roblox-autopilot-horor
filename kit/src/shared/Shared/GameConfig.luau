@@ -10,6 +10,7 @@ export type Action = {
 	gamepad: string?,
 	touch: boolean?, -- shows a button on touch screens
 	main: boolean?, -- the big touch button, next to jump
+	where: string?, -- "Lobby" or "Story"; without it in both
 }
 export type Supply = { icon: string, most: number, least: number } -- least: what everybody has again at a point of the story
 export type Monster = {
@@ -77,11 +78,12 @@ local GameConfig = {
 	-- Settings and Photo are part of the kit. Gestures is too: leave it out if the game has no use for it. Look at every icon once
 	-- in Studio: a sign that the font of Roblox does not have turns into the Roblox logo.
 	actions = {
-		{ name = "Run", label = "Run", icon = "»", keyboard = "LeftShift", gamepad = "ButtonL3", touch = true, main = true },
-		{ name = "Crouch", label = "Crouch", icon = "⬇", keyboard = "C", gamepad = "ButtonB", touch = true },
-		{ name = "Lamp", label = "Lamp", icon = "🔦", keyboard = "F", gamepad = "ButtonY", touch = true },
-		{ name = "Throw", label = "Throw", icon = "🍾", keyboard = "Q", gamepad = "ButtonR1", touch = true },
-		{ name = "Ping", label = "Look here", icon = "◎", keyboard = "Z", gamepad = "DPadRight", touch = true },
+		{ name = "Run", label = "Run", icon = "»", keyboard = "LeftShift", gamepad = "ButtonL3", touch = true, main = true, where = "Story" },
+		{ name = "Crouch", label = "Crouch", icon = "⬇", keyboard = "C", gamepad = "ButtonB", touch = true, where = "Story" },
+		{ name = "Lamp", label = "Lamp", icon = "🔦", keyboard = "F", gamepad = "ButtonY", touch = true, where = "Story" },
+		{ name = "Throw", label = "Throw", icon = "🍾", keyboard = "Q", gamepad = "ButtonR1", touch = true, where = "Story" },
+		{ name = "Ping", label = "Look here", icon = "◎", keyboard = "Z", gamepad = "DPadRight", touch = true, where = "Story" },
+		{ name = "Group", label = "Group", icon = "👥", keyboard = "T", gamepad = "ButtonY", touch = true, main = true, where = "Lobby" },
 		{ name = "Settings", label = "Settings", icon = "⚙", keyboard = "P", gamepad = "DPadUp" },
 		{ name = "Photo", label = "Photo", icon = "📷", keyboard = "B", gamepad = "DPadDown" },
 		{ name = "Gestures", label = "Gestures", icon = "👋", keyboard = "G", gamepad = "DPadLeft" },

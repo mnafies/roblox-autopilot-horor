@@ -19,39 +19,22 @@ local Remotes = require(script.Parent.Parent.Remotes)
 local Safe = require(script.Parent.Safe)
 local Scares = require(script.Parent.Scares)
 local Stance = require(script.Parent.Stance)
+local StoryMode = require(script.Parent.StoryMode)
 local Supplies = require(script.Parent.Supplies)
 
-local WAIT = 25 -- seconds for the rest of a group that is on its way here
+local WAIT = 20 -- seconds for the rest of a group that is on its way here
 local AWAY = 14 -- studs from the start after which somebody plays, whatever their device says
 
 local Story = {}
 
--- Story Mode is for the whole group, and one person who needs it is enough. Nobody is told who that was.
-local function mode()
-	local on = false
-	for _, player in Players:GetPlayers() do
-		on = on or player:GetAttribute("WantsStory") == true
-	end
-	if workspace:GetAttribute("KitStoryMode") ~= on then
-		workspace:SetAttribute("KitStoryMode", on)
-	end
-end
-
 function Story.start()
 	workspace:SetAttribute("KitStory", true) -- devices look at this
-	Remotes.on("StoryMode", { rate = 1, burst = 4, args = { Check.boolean } }, function(player, on)
-		player:SetAttribute("WantsStory", on)
-		mode()
-	end)
+	StoryMode.start(true)
 	-- How far up or down somebody looks, for their lamp and their head on the other devices.
 	Remotes.on("Look", { rate = 6, burst = 12, args = { Check.integer(-90, 90) } }, function(player, pitch)
 		if player.Character then
 			player.Character:SetAttribute("LookPitch", pitch)
 		end
-	end)
-	mode()
-	Players.PlayerRemoving:Connect(function()
-		task.defer(mode)
 	end)
 	-- Whoever still reads the first screen is not in the story yet: nothing sees, hears or hunts them. Walking off ends that too,
 	-- so it is no way to stay hidden.

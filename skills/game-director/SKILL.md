@@ -131,4 +131,4 @@ Setiap game berdiri sendiri. Bahannya hanya folder game yang sedang dibuka, plug
 
 ## Bagian plugin yang belum jadi
 
-Kit dasar dan Owner Panel sudah ada, tetapi baru terbukti di Studio. Modul Lobby dan Room belum dibuat, spesifikasinya di `${CLAUDE_PLUGIN_ROOT}/kit/LOBBY.md`. Bagian Owner Panel yang butuh akun kedua, dua server, atau server Roblox asli tertulis di `${CLAUDE_PLUGIN_ROOT}/kit/PANEL.md`. Katakan itu terus terang ke owner, dan coba bagian itu bersama owner di DEV sebelum rilis.
+Kit dasar, modul horor, lobby, dan Owner Panel sudah ada, tetapi baru terbukti di Studio. Yang belum terbukti dari lobby (pindah server dan undangan sungguhan) ada di akhir `${CLAUDE_PLUGIN_ROOT}/kit/LOBBY.md`. Bagian Owner Panel yang butuh akun kedua, dua server, atau server Roblox asli tertulis di `${CLAUDE_PLUGIN_ROOT}/kit/PANEL.md`. Katakan itu terus terang ke owner, dan coba bagian itu bersama owner di DEV sebelum rilis.

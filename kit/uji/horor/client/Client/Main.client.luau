@@ -15,10 +15,13 @@ local Audio = require(kit.Audio)
 local Controls = require(kit.Controls)
 local Gestures = require(kit.Gestures)
 local Hud = require(kit.Hud)
+local Lobby = require(kit.Lobby)
 local Menu = require(kit.Menu)
 local Net = require(kit.Net)
+local Place = require(ReplicatedStorage.Shared.Kit.Place)
 local Settings = require(kit.Settings)
 local story = kit.Story
+local Between = require(story.Between)
 local Bodies = require(story.Bodies)
 local Captions = require(story.Captions)
 local Scares = require(story.Scares)
@@ -30,7 +33,12 @@ local player = Players.LocalPlayer
 local isBot = ReplicatedStorage:WaitForChild("KitTestArgs"):GetAttribute("Bots") == true
 
 Kit.start()
-Story.start()
+if Place.role == "Lobby" then
+	Lobby.start()
+else
+	Story.start()
+	Between.start()
+end
 
 local ask: { [string]: (any) -> any } = {}
 
@@ -187,6 +195,35 @@ function ask.arrow(options)
 	return Captions.arrow(options.at, options.camera)
 end
 
+-- The words that can be read on a screen right now, from top to bottom.
+function ask.read(name)
+	local gui = player.PlayerGui:FindFirstChild(name)
+	local found: { { y: number, text: string } } = {}
+	for _, item in (if gui then gui:GetDescendants() else {}) :: { Instance } do
+		if (item:IsA("TextLabel") or item:IsA("TextButton")) and item.Text ~= "" then
+			local seen: Instance? = item
+			while seen and seen:IsA("GuiObject") and seen.Visible do
+				seen = seen.Parent
+			end
+			if seen and not seen:IsA("GuiObject") then
+				table.insert(found, { y = item.AbsolutePosition.Y, text = item.Text })
+			end
+		end
+	end
+	table.sort(found, function(a: any, b: any)
+		return a.y < b.y
+	end)
+	local words = {}
+	for i, item in found do
+		words[i] = item.text
+	end
+	return words
+end
+
+function ask.lobby()
+	return Lobby.view
+end
+
 function ask.captions()
 	local gui = player.PlayerGui:FindFirstChild("KitCaptions")
 	local lines = gui and gui:FindFirstChild("Lines")
@@ -218,4 +255,8 @@ if isBot then -- nobody is there to answer the first questions
 	Settings.set("WarningSeen", true)
 end
 Kit.ready()
-Story.readyAsync()
+if Place.role == "Lobby" then
+	Lobby.readyAsync()
+else
+	Story.readyAsync()
+end

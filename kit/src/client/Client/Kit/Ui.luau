@@ -82,7 +82,7 @@ end
 function Ui.key(action: InputAction, size: number, parent: Instance): Frame
 	local frame = Ui.new("Frame", { Name = "Key", Size = UDim2.fromOffset(size, size), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = Theme.color.textMain }, parent)
 	Ui.corner(frame, math.round(size / 4))
-	local image = Ui.new("ImageLabel", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(size - 4, size - 4), ScaleType = Enum.ScaleType.Fit }, frame)
+	local image = Ui.new("ImageLabel", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(size - 4, size - 4), ScaleType = Enum.ScaleType.Fit, ImageColor3 = Theme.color.panel }, frame) -- the pictures of Roblox are white
 	local words = Ui.new("TextLabel", { AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(size, size), TextSize = math.round(size * 0.55), FontFace = Theme.font.title, TextColor3 = Theme.color.panel }, frame)
 	Ui.pad(words, 6, 0)
 	local function show()

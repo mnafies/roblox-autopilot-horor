@@ -25,15 +25,16 @@ Plugin ini berdiri sendiri. Isinya disalin sekali dari `roblox-autopilot` 0.6.1 
 - **H12** Modul horor di kit (versi 1.3.0) dan ruang uji `kit/uji/horor`.
 - **Ruang uji** jalan di Studio sendirian, berdua, dan bertiga dengan pemain tiruan. Buktinya di `kit/SPEK.md` bagian "Modul horor (1.3.0)".
 - **Gerakan R15 dari Blender** terbukti sama di Studio sampai 0,0005 stud. Caranya di `roblox-asset-pipeline`.
+- **H13** Lobby untuk kelompok 1-4 orang, pindah ke server cerita, kembali setelah putus, dan layar akhir bab (kit 1.4.0). Dicoba dengan dua dan tiga pemain tiruan, di HP kecil, PC, dan Xbox tiruan. Panduannya `kit/LOBBY.md`, buktinya `kit/SPEK.md` bagian 8.
 - **Uji percakapan**: 12 dari 12 lulus, dan tidak ada folder game lain yang dibuka. Hasilnya di `docs/uji-percakapan.md`.
 
 ## Sedang dikerjakan
 
-Tahap 5: modul lobby dan room untuk satu kelompok 1-4 orang.
+Tahap 5: README, CHANGELOG, dan POLA-GENRE.
 
 ## Berikutnya
 
-1. Tahap 5: lobby 1-4 orang, README, CHANGELOG, POLA-GENRE.
+1. Periksa daftar "Selesai jika" di prompt.
 2. Persiapan tahap 4.
 
 ## Menunggu owner
@@ -46,6 +47,7 @@ Belum ada.
 - Dashboard di browser pada alamat barunya, dan berjalan bersamaan dengan dashboard `roblox-autopilot`.
 - Bagian kit yang disalin: data, pembelian, koin, HUD, dan anti-cheat sudah diulang dari repo ini. Owner Panel, kartu hadiah, dan dua pemain belum.
 - Mengunggah gerakan R15 ke Roblox, karena butuh akun owner.
+- **Lobby di server Roblox asli:** pindah ke server cerita dan kembali, undangan, party, dua server lobby, "Rejoin", dan pembaruan saat orang bermain. Di Studio, pindah server dan daftar teman dimainkan oleh ruang uji. Butuh dua place yang diunggah dan akun kedua.
 - Modul horor dengan empat pemain sekaligus, di server Roblox asli, dan di HP asli. Empat jendela pemain membuat memori komputer ini habis, jadi dihentikan di tiga.
 
 ## Keputusan
@@ -65,4 +67,5 @@ Diambil sendiri saat owner tidak ada. Semuanya mudah dibatalkan.
 | Rumah sakit jiwa sebagai hiasan seram ikut dilarang | Lanjutan dari larangan gangguan mental sebagai sumber kengerian |
 | Angka awal di skill `horor` (tanda bahaya 2,5 detik, tenggang 10 detik, ulang paling lama 3 menit, dan lainnya) | Dugaan yang ditandai "titik awal", diganti hasil uji tiap game |
 | Mode Cerita menyala untuk satu kelompok kalau satu orang memintanya | Yang paling membutuhkan tidak perlu berdebat. Semua melihat tandanya sebelum mulai |
+| "Find Group" tanpa hasil membuka kelompoknya sendiri, dan layarnya mengatakan itu | Kalau tidak, dua orang yang sama-sama mencari tidak pernah bertemu |
 | Pemain yang masih membaca layar pertama belum bisa dilihat atau dikejar monster | Tanpa ini, orang baru bisa tertangkap sebelum sempat bergerak |

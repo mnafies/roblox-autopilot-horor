@@ -9,9 +9,9 @@ local StarterGui = game:GetService("StarterGui")
 local TweenService = game:GetService("TweenService")
 
 local Audio = require("./Audio")
-local Config = require(ReplicatedStorage.Shared.GameConfig)
 local Controls = require("./Controls")
 local Data = require("./Data")
+local Place = require(ReplicatedStorage.Shared.Kit.Place)
 local Settings = require("./Settings")
 local TouchPlaces = require(ReplicatedStorage.Shared.Kit.TouchPlaces)
 local Ui = require("./Ui")
@@ -279,7 +279,7 @@ local hurt = false
 
 local keys = group("Keys", Vector2.new(1, 1), UDim2.new(1, -12, 1, -12), true)
 local keyRows: { [string]: { frame: Frame, label: TextLabel } } = {}
-for i, def in Config.actions do
+for i, def in Place.actions do
 	local frame = pill(def.name, keys, 38)
 	frame.LayoutOrder = i
 	Ui.key(Controls.action(def.name), 28, frame).LayoutOrder = 1
@@ -290,7 +290,7 @@ end
 local touch = Ui.new("Frame", { Name = "Touch", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, gui)
 Hud.touchButtons = {} :: { [string]: TextButton }
 Hud.touchLayer = touch
-for _, def in Config.actions do
+for _, def in Place.actions do
 	if def.touch then
 		local button = Ui.new("TextButton", { Name = def.name, AutoButtonColor = true, BackgroundColor3 = color.panel, AnchorPoint = Vector2.new(0.5, 0.5) }, touch)
 		Ui.new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, button)
@@ -312,7 +312,7 @@ function Hud.placeTouchButtons()
 	local small = math.min(area.X, area.Y) <= 500
 	local hudScale, own = Settings.get("HudScale"), Settings.get("Touch")
 	local names: { string }, sizes: { number } = {}, {}
-	for _, def in Config.actions do
+	for _, def in Place.actions do
 		if Hud.touchButtons[def.name] then
 			table.insert(names, def.name)
 			table.insert(sizes, math.max(48, (if small then 58 else 72) * hudScale * (if def.main then 1.25 else 1)))
@@ -384,7 +384,7 @@ function apply()
 			row.fill.Size = UDim2.fromScale(math.clamp(mission.now / mission.goal, 0, 1), 1)
 		end
 	end
-	for _, def in Config.actions do
+	for _, def in Place.actions do
 		local row = keyRows[def.name]
 		-- Normal shows the keys of this game's own actions. The ones for menus are in Controls, and in Detailed.
 		local mainKey = def.name ~= "Settings" and def.name ~= "Photo" and def.name ~= "Gestures"
