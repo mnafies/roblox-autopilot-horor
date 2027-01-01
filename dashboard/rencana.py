@@ -1,9 +1,15 @@
-"""Read-only dispatch plan derived from the dashboard's canonical backlog."""
+"""Production plan derived from BACKLOG. --recover releases a local dispatch claim."""
 import argparse
+import contextlib
 import graphlib
 import json
 import re
+import sqlite3
+import sys
+from pathlib import Path
 
+import production
+import usage
 from baca import Proyek
 
 
@@ -24,6 +30,9 @@ def plan(rows, stage):
             if not re.fullmatch(r"[\w /.-]+", path) or any(
                     p in ("", ".", "..") or p.endswith((" ", ".")) for p in path.split("/")):
                 raise ValueError(f"{key}: akses tidak sah")
+        if any(p == "studio" or p == "src" or p.startswith("src/") or
+               p.endswith(("cerita.csv", "theme.json", "pasang.py")) for p in locks[key]):
+            locks[key].append("script-sync")
         if row["kolom"] == "selesai":
             if not row["berkas"] or not all(f["ukuran"] for f in row["berkas"]):
                 raise ValueError(f"{key}: bukti lokal tidak ada")
@@ -72,15 +81,53 @@ def plan(rows, stage):
     return {"lanjut": active, "baru": batch[len(active):], "tunda": waiting, "selesai": len(done)}
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder")
-    parser.add_argument("stage", type=int, choices=range(1, 6))
-    args = parser.parse_args()
-    rows = Proyek(dict(id="local", nama="game", folder=args.folder)).tugas()
+def calculate(root, stage, db):
+    project = Proyek(dict(id="local", nama="game", folder=root))
+    rows = project.tugas(history=False)
     if not rows:
-        parser.error("BACKLOG.md kosong atau tidak terbaca")
+        raise ValueError("BACKLOG.md kosong atau tidak terbaca")
+    config = usage.policy(root)
+    return production.schedule(project, rows, plan(rows, stage), db, config,
+                               usage.summary(db, config), production.available_mb())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", nargs="?", default=".")
+    parser.add_argument("stage", type=int, nargs="?", choices=range(1, 6))
+    parser.add_argument("--brief", action="store_true", help="summarize deferred work")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--kit", choices=[*production.PROFILES, "full"])
+    mode.add_argument("--usage", action="store_true")
+    mode.add_argument("--recover", metavar="TASK")
+    args = parser.parse_args()
+    if args.kit:
+        sys.stdout.reconfigure(encoding="utf8")
+        sys.stdout.write(production.context(args.kit))
+        return
+    root = Path(args.folder).resolve()
+    with contextlib.ExitStack() as stack:
+        db = stack.enter_context(contextlib.closing(usage.connect(root))) if usage.database(root).exists() else None
+        if args.usage:
+            data = usage.summary(db, usage.policy(root))
+        elif args.recover:
+            if not db or not re.fullmatch(r"[A-Z]{1,2}\d{1,4}", args.recover):
+                parser.error("no claim")
+            with db:
+                count = db.execute("DELETE FROM claims WHERE task=?", (args.recover,)).rowcount
+            data = {"released": count}
+        elif args.stage:
+            data = calculate(root, args.stage, db)
+            if args.brief:
+                data["deferred"] = len(data["tunda"])
+                data["tunda"] = dict(list(data["tunda"].items())[:5])
+        else:
+            parser.error("stage required")
+        print(json.dumps(data, indent=2))
+
+
+if __name__ == "__main__":
     try:
-        print(json.dumps(plan(rows, args.stage), indent=2))
-    except ValueError as exc:
-        parser.error(str(exc))
+        main()
+    except (ValueError, OSError, sqlite3.Error) as exc:
+        sys.exit(str(exc))

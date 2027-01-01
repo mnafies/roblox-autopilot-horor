@@ -5,6 +5,7 @@ Susunannya tetap, karena dibaca dashboard. Tugas dipindah antarbagian, bukan dis
 ```text
 - [ ] T01: Nama tugas
   - Tahap: 1 Prototipe
+  - Profil: hud
   - Setelah: -
   - Akses: src/client/Client/Menu.luau, studio
   - Pemilik: roblox-pembuat

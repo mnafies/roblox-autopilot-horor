@@ -1,5 +1,5 @@
 {
-  "description": "Mencatat kejadian terakhir untuk dashboard, tanpa isi pesan. Hanya untuk proyek yang terdaftar.",
+  "description": "Mencatat aktivitas dan penghitung lokal untuk dashboard. Mengatur panggilan Agent produksi bertanda tanpa menyimpan isi pesan.",
   "hooks": {
     "SessionStart": [
       {
@@ -43,6 +43,19 @@
             ],
             "timeout": 10,
             "async": true
+          }
+        ]
+      },
+      {
+        "matcher": "^Agent$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/dispatch.py"
+            ],
+            "timeout": 10
           }
         ]
       }
@@ -94,6 +107,21 @@
       }
     ],
     "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/catat.py"
+            ],
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
       {
         "hooks": [
           {
