@@ -242,6 +242,12 @@ class Proyek:
 
     # ---------- STATUS.md dan aktivitas ----------
 
+    @staticmethod
+    def isian_pasti(isian, nama):
+        """Isi satu baris kepala STATUS.md. None kalau barisnya tidak ada, "" kalau belum diisi."""
+        v = isian.get(nama)
+        return None if v is None else "" if v.lower() == "belum" else polos(v)
+
     def status(self):
         teks = self.teks(f"{STUDIO}/STATUS.md")
         b = bagian(teks)
@@ -280,6 +286,7 @@ class Proyek:
         return {
             "judul": polos(judul) or self.nama, "tahap": tahap or "tidak diketahui", "tahap_ke": ke,
             "langkah": isian.get("langkah terakhir", ""),
+            "rating": self.isian_pasti(isian, "rating"), "bab": self.isian_pasti(isian, "bab"), "uji_seram": self.isian_pasti(isian, "uji seram"),
             "persetujuan": [{"nama": n, "nilai": v or "belum", "sudah": bool(v) and not v.lower().startswith("belum")}
                             for k, n in (("persetujuan 1", "Arah game"), ("persetujuan 2", "Rancangan menyeluruh"), ("persetujuan 3", "Game jadi"))
                             for v in [next((v for a, v in isian.items() if a.startswith(k)), "")]] if ke is not None else [],
@@ -391,6 +398,7 @@ class Proyek:
             return dasar | {"judul": self.nama, "hilang": True}
         s = self.status()
         return dasar | {"judul": s["judul"], "tahap": s["tahap"], "tahap_ke": s["tahap_ke"], "menunggu": s["menunggu"],
+                        "rating": s["rating"], "bab": s["bab"], "uji_seram": s["uji_seram"],
                         "progres": self.progres(self.tugas()), "aktivitas": self.aktivitas(), "ikon": self.ikon()}
 
     def ringkasan(self):
@@ -414,7 +422,7 @@ class Proyek:
             kelompok[nama] = {"arti": arti, "halaman": [x for x in f if x["macam"] == "halaman"],
                               "media": [x for x in f if x["macam"] in ("gambar", "audio", "video", "model")]}
         lain = [self.berkas(r, st) for r, st in self.daftar(STUDIO)
-                if macam(r) == "halaman" and not r.startswith((f"{STUDIO}/pilihan/", f"{STUDIO}/rancangan/"))]
+                if macam(r) == "halaman" and not r.startswith((f"{STUDIO}/pilihan/", f"{STUDIO}/rancangan/", f"{STUDIO}/uji-seram/"))]
         return {"kelompok": kelompok, "lain": lain, "persetujuan": s["persetujuan"], "menunggu": s["menunggu"],
                 "blueprint": self.teks(f"{STUDIO}/BLUEPRINT.md")}
 
@@ -538,9 +546,9 @@ class Proyek:
             m = re.search(r"Skor Ketagihan *: *([\d-]+) */ *100 *Tingkat: *([^\n]+)", t)
             if macam(r) == "dokumen":
                 k = re.search(r"^Keputusan *: *(.+)$", t, re.M)
-                a = re.search(r"^Aman untuk anak: *(.+)$", t, re.M)
+                a = re.search(r"^Batas belanja dan isi: *(.+)$", t, re.M)
                 audit.append({"berkas": self.berkas(r, st), "skor": m[1] if m else "", "tingkat": m[2].strip() if m else "",
-                              "keputusan": k[1].strip() if k else "", "anak": a[1].strip() if a else ""})
+                              "keputusan": k[1].strip() if k else "", "batas": a[1].strip() if a else ""})
         lama = []
         if not laporan:
             for f in ("STATUS.md", "BACKLOG.md"):
@@ -548,7 +556,24 @@ class Proyek:
                          if re.search(r"\bQA\b|cheat|curang", x["teks"])][:12]
         s = self.status()
         return {"laporan": sorted(laporan, key=lambda x: x["berkas"]["diubah"], reverse=True), "audit": audit[::-1],
-                "performa": s["performa"], "belum_diuji": s["belum_diuji"], "lama": lama}
+                "performa": s["performa"], "belum_diuji": s["belum_diuji"], "lama": lama,
+                "uji_seram": {"keadaan": s["uji_seram"], "putaran": self.putaran_seram()}}
+
+    def putaran_seram(self):
+        """Tiap putaran uji seram, yang terbaru dulu. Hasilnya hanya dari hitungan gerbang.py di PLAYTEST.md, tidak dihitung ulang di sini."""
+        hitungan = {int(m[1]): {"putusan": m[2], "isi": i} for j, i in bagian(self.teks(f"{STUDIO}/PLAYTEST.md")).items()
+                    if (m := re.match(r"Uji seram putaran (\d+): *(.+)", j))}
+        putaran = {}
+        for r, st in self.daftar(f"{STUDIO}/uji-seram"):
+            if m := re.fullmatch(rf"{STUDIO}/uji-seram/putaran-(\d+)/(HASIL\.md|lembar\.html)", r):
+                putaran.setdefault(int(m[1]), {})["jawaban" if m[2] == "HASIL.md" else "lembar"] = self.berkas(r, st)
+        hasil = []
+        for n, f in sorted(putaran.items(), reverse=True):
+            h = hitungan.get(n)
+            versi = re.search(r"^- Versi: (.+)$", self.teks(f["jawaban"]["jalur"]) if "jawaban" in f else "", re.M)
+            hasil.append({"nomor": n, "versi": versi[1].strip() if versi else "", "putusan": h["putusan"] if h else "",
+                          "isi": re.sub(r"<!--.*?-->", "", h["isi"], flags=re.S).strip() if h else "", "jawaban": f.get("jawaban"), "lembar": f.get("lembar")})
+        return hasil
 
     def peluncuran(self):
         f = [self.berkas(r, st) for r, st in self.daftar("peluncuran")]

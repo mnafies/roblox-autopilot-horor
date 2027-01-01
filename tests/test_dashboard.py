@@ -186,6 +186,31 @@ class DiServer(Dasar):
         for x in ("", "  \n", "x" * 5001):
             self.assertEqual(self.tulis(f"/api/{self.id}/catatan", {"teks": x}).status, 409)
 
+    def test_rating_bab_dan_uji_seram(self):
+        def ambil(h):
+            return json.loads(self.minta(f"/api/{h}").isi)["data"]
+        s, studio = ambil(f"{self.id}/ringkasan")["status"], self.game / "docs/studio"
+        self.assertEqual((s["rating"], s["bab"], s["uji_seram"]), ("", "", ""))  # barisnya ada, belum diisi
+        lama = ambil(f"{self.id_lama}/ringkasan")["status"]
+        self.assertEqual((lama["rating"], lama["bab"], lama["uji_seram"]), (None, None, None))
+        self.assertEqual(ambil(f"{self.id}/kualitas")["uji_seram"], {"keadaan": "", "putaran": []})
+        status, catatan = (studio / "STATUS.md").read_text(encoding="utf-8"), (studio / "PLAYTEST.md").read_bytes()
+        self.addCleanup(lambda: ((studio / "STATUS.md").write_text(status, encoding="utf-8"), (studio / "PLAYTEST.md").write_bytes(catatan)))
+        (studio / "STATUS.md").write_text(status.replace("- Rating: belum", "- Rating: Moderate 16+, disetujui 2027-01-01"), encoding="utf-8")
+        sys.path.insert(0, str(AKAR / "tests"))
+        self.addCleanup(sys.path.remove, str(AKAR / "tests"))
+        proyek_uji = importlib.import_module("proyek_uji")
+        proyek_uji.uji_seram(self.game, 1, *(f"{h} | {m} | ya | 7 | 6 | 1 | ya | tidak | ya" for h, m in zip("ABCDE", ("sendiri", "sendiri", "sendiri", "K1", "K1"))))
+        proyek_uji.uji_seram(self.game, 2)
+        d = ambil(f"{self.id}/kualitas")["uji_seram"]
+        self.assertEqual(d["keadaan"], "menunggu penguji, putaran 2, 0 penguji")
+        dua, satu = d["putaran"]
+        self.assertEqual((satu["nomor"], satu["versi"], satu["putusan"]), (1, "abc1231", "LULUS"))
+        self.assertIn("5 dari 5", satu["isi"])
+        self.assertNotIn("<!--", satu["isi"])
+        self.assertEqual((dua["putusan"], dua["isi"], dua["lembar"]["macam"]), ("", "", "halaman"))
+        self.assertEqual(json.loads(self.minta("/api/proyek").isi)["proyek"][0]["rating"], "Moderate 16+, disetujui 2027-01-01")
+
     def test_centang_hanya_mengubah_satu_tanda(self):
         p = self.game / "peluncuran/PASANG.md"
         awal = p.read_bytes()

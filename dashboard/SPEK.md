@@ -23,14 +23,14 @@ Tesnya `tests/test_dashboard.py`, dan `tests/peramban.cjs` untuk browser sungguh
 
 | Halaman | Isi |
 | --- | --- |
-| Semua game | Kartu tiap proyek: ikon, tahap, progres, dan yang menunggu owner. Klik untuk masuk |
-| Ringkasan | **Yang ditunggu dari owner** di paling atas, lalu tahap sekarang, tugas yang sedang dikerjakan, hasil terbaru, hambatan, dan waktu aktivitas terakhir |
+| Semua game | Kartu tiap proyek: ikon, tahap, rating, bab, keadaan uji seram, progres, dan yang menunggu owner. Klik untuk masuk |
+| Ringkasan | **Yang ditunggu dari owner** di paling atas, lalu tahap sekarang beserta rating, bab, dan uji seram, tugas yang sedang dikerjakan, hasil terbaru, hambatan, dan waktu aktivitas terakhir |
 | Progres | Papan tugas: menunggu, dikerjakan, selesai, terhambat. Tiap tugas menampilkan bukti dan commit-nya. Ada garis waktu tahap |
 | Pilihan dan rancangan | Halaman pilihan A-E dan galeri yang disetujui, dengan UI yang bisa diklik |
 | Dokumen | Semua dokumen `docs/studio/` yang nyaman dibaca, dengan daftar isi, pencarian, dan lokasi berkasnya |
 | Aset | Galeri gambar, ikon, efek, animasi, musik, suara, dan model 3D yang bisa diputar. Bisa disaring menurut jenis, status, dan alat pembuatnya |
 | Hasil | Tangkapan layar dan klip game per tahap, dengan perbandingan rancangan dan hasil jadi berdampingan |
-| Kualitas | Temuan QA menurut beratnya, uji cheat, FPS dan memori per tahap, serta skor audit |
+| Kualitas | Tiap putaran uji seram: putusan, lembar untuk dicetak, dan jawabannya. Lalu temuan QA menurut beratnya, uji cheat, FPS dan memori per tahap, serta skor audit dan batas belanja |
 | Peluncuran | Bahan marketing, tombol salin teks, dan daftar centang PASANG.md |
 | Setelah rilis | Data pemain terakhir yang tersimpan, usulan update, dan rencana isi |
 | Riwayat | Keputusan, perubahan, commit, dan daftar cadangan, dalam bahasa yang mudah dimengerti |
@@ -47,6 +47,7 @@ Tesnya `tests/test_dashboard.py`, dan `tests/peramban.cjs` untuk browser sungguh
 
 - **Berkas proyek adalah satu-satunya sumber.** Dashboard membaca STATUS.md, BACKLOG.md, dokumen lain, `art-source/`, `peluncuran/`, dan Git secara langsung. Agent tidak menulis laporan kedua untuk dashboard. Templat dokumen memakai susunan tetap supaya bisa dibaca, dan berkas yang tidak terbaca ditampilkan apa adanya dengan peringatan, bukan disembunyikan.
 - **Memantau tidak memakai token.** Halaman memperbarui diri saat berkas berubah. Hook plugin mencatat aktivitas terakhir dan saat agent menunggu owner, ke berkas yang tidak masuk Git.
+- **Uji seram hanya dibaca.** Putusannya diambil dari hitungan `gerbang.py` di PLAYTEST.md. Dashboard tidak menghitung sendiri, dan tidak punya tombol untuk meluluskan.
 - **Jujur:** tampilkan "aktivitas terakhir 5 menit lalu", bukan menebak bahwa agent masih bekerja. Persentase dihitung dari tugas selesai yang punya bukti. Yang belum diuji diberi tanda jelas.
 - Halaman pilihan di langkah B, tingkat rombak, dan galeri langkah C dibuka lewat dashboard, tetapi berkasnya tetap bisa dibuka sendiri.
 - Daftar proyek disimpan di folder pengguna, di luar plugin. `ide` dan `rombak` mendaftarkan proyek baru. Game lama yang punya `docs/studio/` bisa ditampilkan dalam mode baca saja.

@@ -6,6 +6,7 @@ import json
 import math
 import pathlib
 import random
+import re
 import struct
 import subprocess
 import sys
@@ -104,6 +105,7 @@ def isi(f):
     langit, senja = ((120, 190, 235), (225, 240, 250)), ((70, 60, 120), (250, 170, 120))
     warna = [(240, 120, 70), (60, 150, 160), (250, 205, 90), (90, 170, 110)]
     ganti(d / "STATUS.md", ("- Tahap: A", "- Tahap: 2 Contoh jadi"), ("- Langkah terakhir: folder game disiapkan", "- Langkah terakhir: T04, layar toko"),
+          ("- Rating: belum", "- Rating: Moderate 16+, disetujui 2026-12-19"), ("- Bab: belum", "- Bab: 0/5, sedang 1 Kebun yang diam"),
           ("(arah): belum", "(arah): 2026-12-20, pilihan B dengan UI dari A"), ("(rancangan): belum", "(rancangan): 2026-12-22"),
           ("- DEV: belum. LIVE: belum", "- DEV: 1234567890, 987654321. LIVE: belum"), ("- Pemilik di Roblox: belum", "- Pemilik di Roblox: grup"),
           ("- Jawab pertanyaan pertama tentang ide game.\n  - Jawab: `/roblox-autopilot-horor:ide`",
@@ -117,7 +119,7 @@ def isi(f):
           ("Belum ada yang dibuat, jadi belum ada yang diuji.", "- HP asli\n- Dua pemain bersamaan"))
     ganti(d / "BACKLOG.md", ("Paling banyak satu.\n", "- [ ] T05: Suara tiap area\n  - Tahap: 2 Contoh jadi\n  - Selesai jika: suara berganti halus saat pindah area\n"),
           ("diberi awalan `nanti:` di nama tugasnya.\n", "diberi awalan `nanti:` di nama tugasnya.\n\n- [ ] T06: Tutorial 30 detik pertama\n  - Tahap: 2 Contoh jadi\n  - Selesai jika: pemain baru memetik buah pertama tanpa bertanya\n- [ ] T08: nanti: Musim hujan\n  - Selesai jika: hujan menyiram kebun sendiri\n"),
-          ("dan apa yang sudah dicoba.\n", "dan apa yang sudah dicoba.\n\n- [ ] T07: Gesture menyiram\n  - Tahap: 2 Contoh jadi\n  - Selesai jika: tangan R6 mengayun dan air keluar tepat waktu\n  - Hambatan: izin unggah animasi belum menyala\n"),
+          ("dan apa yang sudah dicoba.\n", "dan apa yang sudah dicoba.\n\n- [ ] T07: Gesture menyiram\n  - Tahap: 2 Contoh jadi\n  - Selesai jika: tangan R15 mengayun dan air keluar tepat waktu\n  - Hambatan: izin unggah animasi belum menyala\n"),
           ("Yang tidak punya Bukti belum dihitung selesai.\n", "Yang tidak punya Bukti belum dihitung selesai.\n\n- [x] T04: Layar toko\n  - Tahap: 2 Contoh jadi\n  - Selesai jika: semua barang terbaca di HP kecil\n  - Bukti: `bukti/T04/R02-toko.png`, semua barang terbaca\n  - Belum diuji: HP asli\n- [x] T03: Simpan data pemain\n  - Tahap: 1 Prototipe\n  - Selesai jika: kebun masih ada setelah keluar dan masuk lagi\n- [x] T02: Kebun bisa ditanami\n  - Tahap: 1 Prototipe\n  - Selesai jika: satu putaran tanam sampai jual selesai\n  - Bukti: `bukti/T02/R01-lari.png`, satu putaran 48 detik\n- [x] T01: Aktifkan Script Sync\n  - Tahap: persiapan\n  - Bukti: berkas uji lewat dua arah\n"))
     ganti(d / "KEPUTUSAN.md", ("- **Diputuskan oleh:** owner, atau usulan director.\n```\n", "- **Diputuskan oleh:** owner, atau usulan director.\n```\n\n## 2026-12-27: Air tidak pernah habis\n\n- **Keputusan:** kaleng siram tidak perlu diisi ulang.\n- **Alasan:** pemain baru berhenti saat airnya habis.\n- **Diputuskan oleh:** usulan director.\n\n## 2026-12-20: Pilihan B dengan UI dari A\n\n- **Keputusan:** kebun di atas awan, dengan tombol besar dari pilihan A.\n- **Diputuskan oleh:** owner.\n"))
     ganti(s / "ASSETS.md", ("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n", "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n"
@@ -177,9 +179,26 @@ Belum diuji: HP asli
 """, encoding="utf-8", newline="\n")
     (d / "bukti/tahap-1").mkdir()
     (d / "bukti/tahap-1/uji-cheat.md").write_text("# Uji cheat tahap 1\n\nHasil: LULUS\nPutaran: 1\n\nTemuan:\n\nDiuji: nilai palsu, remote berulang\nBelum diuji: teleport\n", encoding="utf-8", newline="\n")
-    (d / "audit/2026-12-27-ketagihan.md").write_text("# Audit ketagihan: Kebun Awan, 2026-12-27\n\n```text\nSkor Ketagihan : 52-81 / 100   Tingkat: Ada potensi\nSkor Desain    : 52-81   Plafon: tidak ada\nSkor Data      : belum ada\nKeputusan      : BELUM\n```\nAman untuk anak: HIJAU\n", encoding="utf-8", newline="\n")
+    (d / "audit/2026-12-27-ketagihan.md").write_text("# Audit ketagihan: Kebun Awan, 2026-12-27\n\n```text\nSkor Ketagihan : 52-81 / 100   Tingkat: Ada potensi\nSkor Desain    : 52-81   Plafon: tidak ada\nSkor Data      : belum ada\nKeputusan      : BELUM\n```\nBatas belanja dan isi: HIJAU\n", encoding="utf-8", newline="\n")
+    uji_seram(f, 1, "A | sendiri | ya | 3 | 6 | 1 | ya | tidak | ya", "B | sendiri | ya | 6 | 5 | 2 | ya | tidak | ya", "C | K1 | ya | 2 | 8 | 1 | tidak | bingung | tidak",
+              "D | K1 | ya | 4 | 8 | 0 | ya | tidak | ya", "E | sendiri | ya | 7 | 6 | 2 | tidak | kesal | tidak")
+    uji_seram(f, 2)
     ganti(f / "peluncuran/TEKS.md", ("## Nama\n\n```text\nbelum", "## Nama\n\n```text\nCloud Garden"), ("## Deskripsi\n\n```text\nbelum", "## Deskripsi\n\n```text\nGrow a garden on the clouds! Plant, water, and sell with friends."))
     ganti(d / "RILIS.md", ("## Usulan update\n\nBelum ada.", "## Usulan update\n\n- Pasar mingguan, karena pemain paling lama berada di toko."))
+
+
+def uji_seram(f, putaran, *jawaban):
+    """Lewat skrip yang sama dengan game sungguhan, supaya dashboard dicoba dengan bentuk berkas yang benar."""
+    def gerbang(*a):
+        subprocess.run([sys.executable, str(AKAR / "skills/horor/scripts/gerbang.py"), a[0], str(f), *a[1:]], check=True, capture_output=True)
+    gerbang("siapkan", "--versi", f"abc123{putaran}", "--puncak", "Lampu kebun padam (menit 7)")
+    if jawaban:
+        h = f / f"docs/studio/uji-seram/putaran-{putaran}/HASIL.md"
+        t = h.read_text(encoding="utf-8")
+        for j in jawaban:
+            t = re.sub(rf"^\| {j[0]} \|.*$", f"| {j} |", t, flags=re.M)
+        h.write_text(t, encoding="utf-8", newline="\n")
+        gerbang("hitung")
 
 
 def main():

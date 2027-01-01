@@ -304,6 +304,17 @@ function aktivitas(a) {
   return semua.length ? h("p.redup", {}, "Aktivitas terakhir ", waktu(semua[0].waktu), `: ${semua[0].teks}`) : h("p.redup", {}, "Belum ada aktivitas yang tercatat");
 }
 
+const warnaSeram = (t) => (/^lulus/i.test(t) ? "beres" : /^belum lulus/i.test(t) ? "bahaya" : /^menunggu/i.test(t) ? "waspada" : "");
+/** Rating, bab, dan uji seram dari STATUS.md. Game yang STATUS.md-nya tidak punya baris itu tidak menampilkan apa-apa. */
+function ciri(s) {
+  const ada = [
+    s.rating !== null && cap(s.rating ? s.rating.split(",")[0] : "Rating belum dipilih"),
+    s.bab && cap(/^bab/i.test(s.bab) ? s.bab : `Bab ${s.bab}`),
+    s.uji_seram !== null && cap(s.uji_seram ? `Uji seram: ${s.uji_seram}` : "Uji seram belum dimulai", warnaSeram(s.uji_seram)),
+  ].filter(Boolean);
+  return ada.length > 0 && h(".deret", {}, ada);
+}
+
 function halamanSemua({ proyek: semua, tahap }) {
   return [
     kepala("Semua game", semua.length ? `${semua.length} proyek terdaftar di komputer ini.` : ""),
@@ -311,7 +322,7 @@ function halamanSemua({ proyek: semua, tahap }) {
       ? h(".game", {}, h("h2", {}, p.judul), h("p", {}, "Folder proyeknya tidak ditemukan. Mungkin dipindah atau diganti nama."), h("code", {}, p.folder))
       : h("a.game", { href: `#/${p.id}/ringkasan` },
         h(".atas", {}, p.ikon ? h("img.ikon", { src: `/berkas/${p.id}/${jalurUrl(p.ikon.jalur)}?v=${p.ikon.versi}`, alt: "" }) : h(".ikon", { "aria-hidden": "true" }, p.judul[0]),
-          h("div", {}, h("h2", {}, p.judul), h("p.redup", {}, `Tahap: ${namaTahap(p.tahap)}`, p.baca_saja && ", baca saja"))),
+          h("div", {}, h("h2", {}, p.judul), h("p.redup", {}, `Tahap: ${namaTahap(p.tahap)}`, p.baca_saja && ", baca saja"), ciri(p))),
         p.tahap_ke !== null && tangga(tahap, p.tahap_ke, {}, true),
         p.menunggu.length > 0 && h("p.tunggu", {}, p.menunggu.length === 1 ? "1 hal menunggu kamu" : `${p.menunggu.length} hal menunggu kamu`),
         batang(p.progres), h(".kecil", {}, aktivitas(p.aktivitas)))))
@@ -332,7 +343,7 @@ function halamanRingkasan(d) {
       x.sejak && h("p.kecil", {}, "Menunggu sejak ", waktu(x.sejak)),
       x.jawab && h("button", { type: "button", onclick: () => salin(x.jawab, "Tersalin. Tempel di Claude Code.") }, `Salin jawaban: ${x.jawab}`)))))
       : h("section", {}, h("h2", {}, "Tidak ada yang menunggu kamu"), s.perintah && h("p.redup", {}, "Kalau agent sedang berhenti, lanjutkan dengan perintah berikut di Claude Code.")),
-    h("section", {}, h("h2", {}, `Tahap sekarang: ${namaTahap(s.tahap)}`), s.langkah && h("p", {}, "Langkah terakhir: ", baris(s.langkah)),
+    h("section", {}, h("h2", {}, `Tahap sekarang: ${namaTahap(s.tahap)}`), ciri(s), s.langkah && h("p", {}, "Langkah terakhir: ", baris(s.langkah)),
       s.tahap_ke !== null && tangga(TAHAP, s.tahap_ke, tanggalTahap(s.riwayat_tahap)),
       batang(d.progres), s.perintah && h(".deret", {}, perintah(s.perintah, "Salin perintah berikutnya "))),
     h(".dua", {},
@@ -468,6 +479,19 @@ function halamanHasil(d) {
   ];
 }
 
+/** Yang menilai seram adalah orang. Di sini hanya jawaban mereka, yang dihitung di PLAYTEST.md. */
+function bagianSeram({ keadaan, putaran }) {
+  return bagian("Uji seram",
+    h("p", {}, cap(keadaan || "belum dimulai", warnaSeram(keadaan ?? "")), " Yang menilai hanya orang yang belum pernah melihat gamenya, bukan agent."),
+    putaran.length ? putaran.map((p, i) => h("details.lipat", { "data-kunci": `seram${p.nomor}`, open: i === 0 },
+      h("summary", {}, `Putaran ${p.nomor} `, cap(p.putusan || "menunggu jawaban", p.putusan ? warnaSeram(p.putusan) : "waspada")),
+      h("div", {}, p.versi && h("p.redup.kecil", {}, "Versi yang diuji: ", p.versi),
+        p.isi ? md(p.isi) : sunyi("Belum ada jawaban yang dihitung. Cetak lembarnya, lalu kirim jawaban pengujinya ke Claude Code."),
+        h(".deret", {}, p.lembar && h("button", { type: "button", onclick: () => tampilkan(p.lembar, { judul: `Lembar uji seram putaran ${p.nomor}` }) }, "Buka lembar untuk dicetak"),
+          p.jawaban && h("a", { href: rute("dokumen", { berkas: p.jawaban.jalur }) }, "Jawaban penguji")))))
+      : sunyi("Belum ada putaran. Lembarnya dibuat setelah 10 sampai 15 menit pertama jadi dan lulus semua uji agent."));
+}
+
 function halamanKualitas(d) {
   const temuan = (l) => h("ul.temuan", {}, l.map((t) => h(`li${t.terbuka ? "" : ".beres-sudah"}`, {}, cap(t.berat, t.berat === "Berat" && t.terbuka ? "bahaya" : t.berat === "Sedang" && t.terbuka ? "waspada" : ""),
     h("div", {}, h("p", {}, baris(t.teks)), t.rinci && h("p.kecil.redup", { style: { "white-space": "pre-line" } }, t.rinci), h("p.kecil", {}, h("strong", {}, besarAwal(t.status)), ", dari ", h("a", { href: rute("dokumen", { berkas: t.dari }) }, t.dari.split("/").slice(-2).join("/")), " ", tombolCatatan(`temuan QA: ${t.teks.slice(0, 160)}`))))));
@@ -477,12 +501,13 @@ function halamanKualitas(d) {
   const laporan = (l) => h(".deret", {}, cap(l.hasil, /^lulus/i.test(l.hasil) ? "beres" : /^tidak/i.test(l.hasil) ? "bahaya" : "waspada"), h("a", { href: rute("dokumen", { berkas: l.berkas.jalur }) }, l.berkas.jalur.replace("docs/studio/", "")), waktu(l.berkas.diubah), l.belum_diuji && h("span.kecil.redup", {}, "Belum diuji: ", baris(l.belum_diuji)));
   return [
     kepala("Kualitas"),
+    bagianSeram(d.uji_seram),
     d.laporan.length ? bagian("Temuan QA", h("p", {}, buka.length ? `${buka.length} temuan masih terbuka, ${buka.filter((t) => t.berat === "Berat").length} di antaranya Berat.` : "Semua temuan yang tercatat sudah ditangani."), temuan(buka),
       tutup.length > 0 && h("details.lipat", { "data-kunci": "tutup" }, h("summary", {}, `${tutup.length} temuan sudah ditangani`), h("div", {}, temuan(tutup))), h("h3", {}, "Laporan"), d.laporan.map(laporan))
       : bagian("Temuan QA", d.lama.length ? [h("p.peringatan", {}, "Proyek ini belum punya laporan QA dengan susunan templat. Ini kalimat tentang QA dan kecurangan dari dokumennya."), h("ul.tulisan", {}, d.lama.map((x) => h("li", {}, baris(x.teks), h("span.kecil.redup", {}, ` (${x.dari})`))))] : sunyi("Belum ada laporan QA. Buat dengan /roblox-autopilot-horor:uji.")),
     bagian("Uji cheat", cheat.length ? cheat.map(laporan) : sunyi("Belum ada laporan uji cheat tersendiri.")),
     bagian("FPS dan memori per tahap", d.performa?.baris.length ? tabelData(d.performa) : sunyi("Belum ada angka performa yang tercatat di STATUS.md.")),
-    bagian("Skor audit ketagihan", d.audit.length ? d.audit.map((a) => h("div", {}, a.skor && h("p", {}, h("strong", {}, `${a.skor} dari 100`), `, ${a.tingkat}`), a.keputusan && h("p", {}, `Keputusan: ${a.keputusan}`), a.anak && h("p", {}, `Aman untuk anak: ${a.anak}`), h("a", { href: rute("dokumen", { berkas: a.berkas.jalur }) }, a.berkas.nama))) : sunyi("Belum ada audit.")),
+    bagian("Skor audit ketagihan", d.audit.length ? d.audit.map((a) => h("div", {}, a.skor && h("p", {}, h("strong", {}, `${a.skor} dari 100`), `, ${a.tingkat}`), a.keputusan && h("p", {}, `Keputusan: ${a.keputusan}`), a.batas && h("p", {}, `Batas belanja dan isi: ${a.batas}`), h("a", { href: rute("dokumen", { berkas: a.berkas.jalur }) }, a.berkas.nama))) : sunyi("Belum ada audit.")),
     bagian("Belum diuji", d.belum_diuji ? md(d.belum_diuji) : sunyi("Tidak ada catatan.")),
   ];
 }
