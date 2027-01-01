@@ -359,6 +359,8 @@ class Proyek:
                            or nomor and re.search(rf"\b{nomor}\b", c["pesan"])]
                 hasil.append({
                     "nomor": nomor, "nama": nama.strip().rstrip("."), "kolom": "selesai" if x["centang"] else kol, "nanti": nanti,
+                    "setelah": isian.get("setelah", ""), "akses": isian.get("akses", ""),
+                    "pemilik": isian.get("pemilik", ""), "pemeriksa": isian.get("pemeriksa", ""),
                     "kelompok": judul, "tahap": isian.get("tahap", ""), "selesai_jika": isian.get("selesai jika", ""),
                     "bukti": "" if kosong(bukti) else bukti, "berkas": self.bukti(bukti),
                     "belum_diuji": "" if kosong(isian.get("belum diuji", "")) else isian["belum diuji"],

@@ -5,6 +5,10 @@ Susunannya tetap, karena dibaca dashboard. Tugas dipindah antarbagian, bukan dis
 ```text
 - [ ] T01: Nama tugas
   - Tahap: 1 Prototipe
+  - Setelah: -
+  - Akses: src/client/Client/Menu.luau, studio
+  - Pemilik: roblox-pembuat
+  - Pemeriksa: roblox-qa
   - Selesai jika: hasil yang bisa dilihat
   - Bukti: `bukti/T01/foto.jpg`, dan satu kalimat hasilnya
   - Commit: abc1234

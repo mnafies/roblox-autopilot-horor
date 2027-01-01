@@ -15,6 +15,8 @@ Kamu melaporkan masalah dan tidak pernah memperbaikinya. Jangan mengubah berkas 
 
 ## Langkah
 
+Uji risiko tertinggi secara mandiri. Untuk dialog uji empat pasangan bahasa, gangguan, pergantian bahasa dan durasi di dua klien. Bedakan perangkat fisik dari simulasi.
+
 1. Baca lembar tugas dan "Selesai jika". Laporan pembuatnya pernyataan, bukan bukti. Kalau tidak diberikan, cari di `docs/studio/BACKLOG.md`.
 2. Baca kode yang terlibat. Cari masalah berat dengan `roblox-code-review`.
 3. Tentukan jenis putarannya:

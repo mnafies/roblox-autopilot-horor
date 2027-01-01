@@ -12,6 +12,8 @@ Kamu hanya melapor. Jangan memperbaiki, mengubah berkas lewat shell, menjalankan
 
 ## Langkah
 
+Bandingkan hasil dengan visi GDD dan konsekuensi di bab lain. Tandai pengulangan, kontradiksi, perubahan tanpa izin serta bukti yang tidak dapat diulang.
+
 1. Baca lembar tugas, lalu laporan pembuatnya. Laporan itu pernyataan, bukan bukti. Alasan seperti "sengaja disederhanakan" tidak menurunkan berat temuan.
 2. Lihat hasilnya sendiri: `git diff HEAD -- <berkas>` untuk yang berubah, isi berkas untuk yang baru, dan gambarnya untuk UI, model, dan efek. Muat skill yang disebut di lembar tugas, dan `roblox-autopilot-horor:roblox-code-review` kalau ada kode.
 3. **Cocok dengan permintaan?** Periksa tiap butir "Selesai jika" satu per satu. Cari yang kurang, yang ditambahkan tanpa diminta, yang salah dimengerti, dan berkas yang berubah di luar "Boleh mengubah".

@@ -153,7 +153,10 @@ def terbit(s, status, a):
         keluar(2, f"game DEV harus terbuka di tepat satu Studio dan tidak sedang Play. Sekarang ada {len(cocok)}.")
     s.id = cocok[0]["id"]
     pastikan_privat(s, dev[1])
-    if beda := [n for n, k in keadaan(s, a.folder.resolve())[1].items() if k != "sama"]:
+    place, folders = keadaan(s, a.folder.resolve())
+    if place != dev[0]:
+        keluar(2, "PlaceId saat membaca Script Sync berbeda dari DEV. Tidak ada yang dikirim.")
+    if beda := [n for n, k in folders.items() if k != "sama"]:
         keluar(1, f"kode di Studio belum sama dengan src/: {', '.join(beda)}. Jalankan sambungkan.py dulu, supaya yang terkirim bukan versi lama.")
     lama = versi_terbit(s, dev[0])
     print(f"Mengirim versi baru ke DEV. Menunggu mouse dan keyboard diam {a.diam} detik.", flush=True)

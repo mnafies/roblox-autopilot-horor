@@ -365,7 +365,8 @@ const tanggalTahap = (t) => Object.fromEntries((t?.baris ?? []).map((b) => [TAHA
 
 function kartuTugas(t) {
   const isian = [
-    ["Tahap", t.tahap && baris(t.tahap)], ["Selesai jika", t.selesai_jika && baris(t.selesai_jika)], ["Hambatan", t.hambatan && baris(t.hambatan)],
+    ["Tahap", t.tahap && baris(t.tahap)], ["Setelah", t.setelah && baris(t.setelah)],
+    ["Akses", t.akses && baris(t.akses)], ["Pemilik", t.pemilik && baris(t.pemilik)], ["Pemeriksa", t.pemeriksa && baris(t.pemeriksa)], ["Selesai jika", t.selesai_jika && baris(t.selesai_jika)], ["Hambatan", t.hambatan && baris(t.hambatan)],
     ["Bukti", (t.bukti || t.berkas.length > 0) && [t.bukti && baris(t.bukti), h(".galeri", { style: { "margin-top": "8px" } }, t.berkas.filter((f) => ["gambar", "video", "audio", "model"].includes(f.macam)).map((f) => bingkai(f)))]],
     ["Belum diuji", t.belum_diuji && baris(t.belum_diuji)],
     ["Commit", t.commit.length > 0 && t.commit.map((c) => h("div", {}, h("code", {}, c.kode), ` ${c.pesan}, `, waktu(c.waktu)))],

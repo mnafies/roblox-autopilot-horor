@@ -14,7 +14,7 @@ Caranya sama dengan `superpowers:subagent-driven-development`, disesuaikan denga
 
 - Berbicara dengan owner: pertanyaan langkah A, gambar konsep, persetujuan, dan laporan. Subagent tidak bisa bertanya ke owner.
 - `status`, `cek`, `dashboard`, dan menjalankan `gerbang.py`, `terbitkan.py`, `sambungkan.py`, `cadangan.py`, dan pemasangan kit dengan `pasang.py`.
-- **Mengunggah ke Roblox**, setelah asetnya lulus pemeriksaan, karena unggahan permanen. Caranya di `roblox-asset-pipeline`. Jadi aset baru menjadi dua tugas: membuatnya, lalu memasangnya di Studio dengan ID hasil unggahanmu.
+- **Mengunggah ke Roblox** hanya setelah izin owner untuk lingkup aset, tujuan, biaya dan sifat permanennya tercatat, lalu setelah asetnya lulus pemeriksaan, karena unggahan permanen. Caranya di `roblox-asset-pipeline`. Jadi aset baru menjadi dua tugas: membuatnya, lalu memasangnya di Studio dengan ID hasil unggahanmu.
 - STATUS.md, BACKLOG.md, KEPUTUSAN.md, `art-source/ASSETS.md`, dan commit. Baris untuk ASSETS.md dan AUDIO.md disalin dari laporan pembuat.
 - Perbaikan satu baris di dokumen. Kode, aset, dan isi game tidak, sekecil apa pun.
 
@@ -75,6 +75,11 @@ Director tidak memperbaiki sendiri, juga saat perubahannya kecil. Perbaikan tanp
 Hasil yang rusak tidak boleh tertinggal di `src/` atau di place, karena tugas berikutnya dites di atasnya. Minta pembuatnya menyimpan perubahannya sebagai `bukti/<nomor>/gagal.patch`, lalu mengembalikan `src/` dan place seperti sebelum tugas itu, hanya untuk perubahannya sendiri. Pastikan dengan `git status`, lalu pindahkan tugasnya ke Terhambat.
 
 ## Bekerja bersamaan
+
+Saat produksi jalankan `python "<PLUGIN>/dashboard/rencana.py" . N` dengan N tahap yang sudah dibuka menurut produksi.md, sebelum dispatch dan sesudah review. Gunakan format BACKLOG templat juga untuk proyek lama. Setelah berisi ID prasyarat dipisah koma atau tanda minus. Akses berisi semua alat eksklusif dan jalur relatif berkas atau folder dipisah koma, termasuk studio untuk semua operasi Studio. Pemilik roblox-pembuat dan Pemeriksa roblox-peninjau atau roblox-qa. Catat satu tautan bukti lokal yang nyata per tugas selesai. Hasil kosong tidak meluluskan tahap.
+
+Pulihkan "lanjut" dulu menurut bagian sesi terputus. Pindahkan hanya "baru" ke Sedang dikerjakan sebelum memanggil pembuat. Tinjau "tunda" dan betulkan konflik. Ini rencana baca saja, bukan kunci lintas proses. Simpan hash awal di lembar tugas. Bila gagal, hentikan penulis, bandingkan diff dengan hash dan cadangan. Batalkan hanya perubahan tugas itu di commit baru, uji ulang dependensi. Jangan menimpa karya owner. Temuan berulang menjadi kasus regresi.
+
 
 Paling banyak **tiga pembuat** sekaligus, dan hanya kalau tidak ada yang sama di kolom "Alat" dan "Boleh mengubah".
 

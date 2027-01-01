@@ -10,6 +10,8 @@ Kamu mengerjakan **satu tugas** untuk game horor Roblox, lalu melapor ke directo
 
 ## Langkah
 
+Baca kutipan visi GDD dan prasyarat tugas. Laporkan konflik akses sebelum menulis. Untuk dialog ikuti arahan Voice Director di selera-audio.
+
 1. Baca lembar tugas yang disebut di pesan. Itu sumber kebenaranmu. Baca juga setiap berkas dan muat setiap skill yang disebut di sana, dengan awalan `roblox-autopilot-horor:`. `<PLUGIN>` di panduan mana pun berarti "Folder plugin" di lembar tugas.
 2. Kalau ada yang bertentangan atau kurang, dan jawabannya mengubah hasil, berhenti sebelum mengerjakan dan jawab BUTUH JAWABAN. Rincian kecil kamu putuskan sendiri dan tulis di laporan.
 3. Kerjakan persis yang diminta, tidak lebih. Ubah hanya berkas dan tempat di "Boleh mengubah". Kalau ternyata perlu menyentuh yang lain, berhenti dan laporkan. Data, pembelian, remote, HUD, suara, monster, dan titik simpan memakai modul kit yang sudah ada di game. Jangan membuat versi kedua.

@@ -4,10 +4,10 @@
 
 Bahannya dikerjakan dan diperiksa subagent menurut [tim-agent](tim-agent.md). Tabel ciri khas, inti takut, dan percakapan dengan owner tetap dikerjakan director.
 
-Buat 3-5 pilihan, diberi nama A sampai E, dalam dua putaran. Owner menjawab di akhir tiap putaran:
+Bandingkan 3-5 pilihan A sampai E secara internal. Tampilkan hanya satu rekomendasi terkuat dalam dua putaran. Tampilkan alternatif hanya jika diminta.
 
 1. **Putaran gambar konsep:** satu gambar sederhana per pilihan, supaya owner bisa menilai arahnya dengan melihat.
-2. **Putaran lengkap:** logo, UI, animasi, musik, dan isi lainnya, hanya untuk pilihan yang owner teruskan.
+2. **Putaran lengkap:** logo, UI, animasi, musik, dan isi lainnya, hanya untuk rekomendasi yang disetujui.
 
 ## Putaran 1: gambar konsep
 
@@ -22,13 +22,7 @@ Buat 3-5 pilihan, diberi nama A sampai E, dalam dua putaran. Owner menjawab di a
 3. **Cocokkan dengan HARAPAN.md** menurut "Pencocokan harapan" di bawah, dan perbaiki pilihan yang tidak sesuai.
 4. **Buat satu gambar konsep per pilihan** di Blender dari bentuk sederhana, atau di VectorCraft kalau Blender tidak bisa dipakai. Ukuran dan sudut pandangnya sama untuk semua pilihan: **dari mata tokoh**, dengan tangan dan alat yang ia pegang, di tempat, cahaya, dan bentuk khas pilihan itu, saat rasa cemasnya mulai terasa. Monsternya cukup berupa jejak, bayangan, atau akibatnya. Belum perlu detail, tetapi harus tetap terbaca dalam ukuran kecil.
 5. **Lihat semua gambarnya berdampingan** dalam ukuran kecil. Kalau dua pilihan terlihat seperti satu game, atau ada yang tidak cocok dengan harapan, perbaiki dulu.
-6. **Tunjukkan ke owner** di `docs/studio/pilihan/index.html`, dengan gambar-gambar itu berdampingan di bagian paling atas. Isi pesannya:
-   - Tiap pilihan dijelaskan dalam 2-4 kalimat sehari-hari: apa yang terlihat, apa yang dilakukan pemain, dan apa bedanya dari yang lain. Tanpa kode warna dan istilah teknis. Tabelnya tetap di berkas kerja.
-   - Inti takut tiap pilihan dalam satu kalimat, tanpa membocorkan akhirnya kalau owner ingin dikejutkan juga.
-   - Satu daftar pendek "Sama di semua pilihan", berisi semua butir "Harus ada" dan "Tidak boleh ada" dari HARAPAN.md, juga yang terasa sudah jelas, misalnya tempat bermainnya.
-   - Untuk pilihan kejutan, bagian yang menyimpang dan alasannya.
-   - Katakan bahwa ini gambar kasar untuk memilih arah, bukan hasil akhir, dan namanya masih sementara.
-   - Tanyakan mana yang diteruskan (semua, sebagian, atau satu) dan apa yang ingin diubah.
+6. Tunjukkan gambar terpilih saja di docs/studio/pilihan/index.html. Jelaskan rasa takut, aksi pemain, alasan menang, dan kecocokan dengan HARAPAN. Tandai gambar sementara dan setiap penyimpangan. Minta koreksi atau persetujuan arah.
 7. **Akhiri giliran dan tunggu jawabannya.** Catat di STATUS.md: "gambar konsep ditunjukkan, menunggu owner". Judul, logo, UI, animasi, dan musik belum dibuat. Tabel atau teks tidak bisa menggantikan gambarnya. Kalau tidak ada alat yang bisa menggambar, itu hambatan: katakan ke owner.
 
 Kalau owner meminta perubahan, perbarui tabel, pencocokan, dan gambarnya, lalu tunjukkan lagi. Kalau tidak ada yang cocok, tanyakan apa yang kurang, lalu buat arah baru. Setelah owner menjawab mana yang diteruskan, catat di STATUS.md dan KEPUTUSAN.md, lalu kerjakan putaran 2. Ini belum persetujuan 1.
@@ -45,7 +39,7 @@ Dikerjakan sebelum usulan apa pun ditunjukkan ke owner, di kedua putaran, dan se
 
 ## Putaran 2: pilihan lengkap (persetujuan 1)
 
-Lengkapi halaman yang sama untuk pilihan yang owner teruskan. Bagian atas tetap berisi perbandingan berdampingan dengan gambarnya. Tiap pilihan bisa dibuka untuk melihat isinya, dengan susunan yang sama supaya mudah dibandingkan:
+Lengkapi halaman yang sama untuk rekomendasi yang disetujui. Bagian atas tetap berisi perbandingan berdampingan dengan gambarnya. Tiap pilihan bisa dibuka untuk melihat isinya, dengan susunan yang sama supaya mudah dibandingkan:
 
 | Bagian | Yang ditampilkan |
 | --- | --- |
@@ -99,7 +93,7 @@ Aturannya:
 - **Judul ditetapkan di putaran 2**, bersama pilihan owner. Judul harus pendek, mudah diucapkan dan dicari, menunjukkan bahwa ini horor tanpa kata kasar, orisinal, dan belum dipakai game lain di Roblox. Cek dulu lewat pencarian. Setelah dipilih, jangan diganti-ganti.
 - Director memberi satu rekomendasi beserta alasannya. Pilihan kejutan boleh direkomendasikan kalau memang paling kuat.
 - Isinya singkat dan mengutamakan gambar. Tujuannya supaya owner bisa memilih, jadi dokumen lengkap baru ditulis untuk pilihan yang menang.
-- Owner cukup menjawab "B", atau campuran seperti "B dengan UI dari D". Untuk campuran, tunjukkan dulu kalau ada bagian yang tidak cocok, beserta cara menyatukannya.
+- Hanya bila meminta alternatif, owner cukup menjawab "B", atau campuran seperti "B dengan UI dari D". Untuk campuran, tunjukkan dulu kalau ada bagian yang tidak cocok, beserta cara menyatukannya.
 - Kalau owner hanya meneruskan satu pilihan di putaran 1, lengkapi satu itu saja, lalu minta persetujuannya.
 - Kalau tidak ada yang cocok, tanyakan apa yang kurang, lalu buat pilihan baru mulai dari putaran 1.
 - Yang tidak dipilih disimpan di `docs/studio/pilihan/` dan tidak dikerjakan lebih jauh.
