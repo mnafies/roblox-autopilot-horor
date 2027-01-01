@@ -16,6 +16,7 @@ Yang sudah ditanam di alatnya, jadi tidak perlu ditulis lagi: lemas, ketakutan, 
 | Ingin | Caranya |
 | --- | --- |
 | Lebih lemas | `lemah: parah`. Ini sudah bawaan kalau memakai `contoh` |
+| Tidak terburu-buru | `kata_per_detik` sekitar 1,3-1,5. Di atas 1,9 terdengar tidak lemas. Ucapan `urgent` saat dikejar boleh lebih cepat |
 | Jeda dan gagap | Tulis di kalimatnya: `Aku... a-aku... denger dia lagi...` |
 | Terdengar orang Indonesia | Bahasa sehari-hari. Ikuti `saran` kalau muncul |
 | Lebih dari 6 detik | Bagi menjadi dua ucapan |

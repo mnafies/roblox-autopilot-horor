@@ -2,6 +2,10 @@
 
 Versi terbaru di atas. Yang ditulis hanya yang terasa oleh pemakai plugin.
 
+## 0.3.2 (1 Januari 2027)
+
+- Ucapan yang terlalu cepat untuk orang lemas ditandai sendiri. Batasnya dari suara yang sudah dinilai owner.
+
 ## 0.3.1 (1 Januari 2027)
 
 - Alat `suara` menerima rekaman 24-bit sebagai contoh suara tokoh, misalnya yang dibuat dengan Mirli atau direkam orang.

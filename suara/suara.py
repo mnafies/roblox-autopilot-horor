@@ -50,6 +50,7 @@ LEMAH = {
 CERIA = re.compile(r"\b(cheer\w*|happ\w+|joy\w*|excit\w+|laugh\w*|giggl\w+|upbeat|playful\w*|energetic\w*|enthusias\w+|ceria\w*|gembira|riang|bahagia|semangat|bersemangat|tertawa|tawa|lucu)\b", re.I)
 BISIK = re.compile(r"\b(whisper\w*|berbisik|bisik\w*)\b", re.I)
 BENIH = (7, 21, 58, 33)
+CEPAT = 1.9  # kata per detik. Yang disetujui owner 1,3-1,5, dan yang dinilainya kurang lemas 2,1
 SISA_MEMORI = 0.6  # GB. Di bawah ini lima detik berturut-turut, pekerjaannya dihentikan supaya aplikasi lain tidak ikut mati
 
 
@@ -371,7 +372,9 @@ def ucapan(teks, bahasa, keluaran, tokoh="", contoh="", lemah="", rasa="", jumla
         shutil.copyfile(d / "c.wav", p)
         catat(p, model="VoxCPM2", teks=teks, arahan=arahan, benih=benih, **({"contoh": acuan.relative_to(AKAR).as_posix()} if acuan else {}))
         u = ukur(*baca(p))
+        u["kata_per_detik"] = round(len(re.findall(r"[^\W\d_]{2,}", teks)) / u["detik"], 1)
         ingat = (["ada kata yang mungkin salah atau hilang"] if cocok < .85 else []) + (["lebih dari 6 detik, bagi dua"] if u["detik"] > 6.5 else []) + \
+                (["terlalu cepat untuk orang yang lemas. Tambah jeda ... di kalimatnya, atau pakai lemah: parah"] if u["kata_per_detik"] > CEPAT else []) + \
                 (["desisnya masih terdengar"] if u["jarak_ke_desis_dB"] < 40 else []) + \
                 ([f"nadanya jauh dari contoh ({nada} Hz), bisa terdengar seperti orang lain"] if nada and u["nada_Hz"] and not .8 < u["nada_Hz"] / nada < 1.25 else [])
         return {**u, "terdengar": terdengar, "cocok": cocok, **({"periksa": ingat} if ingat else {})}

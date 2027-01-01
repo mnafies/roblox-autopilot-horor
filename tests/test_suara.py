@@ -136,6 +136,10 @@ class Suara(unittest.TestCase):
             w.writeframes(b"".join((x * 256).to_bytes(3, "little", signed=True) + b"\x01\x02\x03" for x in asli))
         self.assertEqual((list(suara.baca(f)[0]), suara.baca(f)[1]), (asli, R))
 
+    def test_terlalu_cepat_tidak_lemas(self):
+        self.assertNotIn("terlalu cepat", str(self.ucap()))
+        self.assertIn("terlalu cepat", str(self.ucap(teks="Aku denger dia lagi di atas loteng rumah nenek tadi malem", keluaran="art/b.wav")))
+
     def test_efek(self):
         h = suara.efek("An old wooden door creaks on rusted hinges", "art/pintu.wav", detik=4)["jadi"][0]
         self.assertIn("duration_sec=4", self.perintah[0][1])
