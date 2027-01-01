@@ -20,7 +20,7 @@ Ulangi cek ini di awal `buat` dan setiap sesi baru, cukup untuk alat yang dipaka
 | `filmcraft` | `project_inspect` |
 | `solidcraft` | `inspect_design` |
 
-Nama alat bisa berubah. Kalau tidak ada, baca daftar alat server itu dan pilih yang hanya membaca. Sebagian alat ditunda, jadi muat skemanya dulu lewat ToolSearch.
+Nama alat bisa berubah. Kalau tidak ada, baca daftar alat server itu dan pilih yang hanya membaca. Panggilan di tabel ini sudah diizinkan di `ide`, `cek`, dan `rombak`, jadi pakai ini supaya owner tidak ditanya satu per satu. Alat lain bertanya. Sebagian alat ditunda, jadi muat skemanya dulu lewat ToolSearch.
 
 ## Yang sudah dicoba dan berhasil
 
