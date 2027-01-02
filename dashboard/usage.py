@@ -29,6 +29,10 @@ def connect(root):
         CREATE TABLE IF NOT EXISTS calls (id TEXT PRIMARY KEY, month TEXT, billing TEXT, model TEXT,
             role TEXT, uncached INTEGER, generated INTEGER, hits INTEGER, writes INTEGER);
         CREATE INDEX IF NOT EXISTS by_month ON calls(month);
+        CREATE TABLE IF NOT EXISTS days (id TEXT PRIMARY KEY, day TEXT);
+        CREATE TABLE IF NOT EXISTS controls (id INTEGER PRIMARY KEY CHECK(id=1), paused INTEGER, priority TEXT, revision INTEGER);
+        CREATE TABLE IF NOT EXISTS decisions (seq INTEGER PRIMARY KEY, stamp TEXT, action TEXT, target TEXT, version TEXT);
+        CREATE TABLE IF NOT EXISTS operator (id INTEGER PRIMARY KEY CHECK(id=1), digest TEXT, expires INTEGER);
         CREATE TABLE IF NOT EXISTS claims (task TEXT PRIMARY KEY, step TEXT, stamp TEXT);
     """)
     # Old ledgers contain Claude rows only. Serialize the one-time migration.
@@ -101,6 +105,8 @@ def record(db, event, billing, role):
         uncached=max(uncached,excluded.uncached), generated=max(generated,excluded.generated),
         hits=max(hits,excluded.hits), writes=max(writes,excluded.writes)""",
                (fingerprint(key), period, billing, model, role, *tokens))
+    db.execute("INSERT OR IGNORE INTO days VALUES (?,?)",
+               (fingerprint(key), date.astimezone(dt.timezone.utc).date().isoformat()))
 
 
 def ingest(db, event, billing):
@@ -142,11 +148,13 @@ def ingest(db, event, billing):
         db.execute("INSERT OR REPLACE INTO offsets VALUES (?,?,?,?,?)", (source, pos, anchor, gaps, month()))
 
 
-def codex_stream(db, events, run, model, billing, period):
+def codex_stream(db, events, run, model, billing, period, day=None):
     """Import an explicitly supplied codex exec --json stream, never the text of items."""
     if (not re.fullmatch(r"[\w.-]{1,100}", run) or not re.fullmatch(r"[\w./:-]{1,128}", model)
             or not re.fullmatch(r"\d{4}-(0[1-9]|1[012])", period) or billing not in BILLING):
         raise ValueError("Invalid run metadata")
+    if day and (not day.startswith(period + "-") or dt.date.fromisoformat(day).isoformat() != day):
+        raise ValueError("Invalid UTC day")
     thread, turns = None, 0
     with db:
         db.execute("BEGIN IMMEDIATE")
@@ -170,9 +178,18 @@ def codex_stream(db, events, run, model, billing, period):
             db.execute("INSERT OR IGNORE INTO calls VALUES (?,?,?,?,?,?,?,?,?,?)", values)
             if db.execute("SELECT * FROM calls WHERE id=?", (key,)).fetchone() != values:
                 raise ValueError("Conflicting run ID")
+            if day:
+                db.execute("INSERT OR IGNORE INTO days VALUES (?,?)", (key, day))
+                if db.execute("SELECT day FROM days WHERE id=?", (key,)).fetchone()[0] != day:
+                    raise ValueError("Conflicting day")
         if not turns:
             raise ValueError("No completed turns")
     return turns
+
+
+def controls(db):
+    row = db and db.execute("SELECT paused,priority,revision FROM controls WHERE id=1").fetchone()
+    return dict(paused=bool(row and row[0]), priority=row[1] if row else "", revision=row[2] if row else 0)
 
 
 def summary(db, config, platform="claude"):

@@ -93,7 +93,14 @@ def calculate(root, stage, db, lease=None):
     if host == "codex":
         limits = config.get("codex", {})
         config = dict(config, monthly_tokens=limits.get("monthly_tokens", 0), reserve_tokens=limits.get("reserve_tokens", 0))
+    controls = usage.controls(db)
+    if controls["priority"]:
+        rows.sort(key=lambda r: r["kolom"] != "menunggu" or r["nomor"] != controls["priority"])
+    if controls["paused"]:
+        config = dict(config, parallel=0)
     result = production.schedule(project, rows, plan(rows, stage), db, config, totals, production.available_mb())
+    if controls["paused"]:
+        result["reasons"].append("Dispatch dijeda oleh owner")
     if host == "codex":
         for action in result["actions"].values():
             if action.get("agent"):

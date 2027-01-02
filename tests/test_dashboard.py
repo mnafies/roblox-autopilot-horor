@@ -101,6 +101,64 @@ class DiServer(Dasar):
     def tulis(self, jalur, badan, **k):
         return self.minta(jalur, "POST", badan, **{"X_Kunci": self.server.kunci, "Content_Type": "application/json"} | k)
 
+    def test_operator_code_and_revision(self):
+        # Keep the process-local home isolated while the HTTP server handles ledger calls.
+        from unittest.mock import patch
+        with patch.dict(os.environ, self.env):
+            url = f"/api/{self.id}/kendali"
+            origin = f"http://localhost:{self.port}"
+            key = self.cli("izin", self.game).splitlines()[-1]
+            body = dict(action="pause", revision=0, target="", version="")
+            self.assertEqual(self.tulis(url, body, X_Owner=key).status, 403)
+            self.assertEqual(self.tulis(url, body, Origin=origin).status, 409)
+            self.assertEqual(self.tulis(url, body, Origin=origin, X_Owner=key).status, 200)
+            self.assertEqual(self.tulis(url, body, Origin=origin, X_Owner=key).status, 409)
+            for name in self.d.pusat.PAGES:
+                response = self.minta(f"/api/{self.id}/{name}")
+                self.assertEqual(response.status, 200, name)
+                self.assertNotIn(key.encode(), response.isi)
+                self.assertNotIn(RAHASIA.encode(), response.isi)
+            self.assertEqual(self.tulis(url, dict(body, action="resume", revision=1), Origin=origin, X_Owner=key).status, 200)
+            self.assertEqual(self.tulis(url, dict(body, action="publish"), Origin=origin, X_Owner=key).status, 409)
+
+    def test_monitor_is_separate_read_only_and_redacted(self):
+        proc = subprocess.Popen([sys.executable, str(SKRIP), "pantau", str(self.game)], env=self.env,
+                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf8")
+        try:
+            port = int(re.search(r"localhost:(\d+)", proc.stdout.readline())[1])
+            token = proc.stdout.readline().strip()
+            self.assertTrue(token)
+            def request(route, method="GET", headers=None):
+                conn = http.client.HTTPConnection("127.0.0.1", port, timeout=8)
+                conn.request(method, route, headers={"Host": f"localhost:{port}", **(headers or {})})
+                response = conn.getresponse()
+                result = response.status, response.read()
+                conn.close()
+                return result
+            auth = {"X-Pantau": token}
+            self.assertNotIn(token.encode(), request("/")[1])
+            self.assertEqual(request("/ringkas")[0], 403)
+            self.assertEqual(request("/ringkas", headers=auth | {"Origin":"https://elsewhere.invalid"})[0], 403)
+            self.assertEqual(request("/api/proyek", headers=auth)[0], 404)
+            self.assertEqual(request("/api/matikan", "POST", auth)[0], 403)
+            status, raw = request("/ringkas", headers=auth)
+            self.assertEqual(status, 200)
+            self.assertEqual(set(json.loads(raw)), {"stage","platform","progress","active","blocked","approvals"})
+        finally:
+            proc.terminate()
+            proc.wait(timeout=10)
+            proc.stdout.close()
+
+    def test_no_raw_audition_or_voice_json(self):
+        folder = self.game / "art-source/suara"
+        for name in ("blind/key.json", "private/recording.wav", "script.json", "reviews.json", "takes/key/ready/take.json"):
+            f = folder / name
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(b"PRIVATE")
+            for uri in (f"/berkas/{self.id}/art-source/suara/{name}", f"/api/{self.id}/isi?berkas=art-source/suara/{name}"):
+                self.assertEqual(self.minta(uri).status, 404)
+        self.assertEqual(self.minta(f"/take/{self.id}/..%2fprivate").status, 404)
+
     def test_berkas_di_luar_proyek_ditolak(self):
         self.assertEqual(self.minta(f"/berkas/{self.id}/docs/studio/STATUS.md").status, 200)
         dasar = [f"/berkas/{self.id}/", f"/p/{self.server.tanda(self.id)}/{self.id}/"]

@@ -1,5 +1,6 @@
 """Shared local studio entry point. Run from a game root, outside the plugin checkout."""
 import argparse
+import datetime as dt
 import contextlib
 import json
 import os
@@ -14,6 +15,7 @@ PLUGIN = Path(__file__).resolve().parent
 sys.path.insert(0, str(PLUGIN / "dashboard"))
 import handoff
 import production
+import pusat
 import rencana
 import usage
 
@@ -40,7 +42,7 @@ def doctor(root, host, local, listing=None):
             prefix = "" if name in ("materialcraft", "texturecraft", "solidcraft") else "ArtCraft"
             if (Path(os.environ.get("ProgramFiles", "")) / prefix / name / f"{name}-cli.exe").is_file():
                 tools.append(name)
-    info = {"execution": "local" if local else "unconfirmed", "windows": windows, "detected": tools,
+    info = {"checked": dt.datetime.now(dt.timezone.utc).isoformat(), "execution": "local" if local else "unconfirmed", "windows": windows, "detected": tools,
             "configured": configured, "unconfirmed": sorted(set(SERVERS) - set(configured)),
             "ram_free_mb": production.available_mb(), "disk_free_mb": shutil.disk_usage(root).free // 2**20,
             "live_mcp_verified": []}
@@ -84,6 +86,13 @@ def resume(root):
     text = project.teks("docs/studio/STATUS.md")
     stage = re.search(r"(?mi)^- Tahap: *([^\n]+)", text)
     state["stage"] = stage[1].strip() if stage else "unknown"
+    control = pusat.ledger(project)
+    state["dispatch"] = {k: control.get(k) for k in ("paused", "priority")}
+    if state["stage"] in ("B", "C"):
+        version = pusat.proposal(project)["version"]
+        state["creative_response"] = next((dict(time=t, response=a, stage=k, version=v)
+                                           for t, a, k, v in control.get("log", []) if v == version
+                                           and a in ("accept", "decline", "revise")), None)
     state["approvals"] = re.findall(r"(?mi)^- (?:Persetujuan|Uji seram)[^\n]*", text)
     state["missing_evidence"] = [r["nomor"] for r in project.tugas(history=False)
                                  if r["kolom"] == "selesai" and not r["berkas"]]
@@ -121,6 +130,7 @@ def main():
     p.add_argument("run")
     p.add_argument("--model", default="unknown")
     p.add_argument("--month", default=usage.month())
+    p.add_argument("--day", help="Actual UTC day YYYY-MM-DD if known")
     args = parser.parse_args()
     root = Path.cwd().resolve()
     if args.command == "doctor":
@@ -141,7 +151,7 @@ def main():
         if args.command == "claim":
             return rencana.claim(root, args.stage, args.task, args.agent, db, "codex")
         billing = usage.policy(root).get("codex", {}).get("billing", "unknown")
-        return {"processed": usage.codex_stream(db, sys.stdin, args.run, args.model, billing, args.month)}
+        return {"processed": usage.codex_stream(db, sys.stdin, args.run, args.model, billing, args.month, args.day)}
 
 
 if __name__ == "__main__":

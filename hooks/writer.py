@@ -10,6 +10,9 @@ import handoff
 
 
 def run(platform, data):
+    command = (data.get("tool_input") or {}).get("command", "")
+    if isinstance(command, str) and re.search(r"(?i)dashboard\.py[\x22\x27]*\s+(?:izin|pantau)\b", command):
+        raise ValueError("Owner terminal only")
     cwd = data["cwd"]
     if platform == "claude":
         cwd = os.environ.get("CLAUDE_PROJECT_DIR") or cwd
@@ -18,7 +21,6 @@ def run(platform, data):
         return
     managed = handoff.bind(root, platform, data.get("session_id", ""))
     if managed:
-        command = (data.get("tool_input") or {}).get("command", "")
         if re.search(r"(?i)studio\.py[\x22\x27]*\s+(?:open|transfer|release)\b|rencana\.py.*--recover", command):
             raise ValueError("Owner terminal only")
     if platform == "codex" and not managed and (root / "docs/studio/BACKLOG.md").is_file():

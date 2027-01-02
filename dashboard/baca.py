@@ -178,6 +178,16 @@ class Proyek:
             return None
         return p
 
+    def publik(self, rel):
+        path = self.aman(rel)
+        if path is None:
+            return None
+        actual = path.relative_to(self.folder.resolve()).as_posix().lower()
+        if actual.startswith("art-source/suara/"):
+            if actual.startswith("art-source/suara/takes/") or path.suffix.lower() in (".json", ".jsonl", ".csv"):
+                return None
+        return path
+
     def teks(self, rel):
         p = self.aman(rel)
         if not p:
@@ -218,7 +228,7 @@ class Proyek:
         h = hashlib.sha1()
         for rel, st in self.semua():
             h.update(f"{rel}|{st.st_size}|{st.st_mtime_ns}\n".encode())
-        for p in (handoff.registry(self.folder), usage.database(self.folder), self.folder / ".git/logs/HEAD", RUMAH / "aktivitas" / f"{self.id}.json", folder_cadangan()):
+        for p in (self.folder / "art-source/suara/takes", handoff.registry(self.folder), usage.database(self.folder), self.folder / ".git/logs/HEAD", RUMAH / "aktivitas" / f"{self.id}.json", folder_cadangan()):
             try:
                 h.update(str(p.stat().st_mtime_ns).encode())
             except OSError:
@@ -294,6 +304,7 @@ class Proyek:
             m = re.search(r"\*\*Game[^:*]*:\*\* *([^\n]+)", teks)
             judul = "" if m is None or ke is None else m[1]
         return {
+            "demo": isian.get("lingkungan","").lower() == "demo",
             "judul": polos(judul) or self.nama, "tahap": tahap or "tidak diketahui", "tahap_ke": ke,
             "langkah": isian.get("langkah terakhir", ""),
             "rating": self.isian_pasti(isian, "rating"), "bab": self.isian_pasti(isian, "bab"), "uji_seram": self.isian_pasti(isian, "uji seram"),
@@ -324,7 +335,7 @@ class Proyek:
         baru = max(self.semua(), key=lambda x: x[1].st_mtime, default=None)
         if baru:
             hasil["berkas"] = {"waktu": iso(baru[1].st_mtime), "jalur": baru[0]}
-        c = self.commit(1)
+        c = self.commit()
         if c:
             hasil["commit"] = c[0]
         return hasil
@@ -381,7 +392,7 @@ class Proyek:
     def progres(self, tugas):
         hitung = [t for t in tugas if not t["nanti"]]
         selesai = [t for t in hitung if t["kolom"] == "selesai"]
-        terbukti = [t for t in selesai if t["bukti"]]
+        terbukti = [t for t in selesai if t["berkas"] and all(f["ukuran"] for f in t["berkas"])]
         return {"total": len(hitung), "selesai": len(selesai), "terbukti": len(terbukti),
                 "persen": round(100 * len(terbukti) / len(hitung)) if hitung else None}
 
@@ -409,9 +420,11 @@ class Proyek:
         if not self.folder.is_dir():
             return dasar | {"judul": self.nama, "hilang": True}
         s = self.status()
-        return dasar | {"judul": s["judul"], "tahap": s["tahap"], "tahap_ke": s["tahap_ke"], "menunggu": s["menunggu"],
+        cover = next((self.berkas(r, st) for r, st in self.daftar("peluncuran")
+                      if macam(r) == "gambar" and re.search("cover|hero|thumbnail|sampul", r, re.I)), None)
+        return dasar | {"sampul": cover, "judul": s["judul"], "tahap": s["tahap"], "tahap_ke": s["tahap_ke"], "menunggu": s["menunggu"],
                         "rating": s["rating"], "bab": s["bab"], "uji_seram": s["uji_seram"],
-                        "progres": self.progres(self.tugas()), "aktivitas": self.aktivitas(), "ikon": self.ikon()}
+                        "progres": self.progres(self.tugas(history=False)), "aktivitas": self.aktivitas(), "ikon": self.ikon()}
 
     def pemakaian(self):
         path = usage.database(self.folder)
@@ -430,7 +443,7 @@ class Proyek:
             return None
 
     def ringkasan(self):
-        t = self.tugas()
+        t = self.tugas(history=False)
         try:
             owner = None if self.baca_saja else handoff.status(self.folder)
         except (OSError, sqlite3.Error, ValueError):
@@ -480,6 +493,8 @@ class Proyek:
         return bool(b) and all(re.match(r"(belum|tidak ada|kosong)", v, re.I) and "\n" not in v.strip() for v in b.values())
 
     def satu_dokumen(self, rel):
+        if not self.publik(rel):
+            return None
         f = self.berkas(rel)
         if not f or f["macam"] not in ("dokumen", "teks"):
             return None
@@ -513,7 +528,8 @@ class Proyek:
             data = {"nama": polos(b.get("nama") or b.get("aset") or (sel[0] if sel else "")), "jenis": b.get("jenis", "").lower(),
                     "alat": alat, "status": (b.get("status") or ("diunggah" if id_roblox else "siap" if jadi else "rencana")).lower(),
                     "id_roblox": id_roblox, "dipakai": b.get("dipakai oleh", ""), "didapat": b.get("didapat", ""),
-                    "lisensi": b.get("lisensi", ""), "sumber": [x for x in nyata if macam(x) == "sumber"]}
+                    "tag": b.get("tag", ""), "bab": b.get("bab", ""), "versi_aset": b.get("versi", ""),
+                    "optimasi": b.get("optimasi", ""), "lisensi": b.get("lisensi", ""), "sumber": [x for x in nyata if macam(x) == "sumber"]}
             for r in jadi:
                 indeks.setdefault(r, data)
             if not jadi:
@@ -568,7 +584,7 @@ class Proyek:
                 baris = [x.strip() for x in m[2].split("\n")]
                 s = next((x[7:].strip() for x in baris if x.lower().startswith("status:")), "terbuka")
                 temuan.append({"berat": m[1], "teks": baris[0], "rinci": "\n".join(x for x in baris[1:] if not x.lower().startswith("status:")),
-                               "status": s, "terbuka": s.lower().startswith("terbuka")})
+                               "status": s, "terbuka": not re.match(r"(?i)^(selesai|ditutup|terverifikasi|diperbaiki|lulus)\b", s)})
             if h or temuan:
                 belum = re.search(r"^Belum diuji: *(.+)$", t, re.M)
                 laporan.append({"berkas": self.berkas(r, st), "hasil": h[1].strip() if h else "tidak tertulis", "temuan": temuan,

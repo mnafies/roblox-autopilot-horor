@@ -40,7 +40,7 @@ def capacity(config, totals, free):
     cap = config.get("parallel", 3)
     reasons = []
     if free is not None and free < 2048:
-        cap = 1
+        cap = min(cap, 1)
         reasons.append("RAM < 2 GiB")
     for unit in ("tokens", "idr"):
         limit = config.get("monthly_" + unit, 0)

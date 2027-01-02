@@ -33,6 +33,8 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import baca
+import pusat
+import sqlite3
 from baca import RUMAH, STUDIO, Proyek
 
 for aliran in (sys.stdout, sys.stderr):
@@ -331,15 +333,21 @@ class Penangan(BaseHTTPRequestHandler):
             p = self.proyek(potong[2]) if len(potong) > 3 else None
             if not p or not hmac.compare_digest(potong[1].encode(), self.server.tanda(p.id).encode()):
                 return self.tolak(403, "Prototipe hanya bisa dibuka dari dashboard. Buka lagi dari halaman Pilihan dan rancangan.")
-            f = p.aman("/".join(potong[3:]))
+            f = p.publik("/".join(potong[3:]))
             if not f:
                 return self.tolak(404, "Berkas itu tidak ada, atau tidak boleh ditampilkan.")
             return self.kirim_berkas(f, (
                 "default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; object-src 'none'; form-action 'none'; "
                 f"frame-ancestors http://localhost:{port}; sandbox allow-scripts allow-same-origin allow-modals allow-pointer-lock"), True)
+        if potong[0] == "take" and len(potong) == 3:
+            p = self.proyek(potong[1])
+            f = p and pusat.verified_audio(p, potong[2])
+            if not f:
+                return self.tolak(404, "Take tidak tersedia.")
+            return self.kirim_berkas(f, "default-src 'none'; sandbox")
         if potong[0] == "berkas":
             p = self.proyek(potong[1]) if len(potong) > 2 else None
-            f = p and p.aman("/".join(potong[2:]))
+            f = p and p.publik("/".join(potong[2:]))
             if not f:
                 return self.tolak(404, "Berkas itu tidak ada, atau tidak boleh ditampilkan.")
             return self.kirim_berkas(f, "default-src 'none'; style-src 'unsafe-inline'; sandbox")
@@ -360,7 +368,7 @@ class Penangan(BaseHTTPRequestHandler):
     def api(self, a):
         try:
             if a == ["halo"]:
-                return self.json({"aplikasi": NAMA_APLIKASI, "versi": versi()})
+                return self.json({"aplikasi": NAMA_APLIKASI, "versi": versi(), "tahap": baca.TAHAP})
             if a == ["proyek"]:
                 return self.json({"proyek": [p.kartu() for p in proyek_terdaftar()], "tahap": baca.TAHAP})
             if a == ["sidik"]:
@@ -378,10 +386,13 @@ class Penangan(BaseHTTPRequestHandler):
             if a[1:] == ["isi"]:
                 d = p.satu_dokumen(tanya.get("berkas", [""])[0])
                 return self.json(d) if d else self.json({"galat": "Dokumen itu tidak ada, atau tidak boleh ditampilkan."}, 404)
-            if len(a) == 2 and a[1] in baca.HALAMAN_DATA:
-                dasar = {"id": p.id, "nama": p.status()["judul"], "folder": str(p.folder), "baca_saja": p.baca_saja,
+            pages = baca.HALAMAN_DATA | pusat.PAGES
+            if len(a) == 2 and a[1] in pages:
+                fingerprint = p.sidik()
+                status = p.status()
+                dasar = {"id": p.id, "nama": status["judul"], "demo": status["demo"], "folder": str(p.folder), "baca_saja": p.baca_saja,
                          "prototipe": f"http://127.0.0.1:{self.server.port}/p/{self.server.tanda(p.id)}/{p.id}/"}
-                return self.json({"proyek": dasar, "data": baca.HALAMAN_DATA[a[1]](p)})
+                return self.json({"proyek": dasar, "sidik": fingerprint, "data": pages[a[1]](p)})
             self.json({"galat": "Halaman ini tidak ada."}, 404)
         except ConnectionError:
             raise
@@ -401,7 +412,7 @@ class Penangan(BaseHTTPRequestHandler):
             panjang = int(self.headers.get("Content-Length") or 0)
         except ValueError:
             panjang = -1
-        if not 0 <= panjang <= 100_000 or not (self.headers.get("Content-Type") or "").startswith("application/json"):
+        if not 0 <= panjang <= 100_000 or self.headers.get_content_type() != "application/json" or self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length", [])) != 1:
             # Badan yang tidak dibaca membuat Windows memutus sambungan sebelum jawabannya sampai.
             self.connection.settimeout(2)
             try:
@@ -410,7 +421,10 @@ class Penangan(BaseHTTPRequestHandler):
                 pass
             return self.tolak(400, "Permintaannya tidak bisa dibaca.")
         try:
-            d = json.loads(self.rfile.read(panjang) or b"{}")
+            try:
+                d = json.loads(self.rfile.read(panjang) or b"{}")
+            except (UnicodeError, ValueError, RecursionError):
+                return self.json({"galat": "JSON tidak valid."}, 400)
             if a == ["api", "matikan"]:
                 self.json({"pesan": "Dashboard dimatikan."})
                 threading.Thread(target=self.server.shutdown).start()
@@ -418,6 +432,16 @@ class Penangan(BaseHTTPRequestHandler):
             p = self.proyek(a[1]) if len(a) == 3 and a[0] == "api" else None
             if not p or not isinstance(d, dict):
                 return self.json({"galat": "Permintaan ini tidak dikenal."}, 404)
+            if a[2] == "kendali":
+                boleh_tulis(p)
+                if self.headers.get("Origin") != f"http://localhost:{self.server.port}":
+                    return self.json({"galat": "Asal tidak sah."}, 403)
+                try:
+                    return self.json(pusat.act(p, d, self.headers.get("X-Owner")))
+                except ValueError as err:
+                    return self.json({"galat": str(err)}, 409)
+                except sqlite3.Error:
+                    return self.json({"galat": "Ledger sibuk. Periksa kembali."}, 409)
             if a[2] == "catatan":
                 return self.json({"nomor": tambah_catatan(p, d.get("teks"), d.get("tentang"))})
             if a[2] == "centang":
@@ -432,6 +456,50 @@ class Penangan(BaseHTTPRequestHandler):
         except (ValueError, OSError) as e:
             catat(traceback.format_exc())
             self.json({"galat": f"Gagal disimpan: {type(e).__name__}. Coba lagi."}, 500)
+
+
+def pantau(project):
+    """Separate loopback port for a private forward. Only anonymous counts leave the PC."""
+    token = secrets.token_urlsafe(24)
+
+    class Monitor(Penangan):
+        def do_POST(self):
+            self.tolak(403, "Baca saja")
+
+        def do_GET(self):
+            route = self.periksa()
+            if route is None:
+                return
+            if route == ["ringkas"]:
+                if not hmac.compare_digest(self.headers.get("X-Pantau", "").encode(), token.encode()):
+                    return self.tolak(403, "Kode salah")
+                s = project.status()
+                tasks = project.tugas(history=False)
+                return self.json(dict(stage=s["tahap_ke"], progress=project.progres(tasks),
+                                      approvals=len(s["menunggu"]), blocked=sum(t["kolom"] == "terhambat" for t in tasks),
+                                      active=sum(t["kolom"] == "dikerjakan" for t in tasks),
+                                      platform=(pusat.handoff.status(project.folder) or {}).get("platform")))
+            files = {"": "pantau.html", "pantau.js": "pantau.js", "studio.css": "studio.css", "gaya.css": "gaya.css"}
+            name = "huruf.woff2" if route == ["web","huruf.woff2"] else files.get(route[0]) if len(route) == 1 else None
+            if not name:
+                return self.tolak(404, "Baca saja")
+            f = SINI / "web" / name
+            self.kirim(200, TIPE[f.suffix], f.read_bytes(), [("Cache-Control", "no-store"),
+                ("Content-Security-Policy", "default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")])
+
+    with Server(0) as server:
+        server.RequestHandlerClass = Monitor
+        print(f"http://localhost:{server.port}/ • hanya lewat penerusan privat pada port yang sama", flush=True)
+        print(token, flush=True)
+        timer = threading.Timer(3600, server.shutdown)
+        timer.daemon = True
+        timer.start()
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            timer.cancel()
 
 
 def catat(teks):
@@ -623,7 +691,7 @@ def main():
     F = pathlib.Path
     x = s.add_parser("buka")
     x.add_argument("--proyek", type=F)
-    x.add_argument("--halaman", default="ringkasan", choices=list(baca.HALAMAN_DATA))
+    x.add_argument("--halaman", default="ringkasan", choices=list(baca.HALAMAN_DATA | pusat.PAGES))
     x.add_argument("--tanpa-browser", action="store_true")
     x = s.add_parser("daftarkan")
     x.add_argument("folder", type=F)
@@ -631,6 +699,8 @@ def main():
     g = x.add_mutually_exclusive_group()
     g.add_argument("--baca-saja", dest="baca_saja", action="store_true", default=None)
     g.add_argument("--boleh-tulis", dest="baca_saja", action="store_false")
+    for action in ("izin", "pantau"):
+        s.add_parser(action).add_argument("folder", type=F)
     s.add_parser("lepas").add_argument("folder", type=F)
     s.add_parser("port").add_argument("angka", type=int)
     for n in ("daftar", "matikan", "pintasan", "layani"):
@@ -641,6 +711,15 @@ def main():
     elif a.perintah == "daftarkan":
         d = daftarkan(a.folder, a.nama, a.baca_saja)
         print(f"Terdaftar di dashboard: {d['nama']}{' (baca saja)' if d['baca_saja'] else ''}")
+    elif a.perintah in ("izin", "pantau"):
+        project = next((q for q in proyek_terdaftar() if sama(q.folder, a.folder.resolve())), None)
+        if not project or (a.perintah == "izin" and project.baca_saja):
+            sys.exit("Proyek belum terdaftar atau tidak punya akses.")
+        if a.perintah == "izin":
+            print("Kode kendali lokal 15 menit. Jangan bagikan.")
+            print(pusat.grant(project))
+        else:
+            pantau(project)
     elif a.perintah == "lepas":
         semua = baca_json(DAFTAR, {}).get("proyek", [])
         sisa = [d for d in semua if not sama(d["folder"], a.folder)]
