@@ -2,6 +2,12 @@
 
 Versi terbaru di atas. Yang ditulis hanya yang terasa oleh pemakai plugin.
 
+## 0.8.0 (cabang pengembangan)
+
+- [Autopilot Studio](docs/PUSAT.md) menambahkan navigasi ponsel dan desktop, tim agent, bab, studio suara, sinema, pengalaman pemain, pemakaian, sistem, aktivitas serta persetujuan.
+- Owner dapat menahan klaim baru, mendahulukan pekerjaan dan menanggapi arah kreatif dengan kode lokal. Pantau ringkas memakai port loopback terpisah dan kode sementara.
+- Persentase tugas kini memerlukan berkas bukti lokal yang tidak kosong. Hitungan baru dengan tanggal UTC dapat dikelompokkan per hari dan minggu.
+
 ## 0.7.0 (cabang pengembangan)
 
 - [Gunakan game yang sama di Claude Code dan Codex lokal](docs/LINTAS.md). Periksa perubahan, pindahkan kepemilikan sesi dan lanjutkan dari bukti tugas.

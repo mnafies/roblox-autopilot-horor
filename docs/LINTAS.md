@@ -1,4 +1,6 @@
-# Satu game di Claude Code dan Codex · 0.7.0
+# Satu game di Claude Code dan Codex
+
+Panduan ini berasal dari 0.7.0. Untuk [Autopilot Studio 0.8.0](PUSAT.md) gunakan cabang feature/studio-command-center dan checkout yang sama pada kedua host.
 
 Gunakan satu folder game, satu profil Windows dan satu sesi penulis. Kamu bisa pindah saat kuota habis tanpa memulai desain dari nol. Perpindahan dilakukan dari terminal owner. Jangan jalankan kedua aplikasi bersamaan untuk game itu.
 
@@ -15,7 +17,7 @@ Buka PowerShell baru. Gunakan lokasi permanen yang kamu percayai. Jika repo priv
 
 ```powershell
 $Plugin = Join-Path $HOME "horor-plugin"
-git clone --branch feature/cross-platform https://github.com/mnafies/roblox-autopilot-horor.git "$Plugin"
+git clone --branch feature/studio-command-center https://github.com/mnafies/roblox-autopilot-horor.git "$Plugin"
 python --version
 git lfs version
 claude --version

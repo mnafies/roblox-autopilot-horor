@@ -1,5 +1,7 @@
 # Status plugin roblox-autopilot-horor
 
+> Versi pengembangan 0.8.0 mengubah dashboard menjadi [Autopilot Studio](docs/PUSAT.md). Pratinjau menggunakan proyek simulasi terpisah. Pengujian viewport belum membuktikan akses dari HP fisik.
+
 > Versi pengembangan 0.7.0 menambahkan [Codex lokal dan perpindahan sesi](docs/LINTAS.md). Pengujian dua host memakai peristiwa sintetis.
 
 > Versi pengembangan 0.6.0 menambahkan [pengukuran dan pengaturan produksi](docs/EFISIENSI.md). Uji hook memakai data sintetis. Belum ada bukti penghematan tagihan atau kuota Claude langsung.

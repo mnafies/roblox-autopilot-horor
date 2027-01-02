@@ -2,7 +2,7 @@
 
 Plugin Claude Code dan Codex lokal khusus untuk membuat **game horor Roblox**, dari ide mentah sampai siap kamu review, lengkap dengan bahan peluncurannya. Kamu membawa ide, memilih, menyetujui, mencoba, dan merilis ke umum. Sisanya dikerjakan agent.
 
-> **Status versi 0.7.0** di cabang pengembangan. Kit 1.6.0 dan produksi dialog masih perlu uji playback di DEV, HP fisik dan beberapa pemain. Baca [hasil dan batas uji](docs/SINEMA.md) sebelum memakai versi ini.
+> **Status versi 0.8.0** di cabang pengembangan. Kit 1.6.0 dan produksi dialog masih perlu uji playback di DEV, HP fisik dan beberapa pemain. Baca [hasil dan batas uji](docs/SINEMA.md) sebelum memakai versi ini.
 
 Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). Plugin ini berdiri sendiri, dan tidak membaca game atau plugin lain.
 
@@ -19,7 +19,7 @@ Hanya untuk horor dengan umur 16+ (Roblox menyebutnya "Restricted" mulai 18+). P
 
 ## Memakai dua platform
 
-Mulai dari [panduan Windows Claude Code dan Codex](docs/LINTAS.md) untuk memasang cabang pengembangan, membuka game 0.6.0, dan berpindah sesi dengan aman. Langkah marketplace dan perintah slash berikut berlaku untuk Claude Code.
+Untuk dashboard 0.8.0 gunakan [checkout pusat kendali](docs/PUSAT.md). Baca [panduan Windows Claude Code dan Codex](docs/LINTAS.md) untuk memasang cabang pengembangan, membuka game 0.6.0, dan berpindah sesi dengan aman. Langkah marketplace dan perintah slash berikut berlaku untuk Claude Code.
 
 ## Yang harus ada dulu di Claude Code
 
@@ -99,6 +99,10 @@ Buka Claude Code di folder game, lalu ketik salah satu. Kalimat biasa juga diken
 Urutan biasa: `cek`, `ide`, `buat`, `revisi`, `rilis`, `update`.
 
 ## Dashboard
+
+**[Autopilot Studio · panduan Windows dan ponsel](docs/PUSAT.md)** mencakup 19 halaman proyek, kendali penjadwal, penilaian dialog, batas izin dan mode pantau privat. Mulai dari panduan ini untuk cabang feature/studio-command-center.
+
+[Pratinjau desktop dan seluler](docs/PUSAT.md#pratinjau)
 
 `/roblox-autopilot-horor:dashboard` membuka semua game kamu di `http://localhost:7980`. Simpan sebagai bookmark. Halamannya memperbarui diri sendiri, tanpa memakai token.
 

@@ -18,6 +18,8 @@ Hasilnya satu jenis game: **horor cerita untuk 1-4 orang**, dari mata tokoh, min
 
 Pada proyek lintas platform, cocokkan platform, checkpoint dan bukti dengan perintah inspect milik studio.py di root plugin sebelum mutasi. Jika tidak cocok jangan mengambil alih otomatis. Ikuti [prosedur perpindahan](../../docs/LINTAS.md). Director Codex menerapkan [adaptasi host](../../codex/ADAPTER.md) untuk semua mekanisme khusus Claude. Aturan kualitas, batas dan persetujuan tetap berlaku.
 
+Untuk antrean yang dijeda, jangan beralih ke delegasi langsung. Terapkan [kendali owner dan tanggapan kreatif](references/perintah-lain.md) pada kedua host.
+
 1. Baca `docs/studio/STATUS.md`, `docs/studio/BACKLOG.md`, dan `git log --oneline -10`.
 2. Cocokkan dengan kenyataan: apakah hambatannya masih ada, dan apakah tugas yang tercatat memang ada di kode? Kenyataan yang menang, jadi perbaiki berkasnya.
 3. Pastikan tidak ada sesi lain yang aktif di Studio atau branch yang sama.

@@ -1,4 +1,6 @@
-# Mengatur pemakaian produksi 0.7.0
+# Mengatur pemakaian produksi 0.8.0
+
+Lihat [pusat kendali](PUSAT.md) untuk jeda penugasan, prioritas, riwayat harian dan ekspor lokal.
 
 Untuk konfigurasi khusus Codex dan alur dua platform lihat [panduan perpindahan](LINTAS.md).
 
