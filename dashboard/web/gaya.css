@@ -5,53 +5,6 @@
   font-display: swap;
 }
 
-:root {
-  color-scheme: light;
-  --latar: #edf1f4;
-  --muka: #ffffff;
-  --tekan: #dfe6eb;
-  --garis: #cbd4db;
-  --tinta: #1c2a35;
-  --redup: #536471;
-  --aksi: #0b6573;
-  --aksi-tinta: #ffffff;
-  --giliran: #f2b632;
-  --giliran-tinta: #2b2005;
-  --beres: #1c8a5a;
-  --bahaya: #b3322b;
-  --kabur: #e2e9ed;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="terang"]) {
-    color-scheme: dark;
-    --latar: #17222b;
-    --muka: #202d38;
-    --tekan: #2c3c49;
-    --garis: #3a4b59;
-    --tinta: #e6edf1;
-    --redup: #a3b3bf;
-    --aksi: #6fcbd6;
-    --aksi-tinta: #0d2329;
-    --beres: #45b583;
-    --bahaya: #ff8f85;
-    --kabur: #2a3945;
-  }
-}
-:root[data-tema="gelap"] {
-  color-scheme: dark;
-  --latar: #17222b;
-  --muka: #202d38;
-  --tekan: #2c3c49;
-  --garis: #3a4b59;
-  --tinta: #e6edf1;
-  --redup: #a3b3bf;
-  --aksi: #6fcbd6;
-  --aksi-tinta: #0d2329;
-  --beres: #45b583;
-  --bahaya: #ff8f85;
-  --kabur: #2a3945;
-}
-
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scrollbar-gutter: stable; }

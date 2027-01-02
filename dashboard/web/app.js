@@ -4,11 +4,8 @@ import { tulisan } from "/web/pustaka-tulisan.js";
 const KUNCI = document.querySelector("meta[name=kunci]").content;
 const $ = (s, akar = document) => akar.querySelector(s);
 const isi = $("#isi"), penampil = $("#penampil"), kotak = $("#kotak");
-const HALAMAN = [
-  ["ringkasan", "Ringkasan"], ["progres", "Progres"], ["rancangan", "Pilihan dan rancangan"], ["dokumen", "Dokumen"],
-  ["aset", "Aset"], ["hasil", "Hasil"], ["kualitas", "Kualitas"], ["peluncuran", "Peluncuran"],
-  ["setelah-rilis", "Setelah rilis"], ["riwayat", "Riwayat"],
-];
+import {pages as HALAMAN, shell, screens, overview, synced, dependencies, creativeLinks, gitPanel, releasePanel} from "./studio.js";
+export {h, $, rute, waktu, baca, pesan, proyek, kotak, kirim, muat, kepala, cap, bagian, sunyi, tombolCatatan, md, urlBerkas, bingkai, tampilkan, tabelData, kartuTugas, tangga, TAHAP, namaTahap, tanggalTahap, jedaCari, tanyaMatikan, ukuran, salin, galeriBerkas, tanggal, batang};
 let proyek = null, terakhir = "", sidik = "", putus = false, tertunda = false, nomorMuat = 0, baru = true;
 
 // ---------- pembantu ----------
@@ -78,8 +75,8 @@ async function ambil(alamat) {
   return d;
 }
 
-async function kirim(alamat, data) {
-  const r = await fetch(alamat, { method: "POST", headers: { "Content-Type": "application/json", "X-Kunci": KUNCI }, body: JSON.stringify(data) });
+async function kirim(alamat, data, headers={}) {
+  const r = await fetch(alamat, { method: "POST", headers: { "Content-Type": "application/json", "X-Kunci": KUNCI, ...headers }, body: JSON.stringify(data) });
   const d = await r.json().catch(() => ({ galat: "Halaman ini sudah usang. Muat ulang, lalu coba lagi." }));
   if (!r.ok) throw new Error(d.galat);
   return d;
@@ -205,7 +202,8 @@ function tampilkan(f, { judul, rinci, daftar = [] } = {}) {
     h("footer", {}, h("div", {}, h("p", {}, h("code", {}, f.jalur), ` ${ukuran(f.ukuran)}, diubah `, waktu(f.diubah)), rinci && h("p.kecil", {}, rinci)),
       h(".deret", {}, alat, tombolCatatan(`\`${f.jalur}\``), tombolLokasi(f.jalur))));
   if (f.macam === "gambar") kanvas.append(h("img", { src: urlBerkas(f), alt: judul ?? f.nama }));
-  else if (f.macam === "video") kanvas.append(h("video", { src: urlBerkas(f), controls: true, autoplay: true, loop: true }));
+  else if (f.macam === "video") kanvas.append(h("video", { src: urlBerkas(f), controls: true, autoplay: true, loop: true,
+    playsInline: true, onerror: () => kanvas.replaceChildren(sunyi("Klip tidak dapat diputar. Periksa format dan berkas sumber.")) }));
   else if (f.macam === "audio") kanvas.append(h("audio", { src: urlBerkas(f), controls: true, autoplay: true }));
   else if (f.macam === "halaman") {
     const alamat = proyek.prototipe + jalurUrl(f.jalur);
@@ -321,6 +319,7 @@ function halamanSemua({ proyek: semua, tahap }) {
     semua.length ? h(".rak", {}, semua.map((p) => p.hilang
       ? h(".game", {}, h("h2", {}, p.judul), h("p", {}, "Folder proyeknya tidak ditemukan. Mungkin dipindah atau diganti nama."), h("code", {}, p.folder))
       : h("a.game", { href: `#/${p.id}/ringkasan` },
+        p.sampul && h("img.sampul",{src:"/berkas/"+p.id+"/"+jalurUrl(p.sampul.jalur),loading:"lazy",alt:""}),
         h(".atas", {}, p.ikon ? h("img.ikon", { src: `/berkas/${p.id}/${jalurUrl(p.ikon.jalur)}?v=${p.ikon.versi}`, alt: "" }) : h(".ikon", { "aria-hidden": "true" }, p.judul[0]),
           h("div", {}, h("h2", {}, p.judul), h("p.redup", {}, `Tahap: ${namaTahap(p.tahap)}`, p.baca_saja && ", baca saja"), ciri(p))),
         p.tahap_ke !== null && tangga(tahap, p.tahap_ke, {}, true),
@@ -331,49 +330,11 @@ function halamanSemua({ proyek: semua, tahap }) {
 }
 const namaTahap = (t) => ({ A: "tanya ide", B: "pilih arah", C: "rancangan" })[t] ?? t;
 
-function pemakaian(u) {
-  if (!u) return h("p.redup", {}, "Pemakaian model belum terukur.");
-  const angka = n => n == null ? "tidak dilaporkan" : n.toLocaleString("id-ID");
-  return h("section", {}, h("h2", {}, `Pemakaian tercatat · ${u.utc_month} UTC`),
-    h("p", {}, Object.entries(u.by_platform).map(([name, n]) => `${name} ${n == null ? "belum terukur" : angka(n)}`).join(" · "), " token termasuk cache. Data bisa belum lengkap."),
-    h("p.kecil", {}, `Batas ${u.platform} · ${u.monthly_tokens ? angka(u.monthly_tokens) : "belum diatur"} token · anggaran bersama ${u.monthly_idr ? "Rp" + angka(u.monthly_idr) : "belum diatur"}`),
-    u.groups.map(g => h("p.kecil", {}, `${g.platform} · ${g.role} · ${g.model} · ${g.billing} · masuk ${angka(g.input_tokens)} · keluar ${angka(g.output_tokens)} · cache baca ${angka(g.cache_read_input_tokens)} · tulis ${angka(g.cache_creation_input_tokens)}`)),
-    h("p.redup", {}, u.estimated_api_idr == null ? "Estimasi API belum tersedia." : `Estimasi API Rp${angka(u.estimated_api_idr)}.`,
-      u.reported_spend_idr != null && ` Pengeluaran dilaporkan Rp${angka(u.reported_spend_idr)}.`),
-    u.skipped_records > 0 && h("p.peringatan", {}, "Sebagian data tidak dapat dibaca."));
-}
-
 function halamanRingkasan(d) {
-  const codex = d.handoff?.platform === "codex";
-  const command = text => codex && text ? text.replace("/roblox-autopilot-horor:", "Gunakan skill horor-") : text;
-  const s = { ...d.status, perintah: command(d.status.perintah) };
-  const tunggu = s.menunggu.map(x => ({ ...x, jawab: command(x.jawab) }));
-  const m = !codex && d.aktivitas.menunggu;
-  if (m) tunggu.unshift({ teks: `${m.pesan} Buka Claude Code untuk menjawabnya.`, jawab: "", sejak: m.sejak });
-  const baru = d.catatan.filter((c) => !/^(selesai|ditolak)/.test(c.status));
-  return [
-    h("div", { style: { display: "grid", gap: "6px" } }, h("h1", {}, s.judul), !codex && aktivitas(d.aktivitas)),
-    d.handoff && h("section", {}, h("h2", {}, "Studio · ", d.handoff.platform || "bebas"),
-      h("p", {}, d.handoff.bound ? "Sesi terikat" : "Belum terikat", " · Checkpoint ", waktu(d.handoff.checkpoint.time),
-        " · ", d.handoff.checkpoint.head.slice(0, 8), d.handoff.checkpoint.dirty ? " · perubahan lokal" : ""),
-      d.handoff.capabilities && h("p.kecil", {}, "Terdeteksi lokal saat cek (belum membuktikan koneksi) · ",
-        [...d.handoff.capabilities.detected, ...d.handoff.capabilities.configured].join(", ") || "tidak ada")),
-    pemakaian(d.pemakaian),
-    s.peringatan.map((p) => h("p.peringatan", {}, p)),
-    tunggu.length ? h("section.giliran", {}, h("h2", {}, "Giliran kamu"), h("ul", {}, tunggu.map((x) => h("li", {}, md(x.teks),
-      x.sejak && h("p.kecil", {}, "Menunggu sejak ", waktu(x.sejak)),
-      x.jawab && h("button", { type: "button", onclick: () => salin(x.jawab, "Tersalin. Tempel di sesi aktif.") }, `Salin jawaban: ${x.jawab}`)))))
-      : h("section", {}, h("h2", {}, "Tidak ada yang menunggu kamu"), s.perintah && h("p.redup", {}, "Kalau agent sedang berhenti, lanjutkan dengan perintah berikut di sesi aktif.")),
-    h("section", {}, h("h2", {}, `Tahap sekarang: ${namaTahap(s.tahap)}`), ciri(s), s.langkah && h("p", {}, "Langkah terakhir: ", baris(s.langkah)),
-      s.tahap_ke !== null && tangga(TAHAP, s.tahap_ke, tanggalTahap(s.riwayat_tahap)),
-      batang(d.progres), s.perintah && h(".deret", {}, perintah(s.perintah, "Salin perintah berikutnya "))),
-    h(".dua", {},
-      bagian("Sedang dikerjakan", d.dikerjakan.length ? d.dikerjakan.map(kartuTugas) : s.sedang ? md(s.sedang) : sunyi("Tidak ada tugas yang tercatat sedang dikerjakan.")),
-      bagian("Hasil terbaru", s.hasil ? md(s.hasil) : sunyi("Belum ada hasil yang tercatat.")),
-      bagian("Hambatan", s.hambatan || d.terhambat.length ? [s.hambatan && md(s.hambatan), d.terhambat.map(kartuTugas)] : sunyi("Tidak ada hambatan yang tercatat.")),
-      bagian("Belum diuji", s.belum_diuji ? h("div", {}, cap("Belum terbukti", "waspada"), md(s.belum_diuji)) : sunyi("Tidak ada catatan tentang yang belum diuji.")),
-      s.berikutnya && bagian("Berikutnya", md(s.berikutnya))),
-    h("section", {}, h(".kepala", {}, h("h2", {}, "Catatan kamu"), tombolCatatan("umum", "Tulis catatan umum")),
+  const s=d.status, command=text=> d.handoff?.platform==="codex"?text.replace("/roblox-autopilot-horor:", "Gunakan skill horor-"):text;
+  const baru=d.catatan.filter(c=>! /^(selesai|ditolak)/.test(c.status));
+  return [...overview(d),s.perintah && h(".deret",{},perintah(command(s.perintah),"Salin perintah berikutnya "),ciri(s)),
+    h("section", {}, h(".kepala", {}, h("h2", {}, "Catatan kamu"), tombolCatatan("umum", "Tambah catatan")),
       baru.length > 0 && h(".deret", {}, `${baru.length} belum dikerjakan.`, perintah(command("/roblox-autopilot-horor:revisi"))),
       d.catatan.length ? h("div", {}, d.catatan.map((c) => h("details.lipat", { "data-kunci": c.nomor }, h("summary", {}, `${c.nomor} ${c.judul} `, cap(c.status, /^selesai/.test(c.status) ? "beres" : /^baru/.test(c.status) ? "waspada" : "")),
         h("div", {}, h("p.redup.kecil", {}, "Tentang ", baris(c.tentang), `, ${c.dibuat}`), h("p", { style: { "white-space": "pre-wrap" } }, c.isi), c.jawaban && h("p", {}, h("strong", {}, "Jawaban agent: "), baris(c.jawaban))))))
@@ -395,7 +356,7 @@ function kartuTugas(t) {
   const sebut = t.nomor ? `tugas ${t.nomor}, ${t.nama.slice(0, 120)}` : `tugas ${t.nama.slice(0, 160)}`;
   return h("details.tugas", { "data-kunci": `t${t.nomor}${t.nama}` },
     h("summary", {}, h("span", {}, t.nomor && h("strong", {}, `${t.nomor} `), baris(t.nama)),
-      (t.kolom === "selesai" && !t.bukti || t.belum_diuji || t.nanti) && h("span.deret", {}, t.kolom === "selesai" && !t.bukti && cap("belum ada bukti", "waspada"), t.belum_diuji && cap("ada yang belum diuji", "waspada"), t.nanti && cap("nanti"))),
+      (t.kolom === "selesai" && (!t.berkas.length || t.berkas.some(f=>!f.ukuran)) || t.belum_diuji || t.nanti) && h("span.deret", {}, t.kolom === "selesai" && (!t.berkas.length || t.berkas.some(f=>!f.ukuran)) && cap("belum ada bukti", "waspada"), t.belum_diuji && cap("ada yang belum diuji", "waspada"), t.nanti && cap("nanti"))),
     h("dl", {}, isian.map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, v))), h(".deret", {}, tombolCatatan(sebut))));
 }
 
@@ -403,8 +364,9 @@ function halamanProgres(d) {
   TAHAP = d.tahap;
   const kolom = [["menunggu", "Menunggu"], ["dikerjakan", "Dikerjakan"], ["terhambat", "Terhambat"], ["selesai", "Selesai"]];
   return [
-    kepala("Progres", `Tahap sekarang: ${namaTahap(d.tahap_teks)}`),
+    kepala("Produksi", `Tahap sekarang: ${namaTahap(d.tahap_teks)}`),
     batang(d.progres),
+    dependencies(d.tugas),
     bagian("Garis waktu tahap", d.tahap_ke !== null && tangga(d.tahap, d.tahap_ke, tanggalTahap(d.riwayat_tahap)),
       d.riwayat_tahap?.baris.length ? tabelData(d.riwayat_tahap) : sunyi("Belum ada tahap yang lulus.")),
     h("section", {}, h("h2", {}, "Papan tugas"),
@@ -419,9 +381,12 @@ function halamanProgres(d) {
 }
 
 function halamanRancangan(d) {
+  const hidden = localStorage.getItem("studio.hide") === "yes";
+  const toggle=h("button",{onclick:()=>{localStorage.setItem("studio.hide",hidden?"no":"yes");muat()}},hidden?"Tampilkan detail cerita":"Sembunyikan spoiler");
+  if(hidden)return [kepala("Arah kreatif","Cerita dan konsep disembunyikan pada halaman ini.",toggle),creativeLinks()];
   const kelompok = Object.values(d.kelompok).filter((k) => k.halaman.length + k.media.length);
   return [
-    kepala("Pilihan dan rancangan", "Halaman yang kamu lihat sebelum menyetujui. Persetujuannya tetap dijawab di sesi aktif."),
+    kepala("Arah kreatif","Visi, pilihan konsep dan rancangan game.",toggle), creativeLinks(),
     d.persetujuan.length > 0 && h("dl.dua", {}, d.persetujuan.map((p) => h("div", {}, h("dt", {}, p.nama), h("dd", {}, p.sudah ? [cap("disetujui", "beres"), " ", baris(p.nilai)] : cap("belum disetujui"))))),
     kelompok.length ? kelompok.map((k) => bagian(k.arti,
       k.halaman.map((f) => h(".deret", {}, h("button.utama", { type: "button", onclick: () => tampilkan(f, { judul: f.nama === "index.html" ? k.arti : f.nama }) }, `Buka ${f.nama === "index.html" ? `halaman ${k.arti.toLowerCase()}` : f.nama}`), h("span.kecil.redup", {}, "Diubah ", waktu(f.diubah)))),
@@ -461,29 +426,29 @@ function halamanDokumen(d, q, f) {
 }
 
 function halamanAset(d, q) {
-  const saring = Object.fromEntries(["jenis", "status", "alat", "kata"].map((k) => [k, q.get(k) ?? ""]));
+  const saring = Object.fromEntries(["jenis", "status", "alat", "bab", "kata"].map((k) => [k, q.get(k) ?? ""]));
   const pilihan = (k, nama) => h("label", {}, nama, h("select", { "data-kunci": `s${k}`, onchange: (e) => ganti(k, e.target.value) }, h("option", { value: "" }, "Semua"),
-    [...new Set(d.aset.map((a) => a[k]))].sort().map((v) => h("option", { value: v, selected: v === saring[k] }, `${besarAwal(v)} (${d.aset.filter((a) => a[k] === v).length})`))));
+    [...new Set(d.aset.map((a) => a[k]).filter(Boolean))].sort().map((v) => h("option", { value: v, selected: v === saring[k] }, `${besarAwal(v)} (${d.aset.filter((a) => a[k] === v).length})`))));
   const ganti = (k, v) => { saring[k] = v; history.replaceState(null, "", rute("aset", saring)); gambarUlang(); };
   const wadah = h("div"), jumlah = h("p.redup", { role: "status" });
   function gambarUlang() {
     const kata = saring.kata.toLowerCase().split(/\s+/).filter(Boolean);
-    const cocok = d.aset.filter((a) => ["jenis", "status", "alat"].every((k) => !saring[k] || a[k] === saring[k])
-      && kata.every((x) => `${a.nama} ${a.jenis} ${a.alat} ${a.dipakai} ${a.id_roblox} ${a.berkas?.jalur ?? ""}`.toLowerCase().includes(x)));
+    const cocok = d.aset.filter((a) => ["jenis", "status", "alat","bab"].every((k) => !saring[k] || a[k] === saring[k])
+      && kata.every((x) => `${a.nama} ${a.jenis} ${a.alat} ${a.dipakai} ${a.tag||""} ${a.bab||""} ${a.id_roblox} ${a.berkas?.jalur ?? ""}`.toLowerCase().includes(x)));
     jumlah.textContent = `${cocok.length} dari ${d.aset.length} aset`;
-    const rinci = (a) => [a.id_roblox && `ID Roblox ${a.id_roblox}.`, a.dipakai && `Dipakai oleh ${a.dipakai}.`, a.didapat && `Didapat: ${a.didapat}.`, a.lisensi && `Lisensi: ${a.lisensi}.`, a.sumber.length && `Sumber: ${a.sumber.join(", ")}.`].filter(Boolean).join(" ");
+    const rinci = (a) => [a.bab && "Bab "+a.bab,a.tag,a.versi_aset,a.optimasi,a.berkas&&ukuran(a.berkas.ukuran),a.id_roblox && `ID Roblox ${a.id_roblox}.`, a.dipakai && `Dipakai oleh ${a.dipakai}.`, a.didapat && `Didapat: ${a.didapat}.`, a.lisensi && `Lisensi: ${a.lisensi}.`, a.sumber.length && `Sumber: ${a.sumber.join(", ")}.`].filter(Boolean).join(" ");
     const buka = cocok.filter((a) => a.berkas && a.berkas.macam !== "audio").map((a) => ({ f: a.berkas, judul: a.nama, rinci: rinci(a) }));
     wadah.replaceChildren(cocok.length ? galeri(cocok, (a) => h("figure", {},
       a.berkas ? bingkai(a.berkas, { judul: a.nama, rinci: rinci(a), daftar: buka }) : h(".bidang", {}, a.hilang ? "Berkas tidak ditemukan" : a.status === "rencana" ? "Belum dibuat" : "Tidak ada berkas ekspor tersendiri"),
       h("figcaption", {}, h("strong", {}, a.nama), h("span.kecil.redup", {}, `${besarAwal(a.jenis)}, ${a.alat === "tidak tercatat" ? "alat tidak tercatat" : a.alat}`),
         h("span.deret", {}, cap(a.hilang ? "berkas hilang" : a.status, a.hilang ? "bahaya" : /^(belum|rencana|dikerjakan)/.test(a.status) ? "waspada" : ""), a.berkas?.macam === "audio" && [tombolLokasi(a.berkas.jalur)[0], tombolCatatan(`\`${a.berkas.jalur}\``)])))) : sunyi("Tidak ada aset yang cocok. Ubah saringannya."));
   }
-  if (!d.aset.length) return [kepala("Aset"), sunyi("Belum ada aset. Aset muncul di sini begitu ada berkas di art-source atau baris di ASSETS.md.")];
+  if (!d.aset.length) return [kepala("Pustaka aset"), h(".empty",{},h("strong",{},"Belum ada aset"),sunyi("Aset muncul setelah ada berkas di art-source atau baris di ASSETS.md."))];
   gambarUlang();
   return [
-    kepala("Aset"),
+    kepala("Pustaka aset"),
     !d.ada_daftar && h("p.peringatan", {}, "ASSETS.md belum ada atau tidak punya tabel, jadi status dan alatnya tidak diketahui."),
-    h(".saring", {}, pilihan("jenis", "Jenis"), pilihan("status", "Status"), pilihan("alat", "Alat"),
+    h(".saring", {}, pilihan("jenis", "Jenis"), pilihan("status", "Status"), pilihan("alat", "Alat"), d.aset.some(a=>a.bab)&&pilihan("bab","Bab"),
       h("label", {}, "Nama", h("input", { type: "search", value: saring.kata, "data-kunci": "skata", oninput: (e) => ganti("kata", e.target.value) })), jumlah),
     wadah,
     d.sumber.length > 0 && h("details.lipat", { "data-kunci": "sumber" }, h("summary", {}, `${d.sumber.length} berkas sumber yang bisa diedit`), h("div", {}, d.sumber.map((f) => h(".deret", {}, h("code", {}, f.jalur), h("span.kecil.redup", {}, ukuran(f.ukuran)), tombolLokasi(f.jalur)[0])))),
@@ -493,7 +458,7 @@ function halamanAset(d, q) {
 function halamanHasil(d) {
   const sisi = (f, teks) => h("figure", {}, bingkai(f, { judul: teks }), h("figcaption.kecil", {}, teks));
   return [
-    kepala("Hasil", "Tangkapan layar dan klip dari game, bukan gambar konsep."),
+    kepala("Rekaman game", "Tangkapan layar dan klip dari game, bukan gambar konsep."),
     d.banding.length > 0 && bagian("Rancangan dan hasil jadi", d.banding.map((b) => h("div", { style: { display: "grid", gap: "8px" } }, h("h3", {}, `${b.nomor}, ${b.tahap}`), h(".banding", {}, sisi(b.rancangan, "Rancangan yang disetujui"), sisi(b.jadi, "Hasil di game")), h(".deret", {}, tombolCatatan(`layar ${b.nomor}, \`${b.jadi.jalur}\``))))),
     d.tanpa_hasil.length > 0 && h("details.lipat", { "data-kunci": "tanpa" }, h("summary", {}, `${d.tanpa_hasil.length} rancangan belum punya foto hasilnya`), h("div", {}, galeriBerkas(d.tanpa_hasil.map((x) => x.rancangan)))),
     d.kelompok.map((k) => bagian(besarAwal(k.tahap), galeriBerkas(k.berkas, (f) => f.tugas))),
@@ -522,7 +487,7 @@ function halamanKualitas(d) {
   const buka = urut.filter((t) => t.terbuka), tutup = urut.filter((t) => !t.terbuka), cheat = d.laporan.filter((l) => l.cheat);
   const laporan = (l) => h(".deret", {}, cap(l.hasil, /^lulus/i.test(l.hasil) ? "beres" : /^tidak/i.test(l.hasil) ? "bahaya" : "waspada"), h("a", { href: rute("dokumen", { berkas: l.berkas.jalur }) }, l.berkas.jalur.replace("docs/studio/", "")), waktu(l.berkas.diubah), l.belum_diuji && h("span.kecil.redup", {}, "Belum diuji: ", baris(l.belum_diuji)));
   return [
-    kepala("Kualitas"),
+    kepala("Kualitas & QA"),
     bagianSeram(d.uji_seram),
     d.laporan.length ? bagian("Temuan QA", h("p", {}, buka.length ? `${buka.length} temuan masih terbuka, ${buka.filter((t) => t.berat === "Berat").length} di antaranya Berat.` : "Semua temuan yang tercatat sudah ditangani."), temuan(buka),
       tutup.length > 0 && h("details.lipat", { "data-kunci": "tutup" }, h("summary", {}, `${tutup.length} temuan sudah ditangani`), h("div", {}, temuan(tutup))), h("h3", {}, "Laporan"), d.laporan.map(laporan))
@@ -549,6 +514,7 @@ function halamanPeluncuran(d) {
     h("div", {}, h("label", { for: `l${l.baris}` }, baris(l.teks)), l.isian.map(([k, v]) => h("p.kecil", {}, h("span.redup", {}, `${k}: `), baris(v)))));
   return [
     kepala("Peluncuran", "Agent menyiapkan bahannya. Mengunggah dan publish tetap kamu yang melakukan."),
+    releasePanel(d),
     d.lama && [h("p.peringatan", {}, "Proyek ini belum punya folder peluncuran, jadi yang tampil RILIS.md dari docs/studio."), md(d.lama, { dari: "docs/studio/RILIS.md" })],
     d.media.length > 0 && bagian("Gambar dan video", galeriBerkas(d.media)),
     d.dokumen.map((x) => h("section", {}, md(x.isi, { dari: x.jalur }), h(".deret", {}, h("code", {}, x.jalur), tombolLokasi(x.jalur), tombolCatatan(`\`${x.jalur}\``)))),
@@ -575,7 +541,7 @@ function halamanRiwayat(d) {
   const hari = {};
   for (const c of d.commit) (hari[tanggal(c.waktu, false)] ??= []).push(c);
   return [
-    kepala("Riwayat"),
+    kepala("Git & pemulihan"), gitPanel(d),
     bagian("Keputusan", d.keputusan.length ? h("div", {}, d.keputusan.map((k, i) => h("details.lipat", { "data-kunci": k.judul, open: i === 0 }, h("summary", {}, k.judul), h("div", {}, md(k.isi, { dari: "docs/studio/KEPUTUSAN.md" }))))) : sunyi("Belum ada keputusan yang tercatat.")),
     bagian("Cadangan", d.cadangan.length ? h(".gulir", {}, h("table", {}, h("thead", {}, h("tr", {}, ["Tanggal", "Alasan", "Isi", "Ukuran", "Bisa dibuka?", "Lokasi"].map((x) => h("th", {}, x)))),
       h("tbody", {}, d.cadangan.map((c) => h("tr", {}, h("td", {}, tanggal(c.dibuat)), h("td", {}, c.alasan || "tidak ditulis"),
@@ -587,7 +553,7 @@ function halamanRiwayat(d) {
   ];
 }
 
-const GAMBAR = { ringkasan: halamanRingkasan, progres: halamanProgres, rancangan: halamanRancangan, dokumen: halamanDokumen, aset: halamanAset, hasil: halamanHasil, kualitas: halamanKualitas, peluncuran: halamanPeluncuran, "setelah-rilis": halamanSetelahRilis, riwayat: halamanRiwayat };
+const GAMBAR = { ...screens, ringkasan: halamanRingkasan, progres: halamanProgres, rancangan: halamanRancangan, dokumen: halamanDokumen, aset: halamanAset, hasil: halamanHasil, kualitas: halamanKualitas, peluncuran: halamanPeluncuran, "setelah-rilis": halamanSetelahRilis, riwayat: halamanRiwayat };
 
 function halamanCari(kata, hasil) {
   const pola = kata.trim().split(/\s+/).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
@@ -600,25 +566,7 @@ function halamanCari(kata, hasil) {
 
 // ---------- samping, rute, dan pembaruan sendiri ----------
 
-function samping(halaman) {
-  const lama = $("#cari"), fokus = document.activeElement === lama, tema = document.documentElement.dataset.tema;
-  const kotakCari = proyek && (lama ?? h("input", { type: "search", id: "cari", placeholder: "Cari di game ini", "aria-label": "Cari di semua dokumen, aset, dan tugas", oninput: jedaCari }));
-  $("#samping").replaceChildren(...[
-    h("a.semua", { href: "#/" }, "Semua game"),
-    proyek && h("div", {}, h(".judul", {}, proyek.nama), proyek.baca_saja && h("p.kecil.redup", {}, "Baca saja")),
-    kotakCari,
-    proyek && h("nav", { "aria-label": "Halaman" }, HALAMAN.map(([k, n]) => h("a", { href: `#/${proyek.id}/${k}`, "aria-current": k === halaman && "page" }, n))),
-    h(".kaki", {},
-      h("button.polos", { type: "button", onclick: () => {
-        const gelap = tema ? tema === "gelap" : matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.dataset.tema = gelap ? "terang" : "gelap";
-        try { localStorage.setItem("tema", gelap ? "terang" : "gelap"); } catch {}
-        samping(halaman);
-      } }, (tema ? tema === "gelap" : matchMedia("(prefers-color-scheme: dark)").matches) ? "Mode terang" : "Mode gelap"),
-      h("button.polos", { type: "button", onclick: tanyaMatikan }, "Matikan dashboard")),
-  ].filter(Boolean));
-  if (fokus) kotakCari?.focus();
-}
+const samping = shell;
 
 let jeda;
 function jedaCari(e) {
@@ -640,7 +588,7 @@ function tanyaMatikan() {
 
 function baca() {
   const [jalur, q] = location.hash.slice(1).split("?");
-  const [, id, halaman] = jalur.split("/").map(decodeURIComponent);
+  const [, id, halaman] = jalur.split("/").map(x=>{try{return decodeURIComponent(x)}catch{return "invalid"}});
   return { id, halaman: halaman || "ringkasan", q: new URLSearchParams(q) };
 }
 
@@ -650,6 +598,7 @@ async function muat(diam = false) {
   baru ||= !diam;
   diam = !baru;
   const { id, halaman, q } = baca(), nomor = ++nomorMuat;
+  if(!diam) isi.setAttribute('aria-busy','true');
   let anak, d, tab;
   try {
     if (!id) {
@@ -661,41 +610,45 @@ async function muat(diam = false) {
     } else {
       const cari = halaman === "cari", nama = HALAMAN.find(([k]) => k === halaman)?.[1];
       if (!cari && !nama) throw Object.assign(new Error("Halaman ini tidak ada."), { dariServer: true });
-      if (!TAHAP.length) TAHAP = (await ambil("/api/proyek")).tahap;
+      if (!TAHAP.length) TAHAP = (await ambil("/api/halo")).tahap;
       d = await ambil(`/api/${encodeURIComponent(id)}/${cari ? "ringkasan" : halaman}`);
       if (nomor !== nomorMuat) return;
       if (cari) d.tambahan = (await ambil(`/api/${id}/cari?${new URLSearchParams({ kata: q.get("kata") ?? "" })}`)).hasil;
       const pilih = halaman === "dokumen" && dokumenDipilih(d.data, q);
       if (pilih) d.tambahan = await ambil(`/api/${id}/isi?${new URLSearchParams({ berkas: pilih })}`).catch((e) => { if (!e.dariServer) throw e; return { galat: e.message }; });
       if (nomor !== nomorMuat) return;
+      sidik = id + ":" + d.sidik;
+      delete d.sidik;
       proyek = d.proyek;
       anak = () => (cari ? halamanCari(q.get("kata") ?? "", d.tambahan) : GAMBAR[halaman](d.data, q, d.tambahan));
       tab = `${cari ? "Cari" : nama}, ${proyek.nama}`;
     }
     const cetak = JSON.stringify(d);
-    if (diam && cetak === terakhir) return;
+    if (diam && cetak === terakhir) {isi.removeAttribute("aria-busy");return;}
     anak = anak();
     terakhir = cetak;
   } catch (e) {
     if (nomor !== nomorMuat) return;
-    if (!e.dariServer) return tandaPutus(e);
+    if (!e.dariServer && e instanceof TypeError && /fetch/i.test(e.message)) return tandaPutus(e);
+    console.warn(e);
     anak = [kepala("Tidak bisa ditampilkan", e.message), h("p", {}, h("a", { href: "#/" }, "Lihat semua game"))];
     tab = "Tidak bisa ditampilkan";
     terakhir = "";
   }
   const buka = new Map([...isi.querySelectorAll("details[data-kunci]")].map((x) => [x.dataset.kunci, x.open]));
   const aktif = document.activeElement?.dataset?.kunci, letak = aktif && document.activeElement.selectionStart, y = scrollY;
-  document.title = tab;
+  document.title = tab; isi.removeAttribute("aria-busy");
   baru = false;
   if (!diam) samping(halaman);
   isi.replaceChildren(...[anak].flat(4).filter(Boolean));
   if (diam) {
     for (const x of isi.querySelectorAll("details[data-kunci]")) if (buka.has(x.dataset.kunci)) x.open = buka.get(x.dataset.kunci);
     const f = aktif && isi.querySelector(`[data-kunci="${CSS.escape(aktif)}"]`);
-    if (f) { f.focus({ preventScroll: true }); if (letak !== undefined && f.setSelectionRange) f.setSelectionRange(letak, letak); }
+    if (f) { f.focus({ preventScroll: true }); if (typeof letak==="number" && f.setSelectionRange) f.setSelectionRange(letak, letak); }
     scrollTo(0, y);
   } else {
     scrollTo(0, 0);
+    if(document.activeElement?.id!=="cari") isi.focus({preventScroll:true});
     const t = q.get("tugas") && [...isi.querySelectorAll(".tugas")].find((x) => x.textContent.replace(/\s+/g, " ").includes(q.get("tugas").slice(0, 60)));
     if (t) { t.open = true; t.scrollIntoView({ block: "center" }); }
   }
@@ -710,25 +663,29 @@ function tandaPutus(e) {
 }
 
 /** Tanya server apakah ada berkas yang berubah. Tidak memakai token, karena hanya membaca berkas di komputer ini. */
+let sampel=Date.now();
 async function periksa() {
   const { id } = baca();
   try {
     const d = await ambil(id ? `/api/${encodeURIComponent(id)}/sidik` : "/api/sidik");
+    if (id!==baca().id)return;
     if (putus) return location.reload();
+    synced();
     const kunci = `${id ?? ""}:${d.sidik}`;
-    if (sidik !== kunci) tertunda = true;
+    if (sidik && sidik !== kunci) tertunda = true;
     sidik = kunci;
+    if (["suara","sistem"].includes(baca().halaman) && Date.now()-sampel>30000) {sampel=Date.now();tertunda=true;}
     // Musik atau video yang sedang diputar di halaman tidak dipotong. Perubahannya digambar sesudahnya.
-    if (tertunda && ![...isi.querySelectorAll("audio, video")].some((m) => !m.paused)) { tertunda = false; await muat(true); }
+    if (tertunda && !baru && !kotak.open && !penampil.open && ![...isi.querySelectorAll("audio, video")].some((m) => !m.paused)) { tertunda = false; await muat(true); }
   } catch (e) {
     if (!e.dariServer) tandaPutus(e);
   }
 }
 (async function ulang() {
   if (!document.hidden) await periksa();
-  setTimeout(ulang, 2000);
+  setTimeout(ulang, 3500);
 })();
 document.addEventListener("visibilitychange", () => document.hidden || periksa());
 
-addEventListener("hashchange", () => { if (penampil.open) penampil.close(); sidik = ""; muat(); });
+addEventListener("hashchange", () => { if (penampil.open) penampil.close(); if(kotak.open)kotak.close(); sidik = ""; muat(); });
 muat();

@@ -4,21 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="kunci" content="{{KUNCI}}">
-<title>Dashboard game</title>
+<title>Autopilot Studio</title>
 <link rel="icon" href="/web/ikon.svg">
 <link rel="stylesheet" href="/web/gaya.css">
+<link rel="stylesheet" href="/web/studio.css">
 <script src="/web/tema.js"></script>
 <script type="module" src="/web/app.js"></script>
 </head>
 <body>
 <a class="lompat" href="#isi">Langsung ke isi</a>
 <header id="samping"></header>
+<button hidden id="veil" aria-label="Tutup navigasi"></button>
 <div id="badan">
+  <div id="top"></div>
   <div id="kabar" role="status" hidden></div>
-  <main id="isi" tabindex="-1"></main>
+  <main id="isi" tabindex="-1"><p role="status">Memuat studio…</p></main>
 </div>
-<dialog id="penampil"></dialog>
-<dialog id="kotak"></dialog>
+<dialog aria-label="Pratinjau media" id="penampil"></dialog>
+<dialog aria-label="Konfirmasi" id="kotak"></dialog>
 <div id="pesan" role="status" aria-live="polite"></div>
 <noscript>Dashboard ini membutuhkan JavaScript.</noscript>
 </body>

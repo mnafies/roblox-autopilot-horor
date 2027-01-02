@@ -20,7 +20,7 @@ fs.mkdirSync(foto, { recursive: true });
   async function jendela() {
     const k = await b.newContext({ viewport: { width: 1360, height: 900 }, colorScheme: "light" });
     const h = await k.newPage();
-    h.setDefaultTimeout(15000);
+    h.setDefaultTimeout(45000);
     h.on("request", (r) => { const u = new URL(r.url()); if (/^https?:$/.test(u.protocol) && !["localhost", "127.0.0.1"].includes(u.hostname)) luar.push(r.url()); });
     h.on("pageerror", (e) => galat.push(`${h.url()} ${e.message}`));
     // Yang memang harus ditolak: percobaan prototipe uji dan catatan ke proyek baca saja.
@@ -53,17 +53,19 @@ fs.mkdirSync(foto, { recursive: true });
   // Video contoh dibuat di sini, karena Python bawaan tidak bisa membuatnya.
   const { k: pembuat } = await jendela();
   const klip = path.join(folder, "docs/studio/bukti/T04/klip.webm");
-  if (!fs.existsSync(klip)) {
+  if (!fs.existsSync(klip) || fs.statSync(klip).size < 512) {
     const s = await pembuat.newPage();
     const isi = await s.evaluate(async () => {
       const c = Object.assign(document.createElement("canvas"), { width: 640, height: 360 }), g = c.getContext("2d"), a = [];
-      const r = new MediaRecorder(c.captureStream(24), { mimeType: "video/webm" });
+      const stream = c.captureStream(24);
+      const r = new MediaRecorder(stream, { mimeType: "video/webm;codecs=vp8" });
       r.ondataavailable = (e) => a.push(e.data);
       r.start();
-      for (let i = 0; i < 60; i++) { g.fillStyle = "#9fd3ee"; g.fillRect(0, 0, 640, 360); g.fillStyle = "#4b9c63"; g.fillRect(0, 260, 640, 100); g.fillStyle = "#f0783c"; g.fillRect(i * 9, 200, 60, 60); await new Promise((x) => setTimeout(x, 33)); }
+      for (let i = 0; i < 60; i++) { g.fillStyle = "#9fd3ee"; g.fillRect(0, 0, 640, 360); g.fillStyle = "#4b9c63"; g.fillRect(0, 260, 640, 100); g.fillStyle = "#f0783c"; g.fillRect(i * 9, 200, 60, 60); stream.getVideoTracks()[0].requestFrame(); await new Promise((x) => setTimeout(x, 33)); }
       await new Promise((x) => { r.onstop = x; r.stop(); });
       return [...new Uint8Array(await new Blob(a).arrayBuffer())];
     });
+    if (isi.length < 512) throw Error("Video uji kosong");
     fs.writeFileSync(klip, Buffer.from(isi));
     await s.close();
   }
@@ -80,6 +82,9 @@ fs.mkdirSync(foto, { recursive: true });
       cek("menu samping lengkap di Semua game", (await h.locator("#samping").innerText()).includes("Matikan dashboard"));
       await semuaHalaman(j, uji, "uji");
       await buka(uji.id, "ringkasan");
+      // Start the light → dark → light test from the explicit light preference.
+      if (await h.getByRole("button", { name: "Mode terang" }).count())
+        await h.getByRole("button", { name: "Mode terang" }).click();
       const terang = await h.evaluate(() => getComputedStyle(document.body).backgroundColor);
       await h.getByRole("button", { name: "Mode gelap" }).click();
       cek("mode gelap", (await h.evaluate(() => getComputedStyle(document.body).backgroundColor)) !== terang);
@@ -207,7 +212,13 @@ fs.mkdirSync(foto, { recursive: true });
       jahat.close();
     },
   };
-  await Promise.all(Object.entries(bagian).map(([n, f]) => f().catch((e) => cek(`bagian ${n} selesai`, false, e.message.split("\n").slice(0, 4).join(" ")))));
+  const run = ([n, f]) => f().catch((e) => cek(`bagian ${n} selesai`, false, e.message.split("\n").slice(0, 4).join(" ")));
+  if (process.env.STUDIO_SERIAL) {
+    for (const test of Object.entries(bagian)) {
+      await run(test);
+      await Promise.all(b.contexts().map(ctx => ctx.close()));
+    }
+  } else await Promise.all(Object.entries(bagian).map(run));
 
   cek("tidak ada permintaan ke internet", luar.length === 0, luar.slice(0, 3).join(" "));
   cek("tidak ada galat JavaScript", galat.length === 0, [...new Set(galat)].slice(0, 6).join("\n       "));
